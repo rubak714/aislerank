@@ -1,12 +1,21 @@
-"""Search by meaning: a small pretrained language model turns texts into comparable vectors.
+"""Semantic search: a small ready-made language model turns texts into comparable lists of numbers.
+
+Problem: "sofa" and "couch" mean the same, but share almost no letters. Keyword search misses this.
+Input: the text of every product. Later, a query and some product IDs.
+Output: one score for each product ID. Higher means a more similar meaning.
 
 Imagine a huge map where similar things live close together. "Sofa" and "couch" are neighbours,
-although they share almost no letters. "Banana" lives in another town.
-
-A language model gives every text its place on this map. For a search, I look which products live
-nearby. The map has 384 directions instead of two, so nobody can draw it, but the idea is the same.
+"banana" lives in another town. A language model gives every text its place on this map. Such a
+place is called an embedding. The map has 384 directions instead of two, so nobody can draw it, but
+the idea is the same.
 
 The model is called all-MiniLM-L6-v2. Other people trained it. It is used here as it is.
+
+Why this model: it is small enough for a laptop without a graphics card.
+What it cannot do: it never learned what a good shop result is, and "with sugar" and "without
+sugar" are close neighbours on its map.
+Related: download.py brings the model, evaluate.py compares it with keyword.py.
+To test it: python -m aislerank check, which downloads the model and repeats the whole measurement.
 """
 
 import numpy as np
@@ -48,11 +57,13 @@ class MeaningIndex:
             # Their average is the place of the whole text.
             hidden = self.model.run(None, inputs)[0]
             mean = (hidden * mask[..., None]).sum(axis=1) / mask.sum(axis=1, keepdims=True)
-            # Give every arrow the same length, so only its direction counts.
+            # Think of the 384 numbers as an arrow. Divide by its length, so that every arrow has
+            # length 1 and only its direction counts.
             vectors[rows] = mean / np.linalg.norm(mean, axis=1, keepdims=True)
         return vectors
 
     def score(self, query: str, product_ids: list[str]) -> list[float]:
         rows = [self.row[pid] for pid in product_ids]
+        # @ compares the arrow of the search with all product arrows in one step.
         # Same direction gives a number near 1, nothing in common gives a number near 0.
         return (self.vectors[rows] @ self.embed([query])[0]).tolist()
