@@ -22,7 +22,7 @@ def test_hand_sort_and_declaration():
 
 
 def anchors(page: Path) -> set[str]:
-    """The jump marks that GitHub makes from headings. Some emojis leave an invisible sign in them."""
+    """The jump marks that GitHub makes from headings. Some emojis leave a hidden sign there."""
     text = re.sub(r"```.*?```", "", page.read_text(encoding="utf-8"), flags=re.DOTALL)
     titles = re.findall(r"^#+ (.+)$", text, flags=re.MULTILINE)
     return {re.sub(r"[^\w\- \ufe0f]", "", title.lower()).replace(" ", "-") for title in titles}

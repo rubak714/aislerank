@@ -44,6 +44,7 @@ test.
 ```python
 from collections import Counter
 from aislerank.keyword import words
+
 Counter(words("Red shoes, RED laces"))
 ```
 
@@ -127,6 +128,7 @@ search then opens only a few drawers and not the whole shop.
 
 ```python
 from aislerank.keyword import KeywordIndex
+
 index = KeywordIndex({"p1": "red shoe", "p2": "blue shoe", "p3": "red hat"})
 index.postings
 ```
@@ -183,6 +185,7 @@ library fails.
 
 ```python
 import pandas as pd
+
 pairs = pd.read_parquet("data/validation.parquet")
 pairs.head()
 pairs.label.value_counts(normalize=True)
@@ -273,6 +276,7 @@ two arrows tells you how similar their direction is.
 
 ```python
 from aislerank.meaning import MeaningIndex
+
 index = MeaningIndex({"1": "sofa", "2": "couch", "3": "banana"})
 index.score("sofa", ["1", "2", "3"])
 ```
