@@ -1,4 +1,11 @@
-"""python -m aislerank data | evaluate | check | failures | pictures | handsort | declare"""
+"""python -m aislerank data | evaluate | check | failures | pictures | handsort | declare
+
+The control panel of the hall. Every command is one button:
+
+    python -m aislerank evaluate
+
+At the bottom, COMMANDS connects each button with the function that does the work.
+"""
 
 import argparse
 import json
@@ -11,6 +18,7 @@ from aislerank.evaluate import REPORT, by_score, fill, rank_all, save, summarise
 from aislerank.keyword import KeywordIndex
 from aislerank.meaning import MeaningIndex
 
+# Two searches where the machines disagree. They were picked for the picture, not for the score.
 EXAMPLES = ["sunglasses without nose pads", "snack bars without sugar"]
 
 
@@ -46,6 +54,7 @@ def check() -> None:
 
 def failures() -> None:
     results, _ = rank_all(validation())
+    # A mis-sort: people called the product irrelevant, and the machine put it first.
     wrong = results[(results.ranker == "meaning") & (results.first_label == "I")]
     path = Path("reports/failures.csv")
     sample = wrong.sample(min(30, len(wrong)), random_state=7).sort_values("query")
@@ -57,6 +66,7 @@ def pictures() -> None:
     """The shelves in the README and the products of the hand sort."""
     pairs = validation()
     keyword = KeywordIndex(dict(zip(pairs.product_id, pairs.text, strict=True)))
+    # Only a few searches are drawn, so only their products need a place on the map.
     needed = EXAMPLES + handsort.QUERIES.read_text(encoding="utf-8").splitlines()
     few = pairs[pairs["query"].isin(needed)]
     meaning = MeaningIndex(dict(zip(few.product_id, few.text, strict=True)))
@@ -74,6 +84,7 @@ def pictures() -> None:
     fill("hand sort", handsort.table())
 
 
+# From the word that is typed to the function that runs.
 COMMANDS = {
     "data": build_data,
     "evaluate": evaluate,

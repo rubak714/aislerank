@@ -1,10 +1,14 @@
+# The night watch. After every change, GitHub starts two fresh computers, one with Linux and one with
+# Windows, installs the project from zero and runs all tests. "But it works on my laptop" is not enough.
 name: CI
 on:
   push:
     branches: [main]
   pull_request:
+# The watch may look, but not touch.
 permissions:
   contents: read
+# A newer change makes the older check pointless, so the older one stops.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true

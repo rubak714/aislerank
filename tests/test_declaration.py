@@ -1,3 +1,5 @@
+"""The most important promise of this project: nobody can claim handwork without a proof."""
+
 import pytest
 
 from aislerank.declaration import check, items

@@ -1,3 +1,5 @@
+"""The keyword index is home-made. To prove that it is right, it must agree with a known library."""
+
 import bm25s
 import pytest
 

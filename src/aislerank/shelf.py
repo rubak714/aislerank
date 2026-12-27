@@ -1,4 +1,9 @@
-"""Draw rankings as shelves: one box for each product, best place on the left."""
+"""Draw rankings as shelves: one box for each product, best place on the left.
+
+A table of numbers makes people tired. A shelf with ten coloured boxes shows the same thing at one
+glance. This file writes the picture as SVG, which is a drawing made of text: "put a box here, with
+this colour and this letter".
+"""
 
 from html import escape
 
@@ -9,6 +14,7 @@ MEANINGS = {"E": "exact", "S": "substitute", "C": "complement", "I": "irrelevant
 
 def draw(shelves: list[tuple[str, list[tuple[str, list[str]]]]]) -> str:
     """shelves: a query with the judgements of each ranker, in the order the ranker put them."""
+    # More searches need a taller picture.
     height = 70 + sum(50 + 62 * len(rankers) for _, rankers in shelves)
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 {height}" role="img" '
@@ -28,6 +34,7 @@ def draw(shelves: list[tuple[str, list[tuple[str, list[str]]]]]) -> str:
                 f'<text x="30" y="{y + 28}" font-size="16" fill="#3F2E16">{escape(name)}</text>'
             )
             for place, label in enumerate(labels[:10]):
+                # Every box stands 68 steps to the right of the one before.
                 x = 250 + place * 68
                 parts.append(
                     f'<rect x="{x}" y="{y}" width="60" height="42" rx="5" fill="{COLOURS[label]}"/>'
@@ -39,6 +46,7 @@ def draw(shelves: list[tuple[str, list[tuple[str, list[str]]]]]) -> str:
             )
             y += 62
         y += 30
+    # The small legend at the bottom explains the letters.
     for place, (label, meaning) in enumerate(MEANINGS.items()):
         x = 250 + place * 165
         parts.append(
