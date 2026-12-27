@@ -1,0 +1,81 @@
+"""python -m aislerank data | evaluate | failures | pictures | handsort | declare"""
+
+import argparse
+from pathlib import Path
+
+import pandas as pd
+
+from aislerank import data, declaration, handsort, shelf
+from aislerank.evaluate import by_score, fill, rank_all, save, summarise, table
+from aislerank.keyword import KeywordIndex
+from aislerank.meaning import MeaningIndex
+
+EXAMPLES = ["sunglasses without nose pads", "snack bars without sugar"]
+
+
+def validation() -> pd.DataFrame:
+    return pd.read_parquet("data/validation.parquet")
+
+
+def build_data() -> None:
+    for name, pairs in data.build().items():
+        pairs.to_parquet(f"data/{name}.parquet", index=False)
+        print(f"{name}: {pairs.query_id.nunique():,} queries, {len(pairs):,} judged products")
+
+
+def evaluate() -> None:
+    report = summarise(*rank_all(validation()))
+    save(report)
+    print(table(report))
+    slow = {name: f"{value:.1f} ms" for name, value in report["p95_ms"].items()}
+    print("\nSlowest 5% of queries take longer than:", slow)
+
+
+def failures() -> None:
+    results, _ = rank_all(validation())
+    wrong = results[(results.ranker == "meaning") & (results.first_label == "I")]
+    path = Path("reports/failures.csv")
+    sample = wrong.sample(min(30, len(wrong)), random_state=7).sort_values("query")
+    sample[["query", "first_text"]].assign(my_reason="").to_csv(path, index=False)
+    print(f"{len(wrong)} queries got an irrelevant first product. {len(sample)} are in {path}")
+
+
+def pictures() -> None:
+    """The shelves in the README and the products of the hand sort."""
+    pairs = validation()
+    keyword = KeywordIndex(dict(zip(pairs.product_id, pairs.text, strict=True)))
+    needed = EXAMPLES + handsort.QUERIES.read_text(encoding="utf-8").splitlines()
+    few = pairs[pairs["query"].isin(needed)]
+    meaning = MeaningIndex(dict(zip(few.product_id, few.text, strict=True)))
+    shelves = []
+    for query in EXAMPLES:
+        group = few[few["query"] == query]
+        ids = group.product_id.tolist()
+        label = dict(zip(ids, group.label, strict=True))
+        rows = []
+        for name, index in {"Keyword machine": keyword, "Meaning machine": meaning}.items():
+            rows.append((name, [label[pid] for pid in by_score(ids, index.score(query, ids))]))
+        shelves.append((query, rows))
+    Path("docs/assets/shelves.svg").write_text(shelf.draw(shelves), encoding="utf-8")
+    handsort.save(handsort.build(few, keyword, meaning))
+    fill("hand sort", handsort.table())
+
+
+COMMANDS = {
+    "data": build_data,
+    "evaluate": evaluate,
+    "failures": failures,
+    "pictures": pictures,
+    "handsort": lambda: fill("hand sort", handsort.table()),
+    "declare": lambda: fill("declaration", declaration.table()),
+}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="aislerank")
+    parser.add_argument("command", choices=COMMANDS)
+    COMMANDS[parser.parse_args().command]()
+
+
+if __name__ == "__main__":
+    main()
