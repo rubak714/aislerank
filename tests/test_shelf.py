@@ -1,3 +1,5 @@
+"""A picture can be broken too. This checks that it opens and has exactly ten places on a shelf."""
+
 from xml.etree import ElementTree
 
 from aislerank.shelf import draw
