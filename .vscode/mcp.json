@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "aislerank": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-m", "aislerank.mcp_server"]
+    }
+  }
+}
