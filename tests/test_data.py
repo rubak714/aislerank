@@ -1,3 +1,5 @@
+"""Nobody may see the exam before the exam. These tests look for ways an answer could leak."""
+
 import pandas as pd
 import pytest
 
