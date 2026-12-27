@@ -194,3 +194,12 @@ python -m aislerank evaluate       # about 3 minutes on 4 processor cores
 
 A row only gets a date together with a proof. A [test](tests/test_declaration.py) refuses a date without one. My two
 open parts are described in [my contribution](docs/my-contribution.md).
+
+## 📚 Return address
+
+- [Shopping Queries Dataset](https://github.com/amazon-science/esci-data) by Amazon, Apache License 2.0. The files
+  `data/validation.parquet` and `docs/game-data.js` are changed extracts: English only, a selection of searches,
+  brand and colour added to the title. Paper: Reddy et al., [arXiv 2206.06588](https://arxiv.org/abs/2206.06588).
+- all-MiniLM-L6-v2 by the Sentence Transformers project, in the ONNX version that Chroma hosts.
+- Coding rules in [CLAUDE.md](CLAUDE.md) from
+  [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT).
