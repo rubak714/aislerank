@@ -159,3 +159,11 @@ python -m aislerank evaluate       # about 3 minutes on 4 processor cores
 | 2 | **Learn:** train an own ranking model with PyTorch and study its mistakes | next |
 | 3 | **Serve:** search page and API in Docker, speed under load | planned |
 | 4 | **Release:** refuse a worse model, roll back, and unlock the test searches once | planned |
+
+## ⚠️ What this parcel does not contain
+
+- **Finding.** Amazon's search had already preselected the products. This project only sorts them.
+- **Other languages.** English searches only, with the title, brand and colour of each product.
+- **A perfectly fresh test.** About a quarter of the products in Amazon's test part also appear in its training
+  part, with other searches.
+- **Sales.** Good scores here do not show that anybody buys more. That needs a test with real customers.
