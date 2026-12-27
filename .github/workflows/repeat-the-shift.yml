@@ -1,0 +1,26 @@
+# A second opinion. GitHub repeats the complete measurement on its own computer: it downloads the language
+# model, sorts all 1,000 searches again, and compares the scores with the ones in the README.
+# It runs when a change touches the code or the data, and whenever somebody presses "Run workflow".
+name: Repeat the shift
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["src/**", "data/**", "reports/**", "pyproject.toml", ".github/workflows/repeat-the-shift.yml"]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e .
+      # The table also appears on the summary page of the run.
+      - run: |
+          set -o pipefail
+          python -m aislerank check | tee -a "$GITHUB_STEP_SUMMARY"

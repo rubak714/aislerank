@@ -1,4 +1,4 @@
-"""python -m aislerank data | evaluate | failures | pictures | handsort | declare
+"""python -m aislerank data | evaluate | check | failures | pictures | handsort | declare
 
 The control panel of the hall. Every command is one button:
 
@@ -8,12 +8,13 @@ At the bottom, COMMANDS connects each button with the function that does the wor
 """
 
 import argparse
+import json
 from pathlib import Path
 
 import pandas as pd
 
 from aislerank import data, declaration, handsort, shelf
-from aislerank.evaluate import by_score, fill, rank_all, save, summarise, table
+from aislerank.evaluate import REPORT, by_score, fill, rank_all, save, summarise, table
 from aislerank.keyword import KeywordIndex
 from aislerank.meaning import MeaningIndex
 
@@ -37,6 +38,20 @@ def evaluate() -> None:
     print(table(report))
     slow = {name: f"{value:.1f} ms" for name, value in report["p95_ms"].items()}
     print("\nSlowest 5% of queries take longer than:", slow)
+
+
+def check() -> None:
+    """Repeat the measurement and compare it with the saved report."""
+    saved = json.loads(REPORT.read_text(encoding="utf-8"))["rankers"]
+    fresh = summarise(*rank_all(validation()))["rankers"]
+    if fresh.keys() != saved.keys():
+        raise SystemExit("There is a new ranker. Run: python -m aislerank evaluate")
+    print("| Ranker | Saved NDCG@10 | Repeated |\n|---|---:|---:|")
+    for name in fresh:
+        print(f"| {name} | {saved[name]['ndcg']:.3f} | {fresh[name]['ndcg']:.3f} |")
+    # Different processors round a little differently, so a tiny difference is fine.
+    if any(abs(fresh[name]["ndcg"] - saved[name]["ndcg"]) > 0.002 for name in fresh):
+        raise SystemExit("The repeated measurement does not match reports/validation.json")
 
 
 def failures() -> None:
@@ -75,6 +90,7 @@ def pictures() -> None:
 COMMANDS = {
     "data": build_data,
     "evaluate": evaluate,
+    "check": check,
     "failures": failures,
     "pictures": pictures,
     "handsort": lambda: fill("hand sort", handsort.table()),

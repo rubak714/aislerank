@@ -1,0 +1,15 @@
+name: Report a mis-sort
+description: A search where a machine puts something silly at the front
+labels: [bug]
+body:
+  - type: input
+    id: search
+    attributes: {label: "What was the search?", placeholder: sunglasses without nose pads}
+    validations: {required: true}
+  - type: input
+    id: first
+    attributes: {label: "Which product came first?"}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: "Why is it wrong?", description: "Wrong size, only the same topic, a misunderstood word, or something else"}

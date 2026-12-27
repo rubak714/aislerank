@@ -1,0 +1,15 @@
+name: Plan an experiment
+description: Write down the guess before measuring
+body:
+  - type: textarea
+    id: question
+    attributes: {label: "What is the question?"}
+    validations: {required: true}
+  - type: textarea
+    id: guess
+    attributes: {label: "My guess, before measuring", description: A wrong guess is more interesting than a deleted one}
+    validations: {required: true}
+  - type: textarea
+    id: decide
+    attributes: {label: "Which number would change my mind?"}
+    validations: {required: true}
