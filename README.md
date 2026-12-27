@@ -52,3 +52,16 @@ sorters never see these judgements.
 Both searches say "without". For the sunglasses, the meaning machine puts a mis-sort at the very front. For the
 snack bars, the keyword machine does. I picked these two because they disagree. The average over 1,000 searches is
 in the [shift report](#-shift-report).
+
+## 🏭 The sorting hall
+
+<img src="docs/assets/sorting-hall.svg" alt="Judged products arrive, are split by query, go through four sorters and end at one inspection. The test queries wait behind a locked door." width="100%">
+
+| House rule | Why |
+|---|---|
+| Random order also works a shift | 44% of the judged products are exact matches, so even chance gets a decent score |
+| Split by search, never by product | a search in both parts would test memory |
+| Shuffle the belt | with equal scores the first product wins, so the order must not give away the answer |
+| Every comparison gets an interval | a small average gain can be luck |
+| The keyword index is written without a search library | it is the core data structure, and a test compares it with an established one |
+| The test searches stay locked | they are for the very last measurement, once |
