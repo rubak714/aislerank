@@ -9,7 +9,8 @@ Imagine a huge map where similar things live close together. "Sofa" and "couch" 
 place is called an embedding. The map has 384 directions instead of two, so nobody can draw it, but
 the idea is the same.
 
-The model is called all-MiniLM-L6-v2. Other people trained it. It is used here as it is.
+The model is called all-MiniLM-L6-v2. Other people trained it. The version from training.py learned
+more with shopping searches, and can take its place.
 
 Why this model: it is small enough for a laptop without a graphics card.
 What it cannot do: it never learned what a good shop result is, and "with sugar" and "without
@@ -17,6 +18,8 @@ sugar" are close neighbours on its map.
 Related: download.py brings the model, evaluate.py compares it with keyword.py.
 To test it: python -m aislerank check, which downloads the model and repeats the whole measurement.
 """
+
+from pathlib import Path
 
 import numpy as np
 import onnxruntime
@@ -26,8 +29,9 @@ from aislerank.download import fetch_model
 
 
 class MeaningIndex:
-    def __init__(self, products: dict[str, str]):
-        folder = fetch_model()
+    def __init__(self, products: dict[str, str], folder: Path | None = None):
+        """folder: another model of the same shape. Without it, the ready-made one works."""
+        folder = folder or fetch_model()
         self.tokenizer = Tokenizer.from_file(str(folder / "tokenizer.json"))
         # The model reads pieces of words as numbers. It gets at most 128 pieces for each text, and
         # short texts are filled up, because all texts in one batch need the same length.
