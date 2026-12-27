@@ -47,6 +47,11 @@ packed_by = "Claude"
 rebuilt = ""
 
 [[item]]
+what = "Workbench, MCP server and agent"
+where = "docs/agent.md"
+packed_by = "Rubaiya asked for it, Claude wrote it"
+
+[[item]]
 what = "Tests, documents, drawings and the hand sort page"
 packed_by = "Claude"
 
