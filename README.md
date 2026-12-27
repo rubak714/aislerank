@@ -167,3 +167,30 @@ python -m aislerank evaluate       # about 3 minutes on 4 processor cores
 - **A perfectly fresh test.** About a quarter of the products in Amazon's test part also appear in its training
   part, with other searches.
 - **Sales.** Good scores here do not show that anybody buys more. That needs a test with real customers.
+
+## 🧾 Customs declaration
+
+> **Would you accept a parcel with "various things" on the customs form?** Me neither. So here is what is in this
+> box and who packed it. Claude wrote the code, the tests and these texts, in my voice. I am responsible for them,
+> because this is my repository. To make the work my own, I take the core parts out again, one by one, and write
+> them myself. The tests decide whether my version holds.
+
+<!-- declaration -->
+| In the box | Packed by | Rebuilt by my own hands | Proof |
+|---|---|---|---|
+| The goal, the job it is for, and the rule that nothing is claimed that did not happen | Rubaiya |  |  |
+| The topic of product search and the dataset | ChatGPT suggested them, Rubaiya chose them |  |  |
+| [Combining two rankings](src/aislerank/fusion.py) | nobody yet, reserved for Rubaiya | not yet |  |
+| [The score for one ranking](src/aislerank/metrics.py) | Claude | not yet |  |
+| [The interval that tells luck from progress](src/aislerank/metrics.py) | Claude | not yet |  |
+| [The keyword index](src/aislerank/keyword.py) | Claude | not yet |  |
+| [Splitting the queries](src/aislerank/data.py) | Claude | not yet |  |
+| [Search by meaning](src/aislerank/meaning.py) | Claude | not yet |  |
+| Tests, documents, drawings and the hand sort page | Claude |  |  |
+| [Rubaiya's hand sort](docs/index.html) | open |  |  |
+
+**Rebuilt by hand so far: 0 of 6.**
+<!-- /declaration -->
+
+A row only gets a date together with a proof. A [test](tests/test_declaration.py) refuses a date without one. My two
+open parts are described in [my contribution](docs/my-contribution.md).
