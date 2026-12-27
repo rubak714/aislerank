@@ -195,6 +195,19 @@ python -m aislerank evaluate       # about 3 minutes on 4 processor cores
 | 3 | **Serve:** search page and API in Docker, speed under load | planned |
 | 4 | **Release:** refuse a worse model, roll back, and unlock the test searches once | planned |
 
+## 🗝️ Small dictionary
+
+| The big word | What it means | Like |
+|---|---|---|
+| **Ranking** | putting things in order, best first | the queue for the swing, but fair |
+| **Inverted index** | a list that says for every word where to find it | the last pages of a school book |
+| **BM25** | points for equal words, and rare words give more | "giraffe" helps more than "the" |
+| **Embedding** | a place on a map where similar things live close together | "sofa" and "couch" are neighbours |
+| **NDCG@10** | points for the first ten products, and the front counts most | a race where the first places get the big medals |
+| **Validation and test** | the practice test and the real exam | nobody may see the exam before |
+| **95% interval** | the range that is still believable after playing the contest again and again | "between 8 and 10 minutes to school" |
+| **Mis-sort** | a wrong product in first place | a sock in the fridge |
+
 ## ⚠️ What this parcel does not contain
 
 - **Finding.** Amazon's search had already preselected the products. This project only sorts them.
