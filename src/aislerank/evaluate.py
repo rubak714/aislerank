@@ -22,6 +22,7 @@ from aislerank.fusion import fuse_rankings
 from aislerank.keyword import KeywordIndex
 from aislerank.meaning import MeaningIndex
 from aislerank.metrics import ndcg, paired_difference, reciprocal_rank
+from aislerank.scoreboard import draw
 
 NAMES = {
     "random": "Random order",
@@ -31,6 +32,7 @@ NAMES = {
 }
 REPORT = Path("reports/validation.json")
 README = Path("README.md")
+PICTURE = Path("docs/assets/scoreboard.svg")
 
 
 def by_score(product_ids: list[str], scores: list[float]) -> list[str]:
@@ -114,6 +116,8 @@ def summarise(results: pd.DataFrame, slow: dict[str, float]) -> dict:
 
 def table(report: dict) -> str:
     lines = [
+        "**All scores**",
+        "",
         "| Ranker | NDCG@10 | MRR@10 | First product is exact | First product is irrelevant |",
         "|---|---:|---:|---:|---:|",
     ]
@@ -126,7 +130,8 @@ def table(report: dict) -> str:
             )
         else:
             lines.append(f"| {label} | open | open | open | open |")
-    lines += ["", "| Compared | Difference in NDCG@10 | 95% interval | |", "|---|---:|---|---|"]
+    lines += ["", "<br>", "", "**Who beats whom**", ""]
+    lines += ["| Compared | Difference in NDCG@10 | 95% interval | |", "|---|---:|---|---|"]
     for name, d in report["comparisons"].items():
         # The whole range has to be above zero before the word "better" is allowed.
         verdict = "better" if d["low"] > 0 else "worse" if d["high"] < 0 else "not proven"
@@ -134,7 +139,8 @@ def table(report: dict) -> str:
             f"| {name.replace(' - ', ' against ')} | {d['mean']:+.3f} "
             f"| {d['low']:+.3f} to {d['high']:+.3f} | {verdict} |"
         )
-    lines += ["", "| Kind of query | Queries | Keyword | Meaning |", "|---|---:|---:|---:|"]
+    lines += ["", "<br>", "", "**Difficult kinds of searches**", ""]
+    lines += ["| Kind of query | Queries | Keyword | Meaning |", "|---|---:|---:|---:|"]
     for kind, k in report["kinds"].items():
         lines.append(f"| {kind} | {k['queries']} | {k['keyword']:.3f} | {k['meaning']:.3f} |")
     return "\n".join(lines)
@@ -150,4 +156,5 @@ def fill(section: str, content: str) -> None:
 
 def save(report: dict) -> None:
     REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    PICTURE.write_text(draw(report), encoding="utf-8")
     fill("results", table(report))
