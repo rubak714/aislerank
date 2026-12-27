@@ -194,7 +194,7 @@ places. \
 
 ### ⭐ 24. The model has a higher average. Why do you not say it is better?
 
-**Short answer:** The gain is 0.007, and its 95% interval goes from −0.004 to +0.018. Zero is inside, so it may be luck. \
+**Short answer:** The gain is 0.008, and its 95% interval goes from −0.004 to +0.019. Zero is inside, so it may be luck. \
 **In easy words:** Winning a card game by one point does not make you the better player. \
 **Deeper:** The differences per query are resampled with replacement 5,000 times. "Not proven" does not mean "equal". It
 means that 1,000 searches are not enough to decide. \
@@ -255,7 +255,7 @@ rebuilt by hand, and a date there needs a proof. Prepare one part that you can w
 
 ### 32. How fast is it?
 
-**Short answer:** The slowest 5% of searches take more than about 0.1 ms with keywords and 9 ms with the model, on one
+**Short answer:** The slowest 5% of searches take more than about 0.1 ms with keywords and 7 ms with the model, on one
 computer and only for sorting about 20 products. It is not the speed of a website. \
 **File:** [validation.json](../reports/validation.json)
 

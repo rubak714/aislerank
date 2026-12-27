@@ -269,8 +269,8 @@ Averages over all searches. Higher is better, except in the last column.
 
 <table>
 <tr><th width="320" align="left">Machine</th><th width="110" align="left">NDCG@10</th><th width="110" align="left">MRR@10</th><th width="150" align="left">First product is right</th><th width="150" align="left">First product is wrong</th></tr>
-<tr><td>Random order</td><td>0.573</td><td>0.598</td><td>41.9%</td><td>17.6%</td></tr>
-<tr><td>Keyword search (BM25)</td><td>0.706</td><td>0.756</td><td>62.7%</td><td>10.4%</td></tr>
+<tr><td>Random order</td><td>0.573</td><td>0.611</td><td>43.4%</td><td>17.0%</td></tr>
+<tr><td>Keyword search (BM25)</td><td>0.705</td><td>0.754</td><td>62.4%</td><td>10.6%</td></tr>
 <tr><td>Semantic search (ready-made MiniLM)</td><td>0.713</td><td>0.765</td><td>64.3%</td><td>8.6%</td></tr>
 <tr><td>Both combined (reserved for me)</td><td>open</td><td>open</td><td>open</td><td>open</td></tr>
 </table>
@@ -281,8 +281,8 @@ If the range includes zero, it may have been luck.
 
 <table>
 <tr><th width="280" align="left">Compared</th><th width="160" align="left">Gain in NDCG@10</th><th width="200" align="left">95% interval</th><th width="200" align="left">Verdict</th></tr>
-<tr><td>Keyword against random</td><td>+0.132</td><td>+0.117 to +0.148</td><td>✅ better</td></tr>
-<tr><td>Semantic against keyword</td><td>+0.007</td><td>-0.004 to +0.018</td><td>🤷 not proven</td></tr>
+<tr><td>Keyword against random</td><td>+0.133</td><td>+0.117 to +0.149</td><td>✅ better</td></tr>
+<tr><td>Semantic against keyword</td><td>+0.008</td><td>-0.004 to +0.019</td><td>🤷 not proven</td></tr>
 </table>
 
 ### 🧗 Difficult kinds of searches
@@ -291,10 +291,10 @@ The same NDCG@10, but only for one kind of search at a time.
 
 <table>
 <tr><th width="240" align="left">Kind of search</th><th width="120" align="left">Searches</th><th width="240" align="left">Keyword</th><th width="240" align="left">Semantic</th></tr>
-<tr><td>says without, not or no</td><td>65</td><td>0.580</td><td>0.527</td></tr>
-<tr><td>contains a number</td><td>217</td><td>0.694</td><td>0.692</td></tr>
-<tr><td>one or two words</td><td>198</td><td>0.720</td><td>0.733</td></tr>
-<tr><td>six or more words</td><td>135</td><td>0.653</td><td>0.658</td></tr>
+<tr><td>says without, not or no</td><td>65</td><td>0.578</td><td>0.527</td></tr>
+<tr><td>contains a number</td><td>217</td><td>0.697</td><td>0.692</td></tr>
+<tr><td>one or two words</td><td>198</td><td>0.716</td><td>0.734</td></tr>
+<tr><td>six or more words</td><td>135</td><td>0.655</td><td>0.658</td></tr>
 </table>
 <!-- /results -->
 
