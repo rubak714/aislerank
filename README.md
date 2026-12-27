@@ -45,7 +45,7 @@ engine has the same job. It only has products instead of parcels, and a shopper 
 People judged every product: **E**xact, **S**ubstitute, **C**omplement or **I**rrelevant for its search. The
 sorters never see these judgements.
 
-## 🗄️ Two searches, two winners
+## 🔀 Two searches, two winners
 
 <img src="docs/assets/shelves.svg" alt="Shelves of ten products for two searches. For sunglasses without nose pads the keyword machine starts with an exact match and the meaning machine with an irrelevant product. For snack bars without sugar it is the other way round." width="100%">
 
