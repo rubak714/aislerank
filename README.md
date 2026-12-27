@@ -65,3 +65,37 @@ in the [shift report](#-shift-report).
 | Every comparison gets an interval | a small average gain can be luck |
 | The keyword index is written without a search library | it is the core data structure, and a test compares it with an established one |
 | The test searches stay locked | they are for the very last measurement, once |
+
+## 📋 Shift report
+
+1,000 searches, 19,858 products. The score is NDCG@10: 1 means that the ten products shown are in the best
+possible order. An exact match counts ten times as much as a substitute, as in Amazon's paper. MRR@10 only asks
+how early the first exact match comes.
+
+<!-- results -->
+| Ranker | NDCG@10 | MRR@10 | First product is exact | First product is irrelevant |
+|---|---:|---:|---:|---:|
+| Random order | 0.573 | 0.598 | 41.9% | 17.6% |
+| Keyword search (BM25) | 0.706 | 0.756 | 62.7% | 10.4% |
+| Search by meaning (MiniLM, not trained by me) | 0.713 | 0.765 | 64.3% | 8.6% |
+| Both combined | open | open | open | open |
+
+| Compared | Difference in NDCG@10 | 95% interval | |
+|---|---:|---|---|
+| keyword against random | +0.132 | +0.117 to +0.148 | better |
+| meaning against keyword | +0.007 | -0.004 to +0.018 | not proven |
+
+| Kind of query | Queries | Keyword | Meaning |
+|---|---:|---:|---:|
+| says without, not or no | 65 | 0.580 | 0.527 |
+| contains a number | 217 | 0.694 | 0.692 |
+| one or two words | 198 | 0.720 | 0.733 |
+| six or more words | 135 | 0.653 | 0.658 |
+<!-- /results -->
+
+**What this shift says**
+
+- The meaning machine is **not proven better** than plain keywords. Its average is higher, but that can be luck.
+- On searches with "without", "not" or "no", it scores lower. These are only 65 searches, so it is a lead to
+  follow, not a result.
+- All numbers come from validation searches. The final test is still ahead.
