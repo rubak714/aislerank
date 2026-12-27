@@ -18,9 +18,10 @@ def test_no_query_is_in_two_parts_and_test_stays_amazons_test():
             "split": ["train"] * 90 + ["test"] * 30,
         }
     )
-    chosen = choose_queries(examples, {"train": 15, "validation": 5, "test": 6})
+    chosen = choose_queries(examples, {"train": 15, "practice": 4, "validation": 5, "test": 6})
     assert chosen.groupby("query_id").part.nunique().max() == 1
     assert chosen.groupby("part").query_id.nunique().to_dict() == {
+        "practice": 4,
         "test": 6,
         "train": 15,
         "validation": 5,
