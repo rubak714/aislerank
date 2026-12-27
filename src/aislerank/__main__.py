@@ -44,6 +44,8 @@ def check() -> None:
     """Repeat the measurement and compare it with the saved report."""
     saved = json.loads(REPORT.read_text(encoding="utf-8"))["rankers"]
     fresh = summarise(*rank_all(validation()))["rankers"]
+    if fresh.keys() != saved.keys():
+        raise SystemExit("There is a new ranker. Run: python -m aislerank evaluate")
     print("| Ranker | Saved NDCG@10 | Repeated |\n|---|---:|---:|")
     for name in fresh:
         print(f"| {name} | {saved[name]['ndcg']:.3f} | {fresh[name]['ndcg']:.3f} |")
