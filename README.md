@@ -127,3 +127,26 @@ Real searches from the 1,000. People do not type like a test file, and this is w
 | "definitely not paid enough for this" | a mood, or perhaps the text on a mug |
 | "jump rope without the rope" | sounds like a joke, but cordless jump ropes exist |
 | "1 airpod not charging case" | is the case not charging, or is the case not wanted? |
+
+## 🚀 Start it
+
+Python 3.12 or newer. The 1,000 searches are included, so the first run only downloads the language model (83 MB).
+
+```bash
+git clone https://github.com/rubak714/aislerank
+cd aislerank
+python -m venv .venv
+source .venv/bin/activate          # Windows, Git Bash: source .venv/Scripts/activate
+pip install -e ".[dev]"
+pytest
+python -m aislerank evaluate       # about 3 minutes on 4 processor cores
+```
+
+| Command | What it does |
+|---|---|
+| `python -m aislerank evaluate` | lets every sorter work and writes the shift report |
+| `python -m aislerank failures` | collects 30 searches with a mis-sort at the front |
+| `python -m aislerank pictures` | draws the shelves and packs the ten hand sort rounds |
+| `python -m aislerank handsort` | adds my own hand sort to the table |
+| `python -m aislerank declare` | writes the customs declaration |
+| `python -m aislerank data` | rebuilds all sets from Amazon's files, 1.2 GB to download |
