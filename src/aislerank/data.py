@@ -1,4 +1,13 @@
-"""Turn Amazon's public shopping queries into three sets that share no query."""
+"""Turn Amazon's public shopping queries into three sets that share no query.
+
+Think of school. There are exercises to learn from, a practice test to see how it is going, and
+the real exam. Whoever has seen the exam before can get a good grade without learning anything.
+
+So every search goes into exactly one of three boxes:
+- train: the exercises, for the model of milestone 2
+- validation: the practice test, used for all decisions
+- test: the real exam, which stays closed until the very end
+"""
 
 import numpy as np
 import pandas as pd
@@ -12,9 +21,14 @@ COLUMNS = ["query_id", "query", "product_id", "text", "label"]
 
 def choose_queries(examples: pd.DataFrame, sizes: dict[str, int], seed: int = 7) -> pd.DataFrame:
     """Pick queries, not rows. Validation comes out of Amazon's training part."""
+    # The seed makes the shuffling repeatable: same seed, same boxes, on every computer.
     order = np.random.default_rng(seed)
+    # Whole searches are shuffled, not single products. Otherwise one half of a search could be in
+    # the exercises and the other half in the exam.
     ours = order.permutation(np.sort(examples.query_id[examples.split == "train"].unique()))
     final = order.permutation(np.sort(examples.query_id[examples.split == "test"].unique()))
+    # Deal the shuffled searches like cards: first the practice test, then the exercises.
+    # The exam comes from the part that Amazon itself reserved for testing.
     end = sizes["validation"] + sizes["train"]
     part = {q: "validation" for q in ours[: sizes["validation"]]}
     part |= {q: "train" for q in ours[sizes["validation"] : end]}
@@ -25,14 +39,17 @@ def choose_queries(examples: pd.DataFrame, sizes: dict[str, int], seed: int = 7)
 
 def product_text(products: pd.DataFrame) -> pd.Series:
     """Title, brand and colour. Brand and colour are often missing, titles are not."""
+    # A missing brand or colour becomes an empty text. The last line removes double spaces.
     parts = products[["product_title", "product_brand", "product_color"]].fillna("")
     return parts.agg(" ".join, axis=1).str.split().str.join(" ")
 
 
 def build() -> dict[str, pd.DataFrame]:
     examples = pd.read_parquet(fetch("examples.parquet"))
+    # Only the English searches, and only those that Amazon marked as the harder selection.
     examples = examples[(examples.product_locale == "us") & (examples.small_version == 1)]
     chosen = choose_queries(examples, SIZES)
+    # The product file is over 1 GB. Reading only the needed rows and columns keeps the memory free.
     products = pq.read_table(
         fetch("products.parquet"),
         columns=["product_id", "product_title", "product_brand", "product_color"],

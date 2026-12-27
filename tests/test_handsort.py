@@ -1,3 +1,5 @@
+"""The game must be fair: a perfect sort gets 1, and a sort of the wrong products is refused."""
+
 import pytest
 
 from aislerank import handsort

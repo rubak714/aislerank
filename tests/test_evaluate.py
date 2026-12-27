@@ -1,3 +1,5 @@
+"""A tiny competition with two searches, small enough to know the right result by heart."""
+
 import pandas as pd
 import pytest
 

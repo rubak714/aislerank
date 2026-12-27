@@ -1,3 +1,4 @@
+# The packing list of the project: its name, and what has to be installed before it can run.
 [build-system]
 requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
@@ -18,6 +19,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Tools for working on the project. Nobody needs them to use it.
 dev = ["bm25s>=0.3", "pytest>=8", "ruff>=0.8"]
 
 [tool.setuptools.packages.find]
@@ -31,4 +33,5 @@ line-length = 100
 target-version = "py312"
 
 [tool.ruff.lint]
+# E, F: mistakes. I: tidy imports. B: likely bugs. UP: modern Python. SIM: simpler code.
 select = ["E", "F", "I", "B", "UP", "SIM"]

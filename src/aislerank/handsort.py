@@ -1,4 +1,9 @@
-"""The hand sort: a person ranks the same products as the machines and gets the same score."""
+"""The hand sort: a person ranks the same products as the machines and gets the same score.
+
+Can a person sort better than a machine? To find out, both get the same ten searches with the same
+six products, and the same score. The page in docs/index.html is the game. This file packs its
+parcels and later counts my points.
+"""
 
 import json
 import random
@@ -51,8 +56,10 @@ def score(rounds: list[dict], orders: list[list[str]]) -> dict:
     judged = []
     for item, order in zip(rounds, orders, strict=True):
         label = {product["id"]: product["label"] for product in item["products"]}
+        # No cheating and no accidents: exactly the products of the game, each one once.
         if sorted(order) != sorted(label):
             raise ValueError(f"The products of “{item['query']}” are not the ones in the game")
+        # Replace every product by its letter, in the order it was sorted.
         judged.append([label[pid] for pid in order])
     return {
         "ndcg": sum(ndcg(labels, SIZE) for labels in judged) / len(judged),
@@ -67,6 +74,7 @@ def table() -> str:
         "🧠 Meaning machine": [item["meaning"] for item in rounds],
     }
     lines = ["| Sorter | Score (1 is perfect) | Mis-sorts at the front |", "|---|---:|---:|"]
+    # My row appears only when my saved game is really there.
     if MY_SORT.exists():
         mine = json.loads(MY_SORT.read_text(encoding="utf-8"))
         sorters["📦 Rubaiya, by hand"] = mine["orders"]
