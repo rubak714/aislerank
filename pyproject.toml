@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aislerank"
+version = "0.1.0"
+description = "Product search ranking on Amazon's public shopping queries, measured before it is trusted"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2",
+    "onnxruntime>=1.20",
+    "pandas>=2.2",
+    "pyarrow>=18",
+    "tokenizers>=0.22,<1", # 1.0 changed the interface, and transformers does not support it yet
+]
+
+[project.optional-dependencies]
+dev = ["bm25s>=0.3", "pytest>=8", "ruff>=0.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
