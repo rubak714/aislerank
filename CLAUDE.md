@@ -73,6 +73,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - After a change to a ranker or to the data, run `python -m aislerank evaluate` and `pictures`. They write
   the reports, the drawings and the README tables. Never type a number there by hand.
 - `fuse_rankings()` and `tests/test_my_core_logic.py` are reserved for Rubaiya. Do not write a solution.
+- Write for a ten-year-old first, then for an engineer. A new technical word also goes into `docs/glossary.md`.
 - Record who wrote what in `customs-declaration.toml`, then run `python -m aislerank declare`.
 - Never write that Rubaiya ran, tested or reviewed something unless Rubaiya said so.
 
