@@ -1,0 +1,65 @@
+{
+  "queries": 1000,
+  "rankers": {
+    "keyword": {
+      "ndcg": 0.7058118556290405,
+      "mrr": 0.7561349206349206,
+      "first_is_exact": 0.627,
+      "first_is_irrelevant": 0.104
+    },
+    "meaning": {
+      "ndcg": 0.7129981788027303,
+      "mrr": 0.76495,
+      "first_is_exact": 0.643,
+      "first_is_irrelevant": 0.086
+    },
+    "random": {
+      "ndcg": 0.5734597085666395,
+      "mrr": 0.5983095238095238,
+      "first_is_exact": 0.419,
+      "first_is_irrelevant": 0.176
+    }
+  },
+  "comparisons": {
+    "keyword - random": {
+      "mean": 0.1323521470624009,
+      "low": 0.11702446452209997,
+      "high": 0.14784467313936536
+    },
+    "meaning - keyword": {
+      "mean": 0.007186323173690002,
+      "low": -0.004025183535657408,
+      "high": 0.018240358247026068
+    }
+  },
+  "kinds": {
+    "says without, not or no": {
+      "queries": 65,
+      "keyword": 0.5798700408530958,
+      "meaning": 0.5268871268451575,
+      "random": 0.43684079974522455
+    },
+    "contains a number": {
+      "queries": 217,
+      "keyword": 0.6937580890589021,
+      "meaning": 0.6918588956492312,
+      "random": 0.5572278121426019
+    },
+    "one or two words": {
+      "queries": 198,
+      "keyword": 0.7200052366775882,
+      "meaning": 0.7334707147778402,
+      "random": 0.5831346213287413
+    },
+    "six or more words": {
+      "queries": 135,
+      "keyword": 0.6531811120439298,
+      "meaning": 0.6582351108532529,
+      "random": 0.5262553397517858
+    }
+  },
+  "p95_ms": {
+    "keyword": 0.13075214991999926,
+    "meaning": 9.203253399959975
+  }
+}
