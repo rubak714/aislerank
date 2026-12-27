@@ -1,0 +1,56 @@
+# Who packed what. After a change, run: python -m aislerank declare
+# "rebuilt" stays empty until Rubaiya has deleted Claude's version, written an own one and passed the tests.
+# A date there needs a proof: a file in this repository, for example a screenshot or a page of notes.
+
+[[item]]
+what = "The goal, the job it is for, and the rule that nothing is claimed that did not happen"
+packed_by = "Rubaiya"
+
+[[item]]
+what = "The topic of product search and the dataset"
+packed_by = "ChatGPT suggested them, Rubaiya chose them"
+
+[[item]]
+what = "Combining two rankings"
+where = "src/aislerank/fusion.py"
+packed_by = "nobody yet, reserved for Rubaiya"
+rebuilt = ""
+
+[[item]]
+what = "The score for one ranking"
+where = "src/aislerank/metrics.py"
+packed_by = "Claude"
+rebuilt = ""
+
+[[item]]
+what = "The interval that tells luck from progress"
+where = "src/aislerank/metrics.py"
+packed_by = "Claude"
+rebuilt = ""
+
+[[item]]
+what = "The keyword index"
+where = "src/aislerank/keyword.py"
+packed_by = "Claude"
+rebuilt = ""
+
+[[item]]
+what = "Splitting the queries"
+where = "src/aislerank/data.py"
+packed_by = "Claude"
+rebuilt = ""
+
+[[item]]
+what = "Search by meaning"
+where = "src/aislerank/meaning.py"
+packed_by = "Claude"
+rebuilt = ""
+
+[[item]]
+what = "Tests, documents, drawings and the hand sort page"
+packed_by = "Claude"
+
+[[item]]
+what = "Rubaiya's hand sort"
+where = "docs/index.html"
+packed_by = "open"
