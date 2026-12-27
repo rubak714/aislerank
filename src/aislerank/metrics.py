@@ -19,3 +19,11 @@ def ndcg(labels: list[str], k: int = 10) -> float:
 def reciprocal_rank(labels: list[str], k: int = 10) -> float:
     """1 if the first product is an exact match, 1/2 if it is the second, 0 after k."""
     return next((1 / place for place, label in enumerate(labels[:k], 1) if label == "E"), 0.0)
+
+
+def paired_difference(new: np.ndarray, old: np.ndarray, rounds: int = 5000, seed: int = 0) -> dict:
+    """Mean gain per query with a 95% bootstrap interval. Both rankers see the same queries."""
+    gain = np.asarray(new) - np.asarray(old)
+    picks = np.random.default_rng(seed).integers(0, len(gain), (rounds, len(gain)))
+    low, high = np.percentile(gain[picks].mean(axis=1), [2.5, 97.5])
+    return {"mean": float(gain.mean()), "low": float(low), "high": float(high)}
