@@ -1,3 +1,7 @@
+"""If the ruler is wrong, every measurement is wrong. So the scores are compared with
+results that were calculated without the program.
+"""
+
 import numpy as np
 import pytest
 
