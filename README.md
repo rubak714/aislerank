@@ -12,13 +12,11 @@ AisleRank sorts products for real searches, and checks whether a smarter machine
 ![Milestone 1 of 4](docs/assets/badges/milestone.svg)
 [![License: MIT](docs/assets/badges/license.svg)](LICENSE)
 
-[The idea](#-from-parcels-to-products) ·
-[Two shelves](#-two-searches-two-winners) ·
-[The sorting hall](#-the-sorting-hall) ·
-[Shift report](#-shift-report) ·
-[Hand sort](#-rubaiya-against-the-machines) ·
+[For a ten-year-old](#-if-a-ten-year-old-asks-me) ·
+[Results](#-shift-report) ·
+[Play](#-rubaiya-against-the-machines) ·
 [Start it](#-start-it) ·
-[Customs declaration](#-customs-declaration)
+[Who made what](#-customs-declaration)
 
 </div>
 
@@ -28,69 +26,172 @@ AisleRank sorts products for real searches, and checks whether a smarter machine
 > Claude, an AI assistant, wrote the code so far. The [customs declaration](#-customs-declaration) says exactly
 > who packed what.
 
+<br>
+
 ## 🧒 If a ten-year-old asks me
 
-If I cannot explain it to a child, I have not understood it myself. So this is how I would do it.
+If I cannot explain it to a child, I have not understood it myself.
 
-> **What did you make?**
-> Imagine a giant toy shop. You ask for "a red car without a remote control". A helper runs off and comes back
-> with ten toys. The best one should be right at the front. My project is a contest to find the best helper.
->
-> **Who is in the contest?**
-> The first helper only listens for your *words*. If a box says "red" and "car", she brings it. The second helper
-> thinks about what you *mean*. He knows that a car and a truck are a bit alike. The third one closes his eyes and
-> grabs anything.
->
-> **Why do you let him play? That is silly!**
-> Because sometimes he is lucky! If another helper is not better than closed eyes, I should not hire that helper.
->
-> **And how do you know who is good?**
-> Before the contest, people looked at every toy and wrote on a card: *exactly right*, *almost*, *goes with it* or
-> *wrong*. The helpers never see the cards. A right toy at the front gives many points, at the back only a few.
->
-> **So who won?**
-> The one who thinks about meaning, but only by a tiny bit. If you beat your friend by one point, are you really
-> better, or was it luck? You play again, many times. The computer did that 5,000 times, and the answer was: could be
-> luck. So nobody gets the trophy yet.
->
-> **Can I play too?**
-> Yes! [Here](#-rubaiya-against-the-machines).
+<img src="docs/assets/contest.svg" alt="A child asks for a red car without a remote control. Three helpers bring toys: one listens for words, one thinks about the meaning, one closes the eyes and grabs anything." width="100%">
 
-**The same question, two other people**
+**What did you make?** \
+A contest. You ask for a toy, three helpers run off, and the best toy should be right at the front.
 
-| Who asks | What I say |
-|---|---|
-| ☕ A colleague, during the break | "You know when a new scanner arrives and everybody says it is better? I check if that is true, only for a search box." |
-| 🧑‍🔬 An engineer | "I compare a BM25 index with MiniLM embeddings on 1,000 judged ESCI queries, by NDCG@10, with a paired bootstrap interval. The difference is not proven." |
+**Why does the one with closed eyes play? That is silly!** \
+Because sometimes that helper is lucky! If the others are not better than closed eyes, I should not hire them.
+
+**So who won?** \
+The one who thinks about meaning, but only by a tiny bit. If you beat your friend by one point, are you better, or
+just lucky? The computer played the contest again 5,000 times. The answer was: could be luck. So nobody gets the
+trophy yet.
+
+**Can I play too?** \
+[Yes!](#-rubaiya-against-the-machines)
+
+<details>
+<summary>☕ And if a colleague or an engineer asks me</summary>
+
+<br>
+
+**A colleague, during the break:** "You know when a new scanner arrives and everybody says it is better? I check if
+that is true, only for a search box."
+
+**An engineer:** "I compare a BM25 index with MiniLM embeddings on 1,000 judged ESCI queries, by NDCG@10, with a
+paired bootstrap interval. The difference is not proven."
+
+</details>
+
+<br>
 
 ## 📦 From parcels to products
 
-I work as a sortation associate. A parcel comes down the belt, and it has to end up in the right place. A search
-engine has the same job. It only has products instead of parcels, and a shopper who does not want to wait.
+I work as a sortation associate. A parcel comes down the belt, and it has to end up in the right place. A search box
+has the same job, only with products, and with a shopper who does not want to wait.
 
-| In a parcel hall | In a search box | In this project |
-|---|---|---|
-| Parcels on the belt | Products that could fit | About 20 judged products for each search |
-| The address on the label | The words the shopper typed | "snack bars without sugar" |
-| The right chute | The top of the results | Exact matches first |
-| A mis-sort | A product nobody asked for, in first place | Counted for every sorter |
-| Two scanners that disagree | Two rankers that disagree | Compared search by search |
-| "The new machine is better" | "The AI model is better" | Not believed until measured |
+| 📦 At the belt | 🔎 In a search box |
+|---|---|
+| The address on the label | The words the shopper typed |
+| The right chute | The top of the results |
+| A mis-sort | A product nobody asked for, in first place |
+| "The new machine is better!" | "The AI model is better!" |
 
-People judged every product: **E**xact, **S**ubstitute, **C**omplement or **I**rrelevant for its search. The
-sorters never see these judgements.
+In both places, I believe the last line only after measuring it.
+
+<br>
 
 ## 🔀 Two searches, two winners
 
 <img src="docs/assets/shelves.svg" alt="Shelves of ten products for two searches. For sunglasses without nose pads the keyword machine starts with an exact match and the meaning machine with an irrelevant product. For snack bars without sugar it is the other way round." width="100%">
 
-Both searches say "without". For the sunglasses, the meaning machine puts a mis-sort at the very front. For the
-snack bars, the keyword machine does. I picked these two because they disagree. The average over 1,000 searches is
-in the [shift report](#-shift-report).
+Each box is one product, the best place is on the left. For the sunglasses, the meaning machine starts with a red box:
+a mis-sort. For the snack bars, the keyword machine does.
+
+I picked these two because they disagree. The fair answer comes from 1,000 searches.
+
+<br>
+
+## 📋 Shift report
+
+<img src="docs/assets/scoreboard.svg" alt="Bars with the score of every machine, and a line for every comparison. Keywords are clearly better than random order. The meaning machine is slightly ahead of keywords, but its line includes zero." width="100%">
+
+🧠 **The smarter machine is not proven better.** Its average is a little higher, but that can be luck.
+
+🚫 **"Without" is a difficult word.** On 65 searches with "without", "not" or "no", the meaning machine scores lower. That
+is a small group, so it is a lead to follow and not a result.
+
+🔒 **The final exam is still closed.** These numbers come from the practice searches.
+
+<details>
+<summary>📊 All numbers as tables</summary>
+
+<br>
+
+1,000 searches, 19,858 products. NDCG@10 is 1 when the ten products shown are in the best possible order. An exact
+match counts ten times as much as a substitute, as in Amazon's paper. MRR@10 only asks how early the first exact match
+comes.
+
+<!-- results -->
+**All scores**
+
+| Ranker | NDCG@10 | MRR@10 | First product is exact | First product is irrelevant |
+|---|---:|---:|---:|---:|
+| Random order | 0.573 | 0.598 | 41.9% | 17.6% |
+| Keyword search (BM25) | 0.706 | 0.756 | 62.7% | 10.4% |
+| Search by meaning (MiniLM, not trained by me) | 0.713 | 0.765 | 64.3% | 8.6% |
+| Both combined | open | open | open | open |
+
+<br>
+
+**Who beats whom**
+
+| Compared | Difference in NDCG@10 | 95% interval | |
+|---|---:|---|---|
+| keyword against random | +0.132 | +0.117 to +0.148 | better |
+| meaning against keyword | +0.007 | -0.004 to +0.018 | not proven |
+
+<br>
+
+**Difficult kinds of searches**
+
+| Kind of query | Queries | Keyword | Meaning |
+|---|---:|---:|---:|
+| says without, not or no | 65 | 0.580 | 0.527 |
+| contains a number | 217 | 0.694 | 0.692 |
+| one or two words | 198 | 0.720 | 0.733 |
+| six or more words | 135 | 0.653 | 0.658 |
+<!-- /results -->
+
+</details>
+
+<br>
+
+## 🙋 Rubaiya against the machines
+
+Sorting is something I do with my own hands, so there is a place for me too. Ten searches with six products each, which
+I will sort before I see any judgement. Same products, same score, no excuses.
+
+<!-- hand sort -->
+| Sorter | Score (1 is perfect) | Mis-sorts at the front |
+|---|---:|---:|
+| 🔤 Keyword machine | 0.784 | 1 of 10 |
+| 🧠 Meaning machine | 0.737 | 1 of 10 |
+| 📦 Rubaiya, by hand | shift not worked yet | |
+<!-- /hand sort -->
+
+🎮 **Work the same shift:** download the project and open [docs/index.html](docs/index.html) in a browser. If the machines
+beat you, take comfort: they never once asked for a coffee.
+
+<br>
+
+## 📮 Undeliverable, or just human?
+
+Real searches from the 1,000. People do not type like a test file, and this is why search is hard.
+
+> 🛑 **"test only, do not order"** \
+> Nobody wants to buy anything.
+
+> 😮‍💨 **"definitely not paid enough for this"** \
+> A mood, or perhaps the text on a mug.
+
+> 🪢 **"jump rope without the rope"** \
+> Sounds like a joke, but cordless jump ropes exist.
+
+> 🎧 **"1 airpod not charging case"** \
+> Is the case not charging, or is the case not wanted?
+
+<br>
 
 ## 🏭 The sorting hall
 
 <img src="docs/assets/sorting-hall.svg" alt="Judged products arrive, are split by query, go through four sorters and end at one inspection. The test queries wait behind a locked door." width="100%">
+
+People judged every product as **E**xact, **S**ubstitute, **C**omplement or **I**rrelevant. The machines never see these
+judgements. Only the inspection does.
+
+<details>
+<summary>📏 The house rules, and why they exist</summary>
+
+<br>
 
 | House rule | Why |
 |---|---|
@@ -101,71 +202,15 @@ in the [shift report](#-shift-report).
 | The keyword index is written without a search library | it is the core data structure, and a test compares it with an established one |
 | The test searches stay locked | they are for the very last measurement, once |
 
-## 📋 Shift report
 
-1,000 searches, 19,858 products. The score is NDCG@10: 1 means that the ten products shown are in the best
-possible order. An exact match counts ten times as much as a substitute, as in Amazon's paper. MRR@10 only asks
-how early the first exact match comes.
+</details>
 
-<!-- results -->
-| Ranker | NDCG@10 | MRR@10 | First product is exact | First product is irrelevant |
-|---|---:|---:|---:|---:|
-| Random order | 0.573 | 0.598 | 41.9% | 17.6% |
-| Keyword search (BM25) | 0.706 | 0.756 | 62.7% | 10.4% |
-| Search by meaning (MiniLM, not trained by me) | 0.713 | 0.765 | 64.3% | 8.6% |
-| Both combined | open | open | open | open |
-
-| Compared | Difference in NDCG@10 | 95% interval | |
-|---|---:|---|---|
-| keyword against random | +0.132 | +0.117 to +0.148 | better |
-| meaning against keyword | +0.007 | -0.004 to +0.018 | not proven |
-
-| Kind of query | Queries | Keyword | Meaning |
-|---|---:|---:|---:|
-| says without, not or no | 65 | 0.580 | 0.527 |
-| contains a number | 217 | 0.694 | 0.692 |
-| one or two words | 198 | 0.720 | 0.733 |
-| six or more words | 135 | 0.653 | 0.658 |
-<!-- /results -->
-
-**What this shift says**
-
-- The meaning machine is **not proven better** than plain keywords. Its average is higher, but that can be luck.
-- On searches with "without", "not" or "no", it scores lower. These are only 65 searches, so it is a lead to
-  follow, not a result.
-- All numbers come from validation searches. The final test is still ahead.
-
-## 🙋 Rubaiya against the machines
-
-Sorting is something I do with my own hands, so there is a place for me in the table too. Ten searches with six
-products each, which I will sort before I see any judgement. Same products, same score, no excuses.
-
-<!-- hand sort -->
-| Sorter | Score (1 is perfect) | Mis-sorts at the front |
-|---|---:|---:|
-| 🔤 Keyword machine | 0.784 | 1 of 10 |
-| 🧠 Meaning machine | 0.737 | 1 of 10 |
-| 📦 Rubaiya, by hand | shift not worked yet | |
-<!-- /hand sort -->
-
-You can work the same shift: download the project and open [docs/index.html](docs/index.html) in a browser. It
-needs no installation. If the machines beat you, take comfort: they never once asked for a coffee.
-
-## 📮 Undeliverable, or just human?
-
-Real searches from the 1,000. People do not type like a test file, and this is why search is hard.
-
-| Somebody typed | What makes it hard |
-|---|---|
-| "test only, do not order" | nobody wants to buy anything |
-| ",how to view my orders that are not listed" | a customer service question in the wrong box |
-| "definitely not paid enough for this" | a mood, or perhaps the text on a mug |
-| "jump rope without the rope" | sounds like a joke, but cordless jump ropes exist |
-| "1 airpod not charging case" | is the case not charging, or is the case not wanted? |
+<br>
 
 ## 🚀 Start it
 
-Python 3.12 or newer. The 1,000 searches are included, so the first run only downloads the language model (83 MB).
+You need Python 3.12 or newer. The 1,000 searches are included, so the first run only downloads the language model
+(83 MB).
 
 ```bash
 git clone https://github.com/rubak714/aislerank
@@ -177,6 +222,11 @@ pytest
 python -m aislerank evaluate       # about 3 minutes on 4 processor cores
 ```
 
+<details>
+<summary>🎛️ All commands</summary>
+
+<br>
+
 | Command | What it does |
 |---|---|
 | `python -m aislerank evaluate` | lets every sorter work and writes the shift report |
@@ -186,6 +236,11 @@ python -m aislerank evaluate       # about 3 minutes on 4 processor cores
 | `python -m aislerank handsort` | adds my own hand sort to the table |
 | `python -m aislerank declare` | writes the customs declaration |
 | `python -m aislerank data` | rebuilds all sets from Amazon's files, 1.2 GB to download |
+
+
+</details>
+
+<br>
 
 ## 🚦 How a change gets in
 
@@ -208,19 +263,25 @@ flowchart LR
 ```
 
 The first 49 commits built the base directly on the main branch. Since then, every change takes this way. GitHub
-[repeats the measurement](.github/workflows/repeat-the-shift.yml) when the code or the data changes. The open work is
-in the [issues](https://github.com/rubak714/aislerank/issues), and the ones marked *by-hand* are for me alone.
+[repeats the measurement](.github/workflows/repeat-the-shift.yml) when the code or the data changes.
 
-## 🗺️ Next stops
+<br>
 
-| | Milestone | Status |
-|---|---|---|
-| 1 | **Measure:** data, scores, keyword and meaning machine | built, my own parts are open |
-| 2 | **Learn:** train an own ranking model with PyTorch and study its mistakes | next |
-| 3 | **Serve:** search page and API in Docker, speed under load | planned |
-| 4 | **Release:** refuse a worse model, roll back, and unlock the test searches once | planned |
+## 🚚 Next stops
 
-## 🗝️ Small dictionary
+<img src="docs/assets/route.svg" alt="Four stops: measure is built with my own parts still open, learn is next, serve and release are planned." width="100%">
+
+The open work is in the [issues](https://github.com/rubak714/aislerank/issues). The ones marked *by-hand* are for me
+alone.
+
+<br>
+
+## 📖 Small dictionary
+
+<details>
+<summary>The big words, in small words</summary>
+
+<br>
 
 | The big word | What it means | Like |
 |---|---|---|
@@ -233,13 +294,23 @@ in the [issues](https://github.com/rubak714/aislerank/issues), and the ones mark
 | **95% interval** | the range that is still believable after playing the contest again and again | "between 8 and 10 minutes to school" |
 | **Mis-sort** | a wrong product in first place | a sock in the fridge |
 
-## ⚠️ What this parcel does not contain
 
-- **Finding.** Amazon's search had already preselected the products. This project only sorts them.
-- **Other languages.** English searches only, with the title, brand and colour of each product.
-- **A perfectly fresh test.** About a quarter of the products in Amazon's test part also appear in its training
-  part, with other searches.
-- **Sales.** Good scores here do not show that anybody buys more. That needs a test with real customers.
+</details>
+
+<br>
+
+## 🚧 What this parcel does not contain
+
+🔎 **Finding.** Amazon's search had already preselected the products. This project only sorts them.
+
+🌍 **Other languages.** English searches only, with the title, brand and colour of each product.
+
+🧪 **A perfectly fresh test.** About a quarter of the products in Amazon's test part also appear in its training part, with
+other searches.
+
+💶 **Sales.** Good scores here do not show that anybody buys more. That needs a test with real customers.
+
+<br>
 
 ## 🧾 Customs declaration
 
@@ -267,6 +338,8 @@ in the [issues](https://github.com/rubak714/aislerank/issues), and the ones mark
 
 A row only gets a date together with a proof. A [test](tests/test_declaration.py) refuses a date without one. My
 open parts are described in [my contribution](docs/my-contribution.md).
+
+<br>
 
 ## 📚 Return address
 
