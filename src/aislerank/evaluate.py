@@ -116,7 +116,9 @@ def summarise(results: pd.DataFrame, slow: dict[str, float]) -> dict:
 
 def table(report: dict) -> str:
     lines = [
-        "**All scores**",
+        "### 🏅 Who sorted best?",
+        "",
+        "Higher is better, except in the last column.",
         "",
         "| Ranker | NDCG@10 | MRR@10 | First product is exact | First product is irrelevant |",
         "|---|---:|---:|---:|---:|",
@@ -130,7 +132,8 @@ def table(report: dict) -> str:
             )
         else:
             lines.append(f"| {label} | open | open | open | open |")
-    lines += ["", "<br>", "", "**Who beats whom**", ""]
+    lines += ["", "<br>", "", "### 🍀 Better, or only lucky?", ""]
+    lines += ["If the interval includes zero, it may have been luck.", ""]
     lines += ["| Compared | Difference in NDCG@10 | 95% interval | |", "|---|---:|---|---|"]
     for name, d in report["comparisons"].items():
         # The whole range has to be above zero before the word "better" is allowed.
@@ -139,7 +142,8 @@ def table(report: dict) -> str:
             f"| {name.replace(' - ', ' against ')} | {d['mean']:+.3f} "
             f"| {d['low']:+.3f} to {d['high']:+.3f} | {verdict} |"
         )
-    lines += ["", "<br>", "", "**Difficult kinds of searches**", ""]
+    lines += ["", "<br>", "", "### 🧗 The difficult searches", ""]
+    lines += ["The same score, but only for one kind of search at a time.", ""]
     lines += ["| Kind of query | Queries | Keyword | Meaning |", "|---|---:|---:|---:|"]
     for kind, k in report["kinds"].items():
         lines.append(f"| {kind} | {k['queries']} | {k['keyword']:.3f} | {k['meaning']:.3f} |")

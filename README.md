@@ -111,7 +111,9 @@ match counts ten times as much as a substitute, as in Amazon's paper. MRR@10 onl
 comes.
 
 <!-- results -->
-**All scores**
+### 🏅 Who sorted best?
+
+Higher is better, except in the last column.
 
 | Ranker | NDCG@10 | MRR@10 | First product is exact | First product is irrelevant |
 |---|---:|---:|---:|---:|
@@ -122,7 +124,9 @@ comes.
 
 <br>
 
-**Who beats whom**
+### 🍀 Better, or only lucky?
+
+If the interval includes zero, it may have been luck.
 
 | Compared | Difference in NDCG@10 | 95% interval | |
 |---|---:|---|---|
@@ -131,7 +135,9 @@ comes.
 
 <br>
 
-**Difficult kinds of searches**
+### 🧗 The difficult searches
+
+The same score, but only for one kind of search at a time.
 
 | Kind of query | Queries | Keyword | Meaning |
 |---|---:|---:|---:|
