@@ -23,3 +23,9 @@ def test_links_to_files_work():
     links = re.findall(r'(?:\]\(|src=")((?!http|#)[^)#"]+)', README)
     assert links
     assert [link for link in links if not Path(link).exists()] == []
+
+
+def test_pictures_do_not_depend_on_other_websites():
+    """Badges drawn by another website once showed up as broken pictures."""
+    pictures = re.findall(r'(?:!\[[^\]]*\]\(|src=")(http[^)"]+)', README)
+    assert [link for link in pictures if not link.startswith("https://github.com/")] == []

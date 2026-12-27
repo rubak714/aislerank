@@ -6,11 +6,11 @@
 AisleRank sorts products for real searches, and checks whether a smarter machine really sorts better.
 
 [![CI](https://github.com/rubak714/aislerank/actions/workflows/ci.yml/badge.svg)](https://github.com/rubak714/aislerank/actions/workflows/ci.yml)
-![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)
-![ONNX Runtime](https://img.shields.io/badge/ONNX-Runtime-6D28D9?logo=onnx&logoColor=white)
-![Amazon ESCI data](https://img.shields.io/badge/data-Amazon%20ESCI-B45309)
-![Milestone 1 of 4](https://img.shields.io/badge/milestone-1%20of%204-0F766E)
-[![License: MIT](https://img.shields.io/badge/license-MIT-BE123C)](LICENSE)
+![Python 3.12 or newer](docs/assets/badges/python.svg)
+![ONNX Runtime](docs/assets/badges/onnx.svg)
+![Data: Amazon ESCI](docs/assets/badges/data.svg)
+![Milestone 1 of 4](docs/assets/badges/milestone.svg)
+[![License: MIT](docs/assets/badges/license.svg)](LICENSE)
 
 [The idea](#-from-parcels-to-products) ·
 [Two shelves](#-two-searches-two-winners) ·
