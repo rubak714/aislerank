@@ -34,7 +34,7 @@ If I cannot explain it to a child, I have not understood it myself. So this is h
 
 > **What did you make?**
 > Imagine a giant toy shop. You ask for "a red car without a remote control". A helper runs off and comes back
-> with ten toys. The best one should be right at the front. I built a contest to find the best helper.
+> with ten toys. The best one should be right at the front. My project is a contest to find the best helper.
 >
 > **Who is in the contest?**
 > The first helper only listens for your *words*. If a box says "red" and "car", she brings it. The second helper
@@ -50,7 +50,7 @@ If I cannot explain it to a child, I have not understood it myself. So this is h
 >
 > **So who won?**
 > The one who thinks about meaning, but only by a tiny bit. If you beat your friend by one point, are you really
-> better, or was it luck? You play again, many times. I did that inside the computer, and the answer was: could be
+> better, or was it luck? You play again, many times. The computer did that 5,000 times, and the answer was: could be
 > luck. So nobody gets the trophy yet.
 >
 > **Can I play too?**
