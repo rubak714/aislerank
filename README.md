@@ -28,6 +28,41 @@ AisleRank sorts products for real searches, and checks whether a smarter machine
 > Claude, an AI assistant, wrote the code so far. The [customs declaration](#-customs-declaration) says exactly
 > who packed what.
 
+## 🧒 If a ten-year-old asks me
+
+If I cannot explain it to a child, I have not understood it myself. So this is how I would do it.
+
+> **What did you make?**
+> Imagine a giant toy shop. You ask for "a red car without a remote control". A helper runs off and comes back
+> with ten toys. The best one should be right at the front. My project is a contest to find the best helper.
+>
+> **Who is in the contest?**
+> The first helper only listens for your *words*. If a box says "red" and "car", she brings it. The second helper
+> thinks about what you *mean*. He knows that a car and a truck are a bit alike. The third one closes his eyes and
+> grabs anything.
+>
+> **Why do you let him play? That is silly!**
+> Because sometimes he is lucky! If another helper is not better than closed eyes, I should not hire that helper.
+>
+> **And how do you know who is good?**
+> Before the contest, people looked at every toy and wrote on a card: *exactly right*, *almost*, *goes with it* or
+> *wrong*. The helpers never see the cards. A right toy at the front gives many points, at the back only a few.
+>
+> **So who won?**
+> The one who thinks about meaning, but only by a tiny bit. If you beat your friend by one point, are you really
+> better, or was it luck? You play again, many times. The computer did that 5,000 times, and the answer was: could be
+> luck. So nobody gets the trophy yet.
+>
+> **Can I play too?**
+> Yes! [Here](#-rubaiya-against-the-machines).
+
+**The same question, two other people**
+
+| Who asks | What I say |
+|---|---|
+| ☕ A colleague, during the break | "You know when a new scanner arrives and everybody says it is better? I check if that is true, only for a search box." |
+| 🧑‍🔬 An engineer | "I compare a BM25 index with MiniLM embeddings on 1,000 judged ESCI queries, by NDCG@10, with a paired bootstrap interval. The difference is not proven." |
+
 ## 📦 From parcels to products
 
 I work as a sortation associate. A parcel comes down the belt, and it has to end up in the right place. A search
@@ -159,6 +194,19 @@ python -m aislerank evaluate       # about 3 minutes on 4 processor cores
 | 2 | **Learn:** train an own ranking model with PyTorch and study its mistakes | next |
 | 3 | **Serve:** search page and API in Docker, speed under load | planned |
 | 4 | **Release:** refuse a worse model, roll back, and unlock the test searches once | planned |
+
+## 🗝️ Small dictionary
+
+| The big word | What it means | Like |
+|---|---|---|
+| **Ranking** | putting things in order, best first | the queue for the swing, but fair |
+| **Inverted index** | a list that says for every word where to find it | the last pages of a school book |
+| **BM25** | points for equal words, and rare words give more | "giraffe" helps more than "the" |
+| **Embedding** | a place on a map where similar things live close together | "sofa" and "couch" are neighbours |
+| **NDCG@10** | points for the first ten products, and the front counts most | a race where the first places get the big medals |
+| **Validation and test** | the practice test and the real exam | nobody may see the exam before |
+| **95% interval** | the range that is still believable after playing the contest again and again | "between 8 and 10 minutes to school" |
+| **Mis-sort** | a wrong product in first place | a sock in the fridge |
 
 ## ⚠️ What this parcel does not contain
 
