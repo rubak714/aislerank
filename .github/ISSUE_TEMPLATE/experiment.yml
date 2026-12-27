@@ -3,7 +3,7 @@ description: Write down the guess before measuring
 body:
   - type: textarea
     id: question
-    attributes: {label: What is the question?}
+    attributes: {label: "What is the question?"}
     validations: {required: true}
   - type: textarea
     id: guess
@@ -11,5 +11,5 @@ body:
     validations: {required: true}
   - type: textarea
     id: decide
-    attributes: {label: Which number would change my mind?}
+    attributes: {label: "Which number would change my mind?"}
     validations: {required: true}
