@@ -1,0 +1,25 @@
+"""The README may only show what the project measured and declared."""
+
+import json
+import re
+from pathlib import Path
+
+from aislerank import declaration, evaluate, handsort
+
+README = Path("README.md").read_text(encoding="utf-8")
+
+
+def test_measured_numbers():
+    report = json.loads(Path("reports/validation.json").read_text(encoding="utf-8"))
+    assert evaluate.table(report) in README
+
+
+def test_hand_sort_and_declaration():
+    assert handsort.table() in README
+    assert declaration.table() in README
+
+
+def test_links_to_files_work():
+    links = re.findall(r'(?:\]\(|src=")((?!http|#)[^)#"]+)', README)
+    assert links
+    assert [link for link in links if not Path(link).exists()] == []
