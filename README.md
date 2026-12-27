@@ -150,3 +150,12 @@ python -m aislerank evaluate       # about 3 minutes on 4 processor cores
 | `python -m aislerank handsort` | adds my own hand sort to the table |
 | `python -m aislerank declare` | writes the customs declaration |
 | `python -m aislerank data` | rebuilds all sets from Amazon's files, 1.2 GB to download |
+
+## 🗺️ Next stops
+
+| | Milestone | Status |
+|---|---|---|
+| 1 | **Measure:** data, scores, keyword and meaning machine | built, my own parts are open |
+| 2 | **Learn:** train an own ranking model with PyTorch and study its mistakes | next |
+| 3 | **Serve:** search page and API in Docker, speed under load | planned |
+| 4 | **Release:** refuse a worse model, roll back, and unlock the test searches once | planned |
