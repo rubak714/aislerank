@@ -99,3 +99,19 @@ how early the first exact match comes.
 - On searches with "without", "not" or "no", it scores lower. These are only 65 searches, so it is a lead to
   follow, not a result.
 - All numbers come from validation searches. The final test is still ahead.
+
+## 🙋 Rubaiya against the machines
+
+Sorting is something I do with my own hands, so there is a place for me in the table too. Ten searches with six
+products each, which I will sort before I see any judgement. Same products, same score, no excuses.
+
+<!-- hand sort -->
+| Sorter | Score (1 is perfect) | Mis-sorts at the front |
+|---|---:|---:|
+| 🔤 Keyword machine | 0.784 | 1 of 10 |
+| 🧠 Meaning machine | 0.737 | 1 of 10 |
+| 📦 Rubaiya, by hand | shift not worked yet | |
+<!-- /hand sort -->
+
+You can work the same shift: download the project and open [docs/index.html](docs/index.html) in a browser. It
+needs no installation. If the machines beat you, take comfort: they never once asked for a coffee.
