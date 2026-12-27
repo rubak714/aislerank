@@ -172,8 +172,8 @@ python -m aislerank evaluate       # about 3 minutes on 4 processor cores
 
 > **Would you accept a parcel with "various things" on the customs form?** Me neither. So here is what is in this
 > box and who packed it. Claude wrote the code, the tests and these texts, in my voice. I am responsible for them,
-> because this is my repository. To make the work my own, I take the core parts out again, one by one, and write
-> them myself. The tests decide whether my version holds.
+> because this is my repository. To make the work my own, I will take the core parts out again, one by one, and
+> write them myself. The tests decide whether my version holds.
 
 <!-- declaration -->
 | In the box | Packed by | Rebuilt by my own hands | Proof |
@@ -192,7 +192,7 @@ python -m aislerank evaluate       # about 3 minutes on 4 processor cores
 **Rebuilt by hand so far: 0 of 6.**
 <!-- /declaration -->
 
-A row only gets a date together with a proof. A [test](tests/test_declaration.py) refuses a date without one. My two
+A row only gets a date together with a proof. A [test](tests/test_declaration.py) refuses a date without one. My
 open parts are described in [my contribution](docs/my-contribution.md).
 
 ## 📚 Return address
