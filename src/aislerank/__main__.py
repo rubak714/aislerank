@@ -18,7 +18,7 @@ from pathlib import Path
 import pandas as pd
 
 from aislerank import data, declaration, handsort, shelf
-from aislerank.evaluate import REPORT, by_score, fill, rank_all, save, summarise, table
+from aislerank.evaluate import REPORT, by_score, fill, rank_all, save, summarise
 from aislerank.keyword import KeywordIndex
 from aislerank.meaning import MeaningIndex
 
@@ -37,9 +37,13 @@ def build_data() -> None:
 
 
 def evaluate() -> None:
-    report = summarise(*rank_all(validation()))
-    save(report)
-    print(table(report))
+    results, slowest = rank_all(validation())
+    report = summarise(results, slowest)
+    save(results, report)
+    for name, score in report["rankers"].items():
+        print(f"{name:8} {score['ndcg']:.3f}")
+    for name, d in report["comparisons"].items():
+        print(f"{name}: {d['mean']:+.4f}, between {d['low']:+.4f} and {d['high']:+.4f}")
     slow = {name: f"{value:.1f} ms" for name, value in report["p95_ms"].items()}
     print("\nSlowest 5% of queries take longer than:", slow)
 
