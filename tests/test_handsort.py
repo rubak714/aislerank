@@ -41,4 +41,4 @@ def test_every_round_of_the_game_can_be_won_and_lost():
 
 def test_the_hand_sort_row_stays_empty_until_there_is_a_file(monkeypatch, tmp_path):
     monkeypatch.setattr(handsort, "MY_SORT", tmp_path / "missing.json")
-    assert "shift not worked yet" in table()
+    assert "not sorted yet" in table()
