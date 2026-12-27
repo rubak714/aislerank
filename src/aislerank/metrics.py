@@ -14,3 +14,8 @@ def ndcg(labels: list[str], k: int = 10) -> float:
     ideal = float(best @ discount[: len(best)])
     shown = gains[:k]
     return float(shown @ discount[: len(shown)]) / ideal if ideal else 0.0
+
+
+def reciprocal_rank(labels: list[str], k: int = 10) -> float:
+    """1 if the first product is an exact match, 1/2 if it is the second, 0 after k."""
+    return next((1 / place for place, label in enumerate(labels[:k], 1) if label == "E"), 0.0)
