@@ -2,7 +2,7 @@
 <title>The first ten products of each ranker, as shelves</title>
 <rect width="960" height="418" rx="14" fill="#FBF6EC" stroke="#D6C3A0"/>
 <text x="30" y="44" font-size="20" font-weight="700" fill="#3F2E16">“sunglasses without nose pads”</text>
-<text x="30" y="92" font-size="16" fill="#3F2E16">Keyword machine</text>
+<text x="30" y="92" font-size="16" fill="#3F2E16">Keyword search</text>
 <rect x="250" y="64" width="60" height="42" rx="5" fill="#0F766E"/><text x="280" y="92" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">E</text>
 <rect x="318" y="64" width="60" height="42" rx="5" fill="#0F766E"/><text x="348" y="92" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">E</text>
 <rect x="386" y="64" width="60" height="42" rx="5" fill="#0F766E"/><text x="416" y="92" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">E</text>
@@ -14,7 +14,7 @@
 <rect x="794" y="64" width="60" height="42" rx="5" fill="#0F766E"/><text x="824" y="92" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">E</text>
 <rect x="862" y="64" width="60" height="42" rx="5" fill="#0F766E"/><text x="892" y="92" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">E</text>
 <rect x="244" y="108" width="684" height="6" rx="2" fill="#A67C45"/>
-<text x="30" y="154" font-size="16" fill="#3F2E16">Meaning machine</text>
+<text x="30" y="154" font-size="16" fill="#3F2E16">Semantic search</text>
 <rect x="250" y="126" width="60" height="42" rx="5" fill="#BE123C"/><text x="280" y="154" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">I</text>
 <rect x="318" y="126" width="60" height="42" rx="5" fill="#0F766E"/><text x="348" y="154" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">E</text>
 <rect x="386" y="126" width="60" height="42" rx="5" fill="#0F766E"/><text x="416" y="154" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">E</text>
@@ -27,7 +27,7 @@
 <rect x="862" y="126" width="60" height="42" rx="5" fill="#0F766E"/><text x="892" y="154" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">E</text>
 <rect x="244" y="170" width="684" height="6" rx="2" fill="#A67C45"/>
 <text x="30" y="218" font-size="20" font-weight="700" fill="#3F2E16">“snack bars without sugar”</text>
-<text x="30" y="266" font-size="16" fill="#3F2E16">Keyword machine</text>
+<text x="30" y="266" font-size="16" fill="#3F2E16">Keyword search</text>
 <rect x="250" y="238" width="60" height="42" rx="5" fill="#BE123C"/><text x="280" y="266" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">I</text>
 <rect x="318" y="238" width="60" height="42" rx="5" fill="#0F766E"/><text x="348" y="266" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">E</text>
 <rect x="386" y="238" width="60" height="42" rx="5" fill="#0F766E"/><text x="416" y="266" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">E</text>
@@ -39,7 +39,7 @@
 <rect x="794" y="238" width="60" height="42" rx="5" fill="#B45309"/><text x="824" y="266" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">S</text>
 <rect x="862" y="238" width="60" height="42" rx="5" fill="#0F766E"/><text x="892" y="266" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">E</text>
 <rect x="244" y="282" width="684" height="6" rx="2" fill="#A67C45"/>
-<text x="30" y="328" font-size="16" fill="#3F2E16">Meaning machine</text>
+<text x="30" y="328" font-size="16" fill="#3F2E16">Semantic search</text>
 <rect x="250" y="300" width="60" height="42" rx="5" fill="#B45309"/><text x="280" y="328" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">S</text>
 <rect x="318" y="300" width="60" height="42" rx="5" fill="#0F766E"/><text x="348" y="328" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">E</text>
 <rect x="386" y="300" width="60" height="42" rx="5" fill="#0F766E"/><text x="416" y="328" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">E</text>

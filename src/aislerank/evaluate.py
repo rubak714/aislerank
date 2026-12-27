@@ -1,11 +1,17 @@
-"""Rank the judged products of every query with every ranker and compare the results.
+"""The experiment: every method sorts the same products, and one score judges all of them.
 
-A fair competition has simple rules: everybody gets the same parcels, nobody sees the answers, and
-the same inspector gives the points. This file is that competition.
+Problem: "The new model feels better" is not a result. A fair comparison needs equal conditions.
+Input: judged pairs of search and product (data/validation.parquet).
+Output: reports/validation.json, the tables in the README and a picture.
 
-1. rank_all: every machine sorts the products of every search.
-2. summarise: calculate the averages, and compare the machines search by search.
+1. rank_all: every method sorts the products of every search.
+2. summarise: calculate the averages, and compare the methods search by search.
 3. table and fill: write the result into the README, so no number is ever typed by hand.
+
+Why this way: every method has the same function score(query, product_ids). So this file does not
+need to know how a method works, and a new method needs only one more entry in rank_all.
+Related: keyword.py and meaning.py sort, metrics.py judges, scoreboard.py draws.
+To test it: pytest tests/test_evaluate.py
 """
 
 import json
@@ -23,13 +29,15 @@ from aislerank.keyword import KeywordIndex
 from aislerank.meaning import MeaningIndex
 from aislerank.metrics import ndcg, paired_difference, reciprocal_rank
 from aislerank.scoreboard import draw
+from aislerank.tables import html
 
 NAMES = {
     "random": "Random order",
     "keyword": "Keyword search (BM25)",
-    "meaning": "Search by meaning (MiniLM, not trained by me)",
-    "fused": "Both combined",
+    "meaning": "Semantic search (ready-made MiniLM)",
+    "fused": "Both combined (reserved for me)",
 }
+COLUMN = {"random": "Random", "keyword": "Keyword", "meaning": "Semantic", "fused": "Combined"}
 REPORT = Path("reports/validation.json")
 README = Path("README.md")
 PICTURE = Path("docs/assets/scoreboard.svg")
@@ -43,22 +51,23 @@ def rank_all(pairs: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, float]]:
     """One row per query and ranker, and the slowest-5% time of a query in milliseconds."""
     products = dict(zip(pairs.product_id, pairs.text, strict=True))
     indexes = {"keyword": KeywordIndex(products), "meaning": MeaningIndex(products)}
-    # Random order takes part too. A machine that cannot beat dice is not worth its electricity.
+    # Random order takes part too. A model that cannot beat dice is not worth its electricity.
     dice = random.Random(0)
     rows, seconds = [], {name: [] for name in indexes}
     for query_id, group in pairs.groupby("query_id"):
         query, ids = group["query"].iloc[0], group.product_id.tolist()
         rankings = {"random": dice.sample(ids, len(ids))}
         for name, index in indexes.items():
-            # Take the time with a stopwatch. Even a good answer is useless if it comes too late.
+            # A good answer is useless if it comes too late. This is only the time for sorting on
+            # this computer, not of a website. For the model, it includes reading the search.
             start = time.perf_counter()
             rankings[name] = by_score(ids, index.score(query, ids))
             seconds[name].append(time.perf_counter() - start)
         # The combined ranking is not written yet. Until then, its row simply stays open.
         with suppress(NotImplementedError):
             rankings["fused"] = fuse_rankings([rankings["keyword"], rankings["meaning"]])
-        # Only now does the inspector open the envelope with the judgements.
-        # No machine has seen them.
+        # Only now are the labels used. No method has seen them.
+        # A dictionary connects each product ID with its label: {"B01": "E", "B02": "I"}.
         label = dict(zip(ids, group.label, strict=True))
         for name, ranking in rankings.items():
             labels = [label[pid] for pid in ranking]
@@ -114,40 +123,74 @@ def summarise(results: pd.DataFrame, slow: dict[str, float]) -> dict:
     return report
 
 
+def in_words(comparison: str) -> str:
+    """meaning - keyword -> Semantic against Keyword"""
+    new, old = comparison.split(" - ")
+    return f"{COLUMN[new]} against {COLUMN[old].lower()}"
+
+
 def table(report: dict) -> str:
-    lines = [
-        "### 🏅 Who sorted best?",
-        "",
-        "Higher is better, except in the last column.",
-        "",
-        "| Ranker | NDCG@10 | MRR@10 | First product is exact | First product is irrelevant |",
-        "|---|---:|---:|---:|---:|",
-    ]
+    scores = []
     for name, label in NAMES.items():
-        if name in report["rankers"]:
-            r = report["rankers"][name]
-            lines.append(
-                f"| {label} | {r['ndcg']:.3f} | {r['mrr']:.3f} "
-                f"| {r['first_is_exact']:.1%} | {r['first_is_irrelevant']:.1%} |"
-            )
-        else:
-            lines.append(f"| {label} | open | open | open | open |")
-    lines += ["", "<br>", "", "### 🍀 Better, or only lucky?", ""]
-    lines += ["If the interval includes zero, it may have been luck.", ""]
-    lines += ["| Compared | Difference in NDCG@10 | 95% interval | |", "|---|---:|---|---|"]
+        r = report["rankers"].get(name)
+        scores.append(
+            [
+                label,
+                f"{r['ndcg']:.3f}",
+                f"{r['mrr']:.3f}",
+                f"{r['first_is_exact']:.1%}",
+                f"{r['first_is_irrelevant']:.1%}",
+            ]
+            if r
+            else [label, "open", "open", "open", "open"]
+        )
+    luck = []
     for name, d in report["comparisons"].items():
         # The whole range has to be above zero before the word "better" is allowed.
-        verdict = "better" if d["low"] > 0 else "worse" if d["high"] < 0 else "not proven"
-        lines.append(
-            f"| {name.replace(' - ', ' against ')} | {d['mean']:+.3f} "
-            f"| {d['low']:+.3f} to {d['high']:+.3f} | {verdict} |"
-        )
-    lines += ["", "<br>", "", "### 🧗 The difficult searches", ""]
-    lines += ["The same score, but only for one kind of search at a time.", ""]
-    lines += ["| Kind of query | Queries | Keyword | Meaning |", "|---|---:|---:|---:|"]
-    for kind, k in report["kinds"].items():
-        lines.append(f"| {kind} | {k['queries']} | {k['keyword']:.3f} | {k['meaning']:.3f} |")
-    return "\n".join(lines)
+        verdict = "✅ better" if d["low"] > 0 else "❌ worse" if d["high"] < 0 else "🤷 not proven"
+        interval = f"{d['low']:+.3f} to {d['high']:+.3f}"
+        luck.append([in_words(name), f"{d['mean']:+.3f}", interval, verdict])
+    machines = [name for name in ("keyword", "meaning") if name in report["rankers"]]
+    kinds = [
+        [kind, str(k["queries"]), *(f"{k[name]:.3f}" for name in machines)]
+        for kind, k in report["kinds"].items()
+    ]
+    share = 480 // len(machines)
+    return "\n".join(
+        [
+            "### 🏅 The scores",
+            "",
+            "Averages over all searches. Higher is better, except in the last column.",
+            "",
+            html(
+                {
+                    "Machine": 320,
+                    "NDCG@10": 110,
+                    "MRR@10": 110,
+                    "First product is right": 150,
+                    "First product is wrong": 150,
+                },
+                scores,
+            ),
+            "",
+            "### 🍀 Better, or only lucky?",
+            "",
+            "If the range includes zero, it may have been luck.",
+            "",
+            html(
+                {"Compared": 280, "Gain in NDCG@10": 160, "95% interval": 200, "Verdict": 200}, luck
+            ),
+            "",
+            "### 🧗 Difficult kinds of searches",
+            "",
+            "The same NDCG@10, but only for one kind of search at a time.",
+            "",
+            html(
+                {"Kind of search": 240, "Searches": 120} | {COLUMN[m]: share for m in machines},
+                kinds,
+            ),
+        ]
+    )
 
 
 def fill(section: str, content: str) -> None:

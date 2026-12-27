@@ -1,10 +1,14 @@
 """python -m aislerank data | evaluate | check | failures | pictures | handsort | declare
 
-The control panel of the hall. Every command is one button:
+This file connects a command with the function that does the work. For example:
 
     python -m aislerank evaluate
 
-At the bottom, COMMANDS connects each button with the function that does the work.
+Input: one word on the command line. Output: a report, a picture or a table in the README.
+Why one file: every command starts here, so there is one place to look. COMMANDS at the bottom is a
+dictionary from the word to its function. A new command needs one more line there.
+Related: evaluate.py measures, data.py builds the data, declaration.py checks who made what.
+To test it: python -m aislerank check
 """
 
 import argparse
@@ -18,7 +22,7 @@ from aislerank.evaluate import REPORT, by_score, fill, rank_all, save, summarise
 from aislerank.keyword import KeywordIndex
 from aislerank.meaning import MeaningIndex
 
-# Two searches where the machines disagree. They were picked for the picture, not for the score.
+# Two searches where the methods disagree. They were picked for the picture, not for the score.
 EXAMPLES = ["sunglasses without nose pads", "snack bars without sugar"]
 
 
@@ -56,7 +60,7 @@ def check() -> None:
 
 def failures() -> None:
     results, _ = rank_all(validation())
-    # A mis-sort: people called the product irrelevant, and the machine put it first.
+    # The worst mistake: people called the product irrelevant, and the model put it first.
     wrong = results[(results.ranker == "meaning") & (results.first_label == "I")]
     path = Path("reports/failures.csv")
     sample = wrong.sample(min(30, len(wrong)), random_state=7).sort_values("query")
@@ -78,7 +82,7 @@ def pictures() -> None:
         ids = group.product_id.tolist()
         label = dict(zip(ids, group.label, strict=True))
         rows = []
-        for name, index in {"Keyword machine": keyword, "Meaning machine": meaning}.items():
+        for name, index in {"Keyword search": keyword, "Semantic search": meaning}.items():
             rows.append((name, [label[pid] for pid in by_score(ids, index.score(query, ids))]))
         shelves.append((query, rows))
     Path("docs/assets/shelves.svg").write_text(shelf.draw(shelves), encoding="utf-8")

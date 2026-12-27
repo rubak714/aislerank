@@ -1,15 +1,15 @@
-"""Draw the shift report as a picture, so nobody has to start with a table.
+"""Draw the results as a picture, so nobody has to start with a table.
 
-The bars at the top answer "how good is each machine?". The lines below answer "or was it luck?",
+The bars at the top answer "how good is each method?". The lines below answer "or was it luck?",
 one for every comparison. A line that touches zero means: this can still be luck.
 """
 
 INK, SOFT, BAR, GREY = "#3F2E16", "#7A6748", "#1D4ED8", "#8A8172"
 NAMES = {
     "random": "🎲 Random order",
-    "keyword": "🔤 Keyword machine",
-    "meaning": "🧠 Meaning machine",
-    "fused": "🤝 Both together",
+    "keyword": "🔤 Keyword search",
+    "meaning": "🧠 Semantic search",
+    "fused": "🤝 Both combined",
 }
 
 
@@ -20,10 +20,10 @@ def draw(report: dict) -> str:
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 {height}" role="img" '
         'font-family="Segoe UI, Helvetica, Arial, sans-serif">',
-        "<title>Scores of all machines, and which differences could be luck</title>",
+        "<title>Scores of all methods, and which differences could be luck</title>",
         f'<rect width="960" height="{height}" rx="14" fill="#FBF6EC" stroke="#D6C3A0"/>',
-        text(40, 48, "How good is the shelf?", 22, bold=True),
-        text(40, 74, "1 would be the best possible order for all 1,000 searches", 16, SOFT),
+        text(40, 48, "How good is the order? (NDCG@10)", 22, bold=True),
+        text(40, 74, "1 would be the best possible order in all 1,000 searches", 16, SOFT),
     ]
     for row, (name, label) in enumerate(NAMES.items()):
         y = 98 + 54 * row
@@ -65,7 +65,7 @@ def draw(report: dict) -> str:
             "✅ better" if d["low"] > 0 else "❌ worse" if d["high"] < 0 else "🤷 could be luck"
         )
         parts += [
-            text(40, y + 6, name.replace(" - ", " against "), 18),
+            text(40, y + 6, name.replace(" - ", " against ").replace("meaning", "semantic"), 18),
             f'<path d="M{low:.0f} {y}H{high:.0f}" stroke="{BAR}" stroke-width="5" '
             'stroke-linecap="round"/>',
             f'<circle cx="{dot:.0f}" cy="{y}" r="9" fill="{BAR}" stroke="#FBF6EC" '

@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 554" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<title>Scores of all machines, and which differences could be luck</title>
+<title>Scores of all methods, and which differences could be luck</title>
 <rect width="960" height="554" rx="14" fill="#FBF6EC" stroke="#D6C3A0"/>
-<text x="40" y="48" font-size="22" fill="#3F2E16" font-weight="700">How good is the shelf?</text>
-<text x="40" y="74" font-size="16" fill="#7A6748">1 would be the best possible order for all 1,000 searches</text>
+<text x="40" y="48" font-size="22" fill="#3F2E16" font-weight="700">How good is the order? (NDCG@10)</text>
+<text x="40" y="74" font-size="16" fill="#7A6748">1 would be the best possible order in all 1,000 searches</text>
 <text x="40" y="121" font-size="18" fill="#3F2E16">🎲 Random order</text>
 <rect x="270" y="98" width="310" height="32" rx="4" fill="#8A8172"/>
 <text x="592" y="121" font-size="18" fill="#3F2E16" font-weight="700">0.573</text>
-<text x="40" y="175" font-size="18" fill="#3F2E16">🔤 Keyword machine</text>
+<text x="40" y="175" font-size="18" fill="#3F2E16">🔤 Keyword search</text>
 <rect x="270" y="152" width="381" height="32" rx="4" fill="#1D4ED8"/>
 <text x="663" y="175" font-size="18" fill="#3F2E16" font-weight="700">0.706</text>
-<text x="40" y="229" font-size="18" fill="#3F2E16">🧠 Meaning machine</text>
+<text x="40" y="229" font-size="18" fill="#3F2E16">🧠 Semantic search</text>
 <rect x="270" y="206" width="385" height="32" rx="4" fill="#1D4ED8"/>
 <text x="667" y="229" font-size="18" fill="#3F2E16" font-weight="700">0.713</text>
-<text x="40" y="283" font-size="18" fill="#3F2E16">🤝 Both together</text>
+<text x="40" y="283" font-size="18" fill="#3F2E16">🤝 Both combined</text>
 <rect x="270" y="260" width="540" height="32" rx="4" fill="none" stroke="#7A6748" stroke-dasharray="6 6"/>
 <text x="286" y="282" font-size="16" fill="#7A6748">open, reserved for me</text>
 <path d="M40 326H920" stroke="#D6C3A0"/>
@@ -23,7 +23,7 @@
 <path d="M704 442H784" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
 <circle cx="744" cy="442" r="9" fill="#1D4ED8" stroke="#FBF6EC" stroke-width="2"/>
 <text x="808" y="448" font-size="17" fill="#3F2E16" font-weight="700">✅ better</text>
-<text x="40" y="502" font-size="18" fill="#3F2E16">meaning against keyword</text>
+<text x="40" y="502" font-size="18" fill="#3F2E16">semantic against keyword</text>
 <path d="M390 496H447" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
 <circle cx="419" cy="496" r="9" fill="#1D4ED8" stroke="#FBF6EC" stroke-width="2"/>
 <text x="471" y="502" font-size="17" fill="#3F2E16" font-weight="700">🤷 could be luck</text>
