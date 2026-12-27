@@ -1,9 +1,10 @@
 <div align="center">
 
-<img src="docs/assets/label.svg" alt="AisleRank as a shipping label: from Rubaiya, sortation associate, to whoever typed the search" width="820">
+<img src="docs/assets/label.svg" alt="AisleRank as a shipping label: from Rubaiya, sortation associate, to whoever typed the search" width="780">
 
-**A shopper types "sunglasses without nose pads". Which pair goes to the front of the shelf?**
-AisleRank sorts products for real searches, and checks whether a smarter machine really sorts better.
+# AisleRank
+
+**Which product should a shopper see first? And is the AI really better at choosing it?**
 
 [![CI](https://github.com/rubak714/aislerank/actions/workflows/ci.yml/badge.svg)](https://github.com/rubak714/aislerank/actions/workflows/ci.yml)
 ![Python 3.12 or newer](docs/assets/badges/python.svg)
@@ -12,346 +13,498 @@ AisleRank sorts products for real searches, and checks whether a smarter machine
 ![Milestone 1 of 4](docs/assets/badges/milestone.svg)
 [![License: MIT](docs/assets/badges/license.svg)](LICENSE)
 
-[For a ten-year-old](#-if-a-ten-year-old-asks-me) ·
-[Results](#-shift-report) ·
-[Play](#-rubaiya-against-the-machines) ·
-[Start it](#-start-it) ·
-[Who made what](#-customs-declaration)
-
 </div>
 
-> [!IMPORTANT]
-> **This is a learning project, and it is not finished.** The data is public and was published by Amazon for
-> research. The project has no connection to Amazon and says nothing about how Amazon's own search works.
-> Claude, an AI assistant, wrote the code so far. The [customs declaration](#-customs-declaration) says exactly
-> who packed what.
+AisleRank sorts products for real shopping searches. It compares a simple keyword search with an AI language model, and
+measures which one puts the right products first.
 
-<br>
+**The name:** an *aisle* is the way between two shelves in a shop. *Rank* means putting things in order. AisleRank brings
+the right product to the front of the aisle.
 
-## 🧒 If a ten-year-old asks me
+> [!NOTE]
+> **Project status: milestone 1 of 4.** The experiment works and can be repeated. Training an own model, a search page and
+> a release check are planned. This is an independent learning project with public research data. It is not an Amazon
+> project. How AI helped, and what is mine: [my contributions](#-development-approach-and-personal-contributions).
 
-If I cannot explain it to a child, I have not understood it myself.
+## 🧭 Find your way
 
-<img src="docs/assets/contest.svg" alt="A child asks for a red car without a remote control. Three helpers bring toys: one listens for words, one thinks about the meaning, one closes the eyes and grabs anything." width="100%">
+<table>
+<tr><th width="280" align="left">You have</th><th width="560" align="left">Go to</th></tr>
+<tr><td>⏰ One minute</td><td><a href="#-the-project-in-60-seconds">The project in 60 seconds</a></td></tr>
+<tr><td>🎮 Five minutes</td><td><a href="#-try-the-game">The game</a>, <a href="#-how-it-works-in-simple-words">how it works</a> and the <a href="#-results-and-what-they-mean">results</a></td></tr>
+<tr><td>🔧 An engineer's questions</td><td><a href="#-architecture-and-data-flow">Architecture</a>, <a href="#-how-the-experiment-works">method</a>, <a href="#-tests-and-automatic-checks">tests</a> and <a href="#-current-limits">limits</a></td></tr>
+<tr><td>📚 Time to learn</td><td><a href="docs/glossary.md">Glossary</a>, <a href="docs/explained-three-ways.md">ten ideas explained three ways</a>, <a href="docs/learning-guide.md">learning guide</a></td></tr>
+<tr><td>🎯 A job to fill</td><td><a href="docs/job-alignment.md">How the project fits the job</a>, with the gaps</td></tr>
+</table>
 
-**What did you make?** \
-A contest. You ask for a toy, three helpers run off, and the best toy should be right at the front.
+## ⏰ The project in 60 seconds
 
-**Why does the one with closed eyes play? That is silly!** \
-Because sometimes that helper is lucky! If the others are not better than closed eyes, I should not hire them.
+<table>
+<tr><th width="200" align="left">Question</th><th width="640" align="left">Answer</th></tr>
+<tr><td>❓ The problem</td><td>Shoppers look at the first few results. If the right product is in place 15, it is almost invisible.</td></tr>
+<tr><td>🛠️ What I compare</td><td>Random order, keyword search (BM25) and semantic search (a ready-made AI model called MiniLM).</td></tr>
+<tr><td>📦 The data</td><td>1,000 real shopping searches with 19,858 answers from people about how well a product fits.</td></tr>
+<tr><td>📊 The result</td><td>Both methods are clearly better than random. The AI is slightly ahead, but <b>not proven better</b> than keyword search.</td></tr>
+<tr><td>💡 Why it matters</td><td>AI costs more time and money. Before giving it a trophy, I check if it earned one.</td></tr>
+<tr><td>🔜 What is next</td><td>Combine both methods, then teach the model with shopping examples.</td></tr>
+</table>
 
-**So who won?** \
-The one who thinks about meaning, but only by a tiny bit. If you beat your friend by one point, are you better, or
-just lucky? The computer played the contest again 5,000 times. The answer was: could be luck. So nobody gets the
-trophy yet.
+<img src="docs/assets/scoreboard.svg" alt="Bar chart of the scores. Keyword and semantic search are clearly better than random order. Semantic search is slightly ahead of keyword search, but the interval includes zero." width="840">
 
-**Can I play too?** \
-[Yes!](#-rubaiya-against-the-machines)
+## 🔤 Short words you will meet
+
+<table>
+<tr><th width="160" align="left">Short</th><th width="280" align="left">Long</th><th width="400" align="left">In simple words</th></tr>
+<tr><td><b>AI</b> / <b>ML</b></td><td>Artificial Intelligence / Machine Learning</td><td>Software for "thinking" tasks / software that learns from examples</td></tr>
+<tr><td><b>NLP</b></td><td>Natural Language Processing</td><td>Computers working with human language</td></tr>
+<tr><td><b>ESCI</b></td><td>Exact, Substitute, Complement, Irrelevant</td><td>Four labels: how well does a product fit?</td></tr>
+<tr><td><b>BM25</b></td><td>Best Matching 25</td><td>Points for equal words, more for rare words</td></tr>
+<tr><td><b>MiniLM</b></td><td>all-MiniLM-L6-v2</td><td>A small language model made by others</td></tr>
+<tr><td><b>ONNX</b></td><td>Open Neural Network Exchange</td><td>A file format for models</td></tr>
+<tr><td><b>NDCG@10</b></td><td>Normalized Discounted Cumulative Gain</td><td>Score for the first 10 products. 1 is perfect.</td></tr>
+<tr><td><b>MRR@10</b></td><td>Mean Reciprocal Rank</td><td>How early does the first exact product appear?</td></tr>
+<tr><td><b>P95</b></td><td>95th percentile</td><td>95 of 100 searches are faster than this</td></tr>
+<tr><td><b>CI</b></td><td>Continuous Integration</td><td>A robot that tests every change</td></tr>
+</table>
+
+Every other word is in the [full glossary](docs/glossary.md), with an example for each one.
+
+## 🚚 Why I built this: from sorting parcels to sorting products
+
+I work as a sortation associate at Amazon. A parcel arrives, and it has to go to the right place. A search box has a
+similar job: a product has to go to the right place on the page.
+
+I also have a master's degree in Communication Systems and Networks from TH Köln, and I want to work as a software engineer
+for machine learning. This project connects the job I do with the job I want.
+
+It uses only public data. It contains nothing from my workplace and says nothing about how Amazon's own search works.
+Unlike me, the ranking model does not need a coffee break.
+
+## 💼 The business problem
+
+These people have a problem when the order is wrong:
+
+<table>
+<tr><th width="200" align="left">Who</th><th width="320" align="left">The problem</th><th width="320" align="left">What a good order changes</th></tr>
+<tr><td>🛍️ Shopper</td><td>Types a clear wish and gets something else</td><td>Finds the product without scrolling</td></tr>
+<tr><td>🏪 Shop</td><td>Has the right product, but nobody sees it</td><td>The right product is visible</td></tr>
+<tr><td>👩‍💻 Search team</td><td>Has to decide if a new AI model is worth its cost</td><td>Decides with a measured gain and not with a feeling</td></tr>
+</table>
+
+**The expected value:** better first results, and no money for a model that is not better. I measure the quality of the
+order. I have **not** measured sales, because this needs a real shop and real customers.
+
+## 🧒 How it works, in simple words
+
+> **You ask a friend:** "Bring me a red car, but without a remote control!"
+
+<img src="docs/assets/contest.svg" alt="Three helpers bring toys. The first one listens to the words, the second one thinks about the meaning, the third one grabs anything with closed eyes." width="840">
+
+Three helpers run to the toy box.
+
+- 🔤 **The first one listens to your words.** You said "red" and "car", so it looks for these words.
+- 🧠 **The second one thinks about what you mean.** It also finds a toy that is called "racer".
+- 🎲 **The third one closes its eyes** and takes anything.
+
+Then we look: who has the best toy in front? We play this 1,000 times and count.
+
+**Why does the third one play?** Because it is sometimes lucky. If a clever helper is not better than closed eyes, it is not
+that clever.
+
+**Who won?** The second one had a tiny bit more points than the first one. That is like winning a card game by one point. So
+nobody gets the trophy yet.
 
 <details>
-<summary>☕ And if a colleague or an engineer asks me</summary>
+<summary>💼 The same for a recruiter</summary>
 
 <br>
 
-**A colleague, during the break:** "You know when a new scanner arrives and everybody says it is better? I check if
-that is true, only for a search box."
-
-**An engineer:** "I compare a BM25 index with MiniLM embeddings on 1,000 judged ESCI queries, by NDCG@10, with a
-paired bootstrap interval. The difference is not proven."
+The project compares a cheap, proven method with an AI model on the same 1,000 searches. The AI has a slightly better
+average, but the difference is too small to trust. A team would save money by keeping the simple method until a new model is
+clearly better.
 
 </details>
 
-<br>
-
-## 📦 From parcels to products
-
-I work as a sortation associate. A parcel comes down the belt, and it has to end up in the right place. A search box
-has the same job, only with products, and with a shopper who does not want to wait.
-
-| 📦 At the belt | 🔎 In a search box |
-|---|---|
-| The address on the label | The words the shopper typed |
-| The right chute | The top of the results |
-| A mis-sort | A product nobody asked for, in first place |
-| "The new machine is better!" | "The AI model is better!" |
-
-In both places, I believe the last line only after measuring it.
+<details>
+<summary>🔧 The same for an engineer</summary>
 
 <br>
 
-## 🔀 Two searches, two winners
+The task is re-ranking judged candidates. An own BM25 index is compared with a MiniLM bi-encoder by NDCG@10 and MRR@10, with
+a paired bootstrap interval over queries. All ideas on three levels: [explained three ways](docs/explained-three-ways.md).
 
-<img src="docs/assets/shelves.svg" alt="Shelves of ten products for two searches. For sunglasses without nose pads the keyword machine starts with an exact match and the meaning machine with an irrelevant product. For snack bars without sugar it is the other way round." width="100%">
+</details>
 
-Each box is one product, the best place is on the left. For the sunglasses, the meaning machine starts with a red box:
-a mis-sort. For the snack bars, the keyword machine does.
+## 🎮 Try the game
 
-I picked these two because they disagree. The fair answer comes from 1,000 searches.
+You sort ten real searches yourself, and see if you beat the machines. After each search, the game shows your score, the
+reason for it, and what both methods did. Three short questions wait at the end.
 
-<br>
+<img src="docs/assets/game.png" alt="The game after one search: six products with labels, a score with a reason, and the orders of keyword search and semantic search" width="420">
 
-## 📋 Shift report
+**How to start:** [download the project](https://github.com/rubak714/aislerank/archive/refs/heads/main.zip), unpack it, and
+open `docs/index.html` in a browser. Nothing has to be installed. There is no online version yet.
 
-<img src="docs/assets/scoreboard.svg" alt="Bars with the score of every machine, and a line for every comparison. Keywords are clearly better than random order. The meaning machine is slightly ahead of keywords, but its line includes zero." width="100%">
+These are the results so far. My own row stays empty until I have sorted all ten searches, once and without looking:
 
-🧠 **The smarter machine is not proven better.** Its average is a little higher, but that can be luck.
+<!-- hand sort -->
+<table>
+<tr><th width="360" align="left">Sorter</th><th width="240" align="left">Score (1 is perfect)</th><th width="240" align="left">Wrong product in front</th></tr>
+<tr><td>🔤 Keyword search</td><td>0.784</td><td>1 of 10</td></tr>
+<tr><td>🧠 Semantic search</td><td>0.737</td><td>1 of 10</td></tr>
+<tr><td>📦 Rubaiya, by hand</td><td>not sorted yet</td><td></td></tr>
+</table>
+<!-- /hand sort -->
 
-🚫 **"Without" is a difficult word.** On 65 searches with "without", "not" or "no", the meaning machine scores lower. That
-is a small group, so it is a lead to follow and not a result.
+## 📂 The data
 
-🔒 **The final exam is still closed.** These numbers come from the practice searches.
+The [Shopping Queries Dataset](https://github.com/amazon-science/esci-data) was published by Amazon for research. It has
+real searches, and people judged how well each product fits. The four labels are called ESCI:
+
+<img src="docs/assets/esci-example.svg" alt="A shopper searches for black wireless headphones. Black wireless headphones are exact, white ones are a substitute, a case is a complement and a coffee mug is irrelevant." width="840">
+
+The products in this picture are an invented example. Four words help to read the rest:
+
+<table>
+<tr><th width="240" align="left">Word</th><th width="600" align="left">Example</th></tr>
+<tr><td><b>Query</b> (the search)</td><td>"black wireless headphones"</td></tr>
+<tr><td><b>Product</b></td><td>One pair of headphones in the shop</td></tr>
+<tr><td><b>Query-product pair</b></td><td>This search together with this one product</td></tr>
+<tr><td><b>Label</b></td><td>The answer of a person for this pair: E, S, C or I</td></tr>
+</table>
+
+**Pairs are not products.** The validation set has 1,000 searches and 19,858 judged pairs. They contain 19,527 different
+products, because some products were judged for more than one search.
+
+The searches are split like at school, so that nobody sees the exam too early:
+
+<table>
+<tr><th width="200" align="left">Part</th><th width="140" align="left">Searches</th><th width="240" align="left">Like</th><th width="260" align="left">Used today?</th></tr>
+<tr><td>Training</td><td>5,000</td><td>Exercises</td><td>🔜 No, prepared for milestone 2</td></tr>
+<tr><td>Validation</td><td>1,000</td><td>A practice test</td><td>✅ Yes, for all results here</td></tr>
+<tr><td>Test</td><td>2,000</td><td>The final exam</td><td>🔒 No, locked until the end</td></tr>
+</table>
+
+## 🧩 Architecture and data flow
+
+The data goes from left to right. Dashed boxes are not built yet:
+
+```mermaid
+flowchart LR
+    A[(Amazon ESCI<br/>public data)] --> B[Pick and split<br/>the searches]
+    B --> V[(1,000 validation<br/>searches)]
+    V --> R[🎲 Random order]
+    V --> K[🔤 Keyword search<br/>BM25]
+    V --> M[🧠 Semantic search<br/>MiniLM]
+    V -.-> F[🤝 Both combined<br/>my part, still open]
+    R & K & M --> E[📏 Score and<br/>check for luck]
+    F -.-> E
+    E --> P[(Report, tables<br/>and pictures)]
+    classDef step fill:#DBEAFE,stroke:#1D4ED8,color:#172554
+    classDef data fill:#FBF6EC,stroke:#A67C45,color:#3F2E16
+    classDef open fill:#F3F4F6,stroke:#6B7280,color:#374151,stroke-dasharray:5 5
+    class B,R,K,M,E step
+    class A,V,P data
+    class F open
+```
+
+No method sees the labels. Only the scoring step does. More details, design decisions and their price:
+[architecture](docs/architecture.md)
+
+## 🔩 The methods
+
+<table>
+<tr><th width="160" align="left">Method</th><th width="300" align="left">How it decides</th><th width="190" align="left">Good at</th><th width="190" align="left">Weak at</th></tr>
+<tr><td>🎲 Random order</td><td>It does not decide. It is the line to beat.</td><td>Showing how much is luck</td><td>Everything else</td></tr>
+<tr><td>🔤 <a href="src/aislerank/keyword.py">Keyword search</a></td><td>Counts equal words. Rare words give more points. The index is written by hand, without a search library.</td><td>Exact words, speed, clear reasons</td><td>"Sofa" and "couch"</td></tr>
+<tr><td>🧠 <a href="src/aislerank/meaning.py">Semantic search</a></td><td>Turns each text into 384 numbers. Similar meaning gives similar numbers.</td><td>Different words with the same meaning</td><td>Small words such as "without"</td></tr>
+<tr><td>🤝 <a href="src/aislerank/fusion.py">Both combined</a></td><td>Not written yet</td><td>To be measured</td><td>To be measured</td></tr>
+</table>
+
+I did not train the model. MiniLM was trained by other people and is used as it is. That makes it a fair first question: how
+far does a ready-made model get?
+
+Two real searches show that both methods have good and bad days. The best place is on the left:
+
+<img src="docs/assets/shelves.svg" alt="Two searches with ten products each. For sunglasses without nose pads, keyword search starts with an exact product and semantic search with an irrelevant one. For snack bars without sugar, it is the other way round." width="840">
+
+I picked these two searches because the methods disagree. The fair answer needs all 1,000.
+
+## 🔬 How the experiment works
+
+1. **Same products for everybody.** For each search, all methods sort the same judged products.
+2. **Same score for everybody.** NDCG@10 gives points for good products, and most points for the first places.
+3. **Compare search by search.** Some searches are hard for every method. Comparing pairs removes this effect.
+4. **Check for luck.** A 95% interval shows how much the gain could move. If it includes zero, the gain is not proven.
+5. **Lock the final exam.** 2,000 test searches wait until all decisions are made.
 
 <details>
-<summary>📊 All numbers as tables</summary>
+<summary>🔧 The rules behind it, for engineers</summary>
 
 <br>
 
-1,000 searches, 19,858 products. NDCG@10 is 1 when the ten products shown are in the best possible order. An exact
-match counts ten times as much as a substitute, as in Amazon's paper. MRR@10 only asks how early the first exact match
-comes.
+<table>
+<tr><th width="320" align="left">Rule</th><th width="520" align="left">Why</th></tr>
+<tr><td>Split by search and not by row</td><td>Products of one search in two sets would leak answers.</td></tr>
+<tr><td>Shuffle the rows</td><td>Equal scores keep the row order, so the order must not give away the labels.</td></tr>
+<tr><td>Gains E 1, S 0.1, C 0.01, I 0</td><td>The same values as in Amazon's paper.</td></tr>
+<tr><td>Bootstrap with 5,000 rounds</td><td>Draws the 1,000 measured differences again, with replacement. It does <b>not</b> create new customers.</td></tr>
+<tr><td>Compare BM25 with a library</td><td>An own index can have own mistakes. A test looks for them.</td></tr>
+<tr><td>Fixed seeds and file checks</td><td>Another computer gets the same data and the same order.</td></tr>
+</table>
+
+</details>
+
+## 📊 Results, and what they mean
+
+The program writes these tables from [validation.json](reports/validation.json). Nobody types a number by hand.
 
 <!-- results -->
-### 🏅 Who sorted best?
+### 🏅 The scores
 
-Higher is better, except in the last column.
+Averages over all searches. Higher is better, except in the last column.
 
-| Ranker | NDCG@10 | MRR@10 | First product is exact | First product is irrelevant |
-|---|---:|---:|---:|---:|
-| Random order | 0.573 | 0.598 | 41.9% | 17.6% |
-| Keyword search (BM25) | 0.706 | 0.756 | 62.7% | 10.4% |
-| Search by meaning (MiniLM, not trained by me) | 0.713 | 0.765 | 64.3% | 8.6% |
-| Both combined | open | open | open | open |
-
-<br>
+<table>
+<tr><th width="320" align="left">Machine</th><th width="110" align="left">NDCG@10</th><th width="110" align="left">MRR@10</th><th width="150" align="left">First product is right</th><th width="150" align="left">First product is wrong</th></tr>
+<tr><td>Random order</td><td>0.573</td><td>0.598</td><td>41.9%</td><td>17.6%</td></tr>
+<tr><td>Keyword search (BM25)</td><td>0.706</td><td>0.756</td><td>62.7%</td><td>10.4%</td></tr>
+<tr><td>Semantic search (ready-made MiniLM)</td><td>0.713</td><td>0.765</td><td>64.3%</td><td>8.6%</td></tr>
+<tr><td>Both combined (reserved for me)</td><td>open</td><td>open</td><td>open</td><td>open</td></tr>
+</table>
 
 ### 🍀 Better, or only lucky?
 
-If the interval includes zero, it may have been luck.
+If the range includes zero, it may have been luck.
 
-| Compared | Difference in NDCG@10 | 95% interval | |
-|---|---:|---|---|
-| keyword against random | +0.132 | +0.117 to +0.148 | better |
-| meaning against keyword | +0.007 | -0.004 to +0.018 | not proven |
+<table>
+<tr><th width="280" align="left">Compared</th><th width="160" align="left">Gain in NDCG@10</th><th width="200" align="left">95% interval</th><th width="200" align="left">Verdict</th></tr>
+<tr><td>Keyword against random</td><td>+0.132</td><td>+0.117 to +0.148</td><td>✅ better</td></tr>
+<tr><td>Semantic against keyword</td><td>+0.007</td><td>-0.004 to +0.018</td><td>🤷 not proven</td></tr>
+</table>
 
-<br>
+### 🧗 Difficult kinds of searches
 
-### 🧗 The difficult searches
+The same NDCG@10, but only for one kind of search at a time.
 
-The same score, but only for one kind of search at a time.
-
-| Kind of query | Queries | Keyword | Meaning |
-|---|---:|---:|---:|
-| says without, not or no | 65 | 0.580 | 0.527 |
-| contains a number | 217 | 0.694 | 0.692 |
-| one or two words | 198 | 0.720 | 0.733 |
-| six or more words | 135 | 0.653 | 0.658 |
+<table>
+<tr><th width="240" align="left">Kind of search</th><th width="120" align="left">Searches</th><th width="240" align="left">Keyword</th><th width="240" align="left">Semantic</th></tr>
+<tr><td>says without, not or no</td><td>65</td><td>0.580</td><td>0.527</td></tr>
+<tr><td>contains a number</td><td>217</td><td>0.694</td><td>0.692</td></tr>
+<tr><td>one or two words</td><td>198</td><td>0.720</td><td>0.733</td></tr>
+<tr><td>six or more words</td><td>135</td><td>0.653</td><td>0.658</td></tr>
+</table>
 <!-- /results -->
 
-</details>
+**What do these numbers say?**
 
-<br>
+🎲 **Random order already gets 0.573.** 43% of the pairs are exact matches, so even closed eyes find some. A score only means
+something next to this line.
 
-## 🙋 Rubaiya against the machines
+🔤 **Keyword search is hard to beat.** Shoppers often type words that are also in the title, such as a brand or a size.
 
-Sorting is something I do with my own hands, so there is a place for me too. Ten searches with six products each, which
-I will sort before I see any judgement. Same products, same score, no excuses.
+🤷 **The AI is not proven better.** Its average is a little higher. But the interval goes from a small loss to a small gain,
+so this may be luck. "Not proven" does not mean "equal". It means that these searches cannot decide it.
 
-<!-- hand sort -->
-| Sorter | Score (1 is perfect) | Mis-sorts at the front |
-|---|---:|---:|
-| 🔤 Keyword machine | 0.784 | 1 of 10 |
-| 🧠 Meaning machine | 0.737 | 1 of 10 |
-| 📦 Rubaiya, by hand | shift not worked yet | |
-<!-- /hand sort -->
+🚫 **AI is intelligent, but apparently the word "without" sometimes gives it a bad day.** On 65 searches with "without",
+"not" or "no", semantic search scores lower. The group is small, so this is a hint and not a proof.
 
-🎮 **Work the same shift:** download the project and open [docs/index.html](docs/index.html) in a browser. If the machines
-beat you, take comfort: they never once asked for a coffee.
+💶 **Simple can be the better choice.** With equal quality, keyword search is faster, cheaper and easier to explain.
 
-<br>
+**And the speed?** For 95 of 100 searches, sorting takes less than 0.2 ms with keywords and 10 ms with the model. This is
+only the sorting of about 20 products on one computer. It is **not** the speed of a website or an API.
 
-## 📮 Undeliverable, or just human?
+## 🔍 Mistakes, and what they teach
 
-Real searches from the 1,000. People do not type like a test file, and this is why search is hard.
+Searches by real people are not tidy. These are from the 1,000:
 
-> 🛑 **"test only, do not order"** \
-> Nobody wants to buy anything.
+> 🪢 **"jump rope without the rope"** sounds like a joke, but cordless jump ropes exist.
+>
+> 🎧 **"1 airpod not charging case"** Is the case not charging, or is the case not wanted?
+>
+> 😮‍💨 **"definitely not paid enough for this"** A mood, or the text on a mug?
 
-> 😮‍💨 **"definitely not paid enough for this"** \
-> A mood, or perhaps the text on a mug.
+What the experiment teaches so far:
 
-> 🪢 **"jump rope without the rope"** \
-> Sounds like a joke, but cordless jump ropes exist.
+- **An average hides things.** The groups of difficult searches show weak spots that one number does not show.
+- **"Without sugar" and "with sugar" look alike for the model.** Both are about sugar.
+- **Start simple.** Without the keyword baseline, the AI would look like a big success.
 
-> 🎧 **"1 airpod not charging case"** \
-> Is the case not charging, or is the case not wanted?
+30 wrong first places are collected in [failures.csv](reports/failures.csv). The reasons are empty, because reading them is
+[my task](docs/my-contribution.md).
 
-<br>
+## 🚀 Quick start
 
-## 🏭 The sorting hall
+You need [Python 3.12 or newer](https://www.python.org/downloads/) and [Git](https://git-scm.com/). Copy the block for your
+computer.
 
-<img src="docs/assets/sorting-hall.svg" alt="Judged products arrive, are split by query, go through four sorters and end at one inspection. The test queries wait behind a locked door." width="100%">
+**Windows, PowerShell**
 
-People judged every product as **E**xact, **S**ubstitute, **C**omplement or **I**rrelevant. The machines never see these
-judgements. Only the inspection does.
+```powershell
+git clone https://github.com/rubak714/aislerank
+cd aislerank
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+```
 
-<details>
-<summary>📏 The house rules, and why they exist</summary>
-
-<br>
-
-| House rule | Why |
-|---|---|
-| Random order also works a shift | 44% of the judged products are exact matches, so even chance gets a decent score |
-| Split by search, never by product | a search in both parts would test memory |
-| Shuffle the belt | with equal scores the first product wins, so the order must not give away the answer |
-| Every comparison gets an interval | a small average gain can be luck |
-| The keyword index is written without a search library | it is the core data structure, and a test compares it with an established one |
-| The test searches stay locked | they are for the very last measurement, once |
-
-
-</details>
-
-<br>
-
-## 🚀 Start it
-
-You need Python 3.12 or newer. The 1,000 searches are included, so the first run only downloads the language model
-(83 MB).
+**Windows, Git Bash**
 
 ```bash
 git clone https://github.com/rubak714/aislerank
 cd aislerank
 python -m venv .venv
-source .venv/bin/activate          # Windows, Git Bash: source .venv/Scripts/activate
+source .venv/Scripts/activate
 pip install -e ".[dev]"
-pytest
-python -m aislerank evaluate       # about 3 minutes on 4 processor cores
 ```
 
+**Linux and macOS**
+
+```bash
+git clone https://github.com/rubak714/aislerank
+cd aislerank
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+**Then, on every computer**
+
+```bash
+pytest                       # all tests, a few seconds
+python -m aislerank check    # repeats the experiment, about 3 minutes on 4 processor cores
+```
+
+The first `check` downloads the language model (83 MB). The 1,000 searches are already included.
+
 <details>
-<summary>🎛️ All commands</summary>
+<summary>⚠️ PowerShell says that running scripts is disabled?</summary>
 
 <br>
 
-| Command | What it does |
-|---|---|
-| `python -m aislerank evaluate` | lets every sorter work and writes the shift report |
-| `python -m aislerank check` | repeats the measurement and compares it with the report |
-| `python -m aislerank failures` | collects 30 searches with a mis-sort at the front |
-| `python -m aislerank pictures` | draws the shelves and packs the ten hand sort rounds |
-| `python -m aislerank handsort` | adds my own hand sort to the table |
-| `python -m aislerank declare` | writes the customs declaration |
-| `python -m aislerank data` | rebuilds all sets from Amazon's files, 1.2 GB to download |
+Allow it for this one window, then activate again:
 
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+```
 
 </details>
 
-<br>
-
-## 🚦 How a change gets in
-
-```mermaid
-flowchart LR
-    I[📝 Issue<br/>what is wrong or missing?] --> B[🌿 Branch<br/>a safe place to try]
-    B --> P[📬 Pull request<br/>what, how checked, who packed it]
-    P --> T{🔬 Automatic tests<br/>Linux and Windows}
-    P --> S{🔁 Repeat the shift<br/>same scores again?}
-    T -- red --> B
-    S -- red --> B
-    T -- green --> M[✅ Merge]
-    S -- green --> M
-    classDef step fill:#FBF6EC,stroke:#A67C45,color:#3F2E16
-    classDef gate fill:#6D28D9,stroke:#6D28D9,color:#fff
-    classDef done fill:#0F766E,stroke:#0F766E,color:#fff
-    class I,B,P step
-    class T,S gate
-    class M done
-```
-
-The first 49 commits built the base directly on the main branch. Since then, every change takes this way. GitHub
-[repeats the measurement](.github/workflows/repeat-the-shift.yml) when the code or the data changes.
-
-<br>
-
-## 🚚 Next stops
-
-<img src="docs/assets/route.svg" alt="Four stops: measure is built with my own parts still open, learn is next, serve and release are planned." width="100%">
-
-The open work is in the [issues](https://github.com/rubak714/aislerank/issues). The ones marked *by-hand* are for me
-alone.
-
-<br>
-
-## 📖 Small dictionary
-
 <details>
-<summary>The big words, in small words</summary>
+<summary>⌨️ All commands</summary>
 
 <br>
 
-| The big word | What it means | Like |
-|---|---|---|
-| **Ranking** | putting things in order, best first | the queue for the swing, but fair |
-| **Inverted index** | a list that says for every word where to find it | the last pages of a school book |
-| **BM25** | points for equal words, and rare words give more | "giraffe" helps more than "the" |
-| **Embedding** | a place on a map where similar things live close together | "sofa" and "couch" are neighbours |
-| **NDCG@10** | points for the first ten products, and the front counts most | a race where the first places get the big medals |
-| **Validation and test** | the practice test and the real exam | nobody may see the exam before |
-| **95% interval** | the range that is still believable after playing the contest again and again | "between 8 and 10 minutes to school" |
-| **Mis-sort** | a wrong product in first place | a sock in the fridge |
-
+<table>
+<tr><th width="320" align="left">Command</th><th width="520" align="left">What it does</th></tr>
+<tr><td><code>python -m aislerank check</code></td><td>Repeats the experiment and compares it with the saved report</td></tr>
+<tr><td><code>python -m aislerank evaluate</code></td><td>Runs the experiment and writes a new report</td></tr>
+<tr><td><code>python -m aislerank failures</code></td><td>Collects 30 searches with a wrong first product</td></tr>
+<tr><td><code>python -m aislerank pictures</code></td><td>Draws the example searches and prepares the game</td></tr>
+<tr><td><code>python -m aislerank handsort</code></td><td>Adds my own game result to the table</td></tr>
+<tr><td><code>python -m aislerank declare</code></td><td>Writes the contribution record</td></tr>
+<tr><td><code>python -m aislerank data</code></td><td>Builds all data sets again, 1.2 GB to download</td></tr>
+</table>
 
 </details>
 
-<br>
+## 📁 Code structure
 
-## 🚧 What this parcel does not contain
+```text
+aislerank/
+├── src/aislerank/     the program: one file, one job
+│   ├── data.py            picks and splits the searches
+│   ├── keyword.py         keyword search (BM25)
+│   ├── meaning.py         semantic search (MiniLM)
+│   ├── fusion.py          both combined, still open
+│   ├── metrics.py         NDCG, MRR and the check for luck
+│   └── evaluate.py        the experiment
+├── tests/             what must never break
+├── data/              1,000 judged searches
+├── reports/           measured results
+└── docs/              explanations, pictures and the game
+```
 
-🔎 **Finding.** Amazon's search had already preselected the products. This project only sorts them.
+What goes into each file and what comes out: [architecture](docs/architecture.md#what-each-file-does)
 
-🌍 **Other languages.** English searches only, with the title, brand and colour of each product.
+## 🧪 Tests and automatic checks
 
-🧪 **A perfectly fresh test.** About a quarter of the products in Amazon's test part also appear in its training part, with
-other searches.
+A wrong ruler gives wrong results. So the ruler is tested first:
 
-💶 **Sales.** Good scores here do not show that anybody buys more. That needs a test with real customers.
+<table>
+<tr><th width="280" align="left">What is checked</th><th width="560" align="left">How</th></tr>
+<tr><td>The score</td><td>Compared with a calculation by hand</td></tr>
+<tr><td>Keyword search</td><td>Compared with the library <code>bm25s</code></td></tr>
+<tr><td>The check for luck</td><td>A steady gain must be proven, and pure noise must not</td></tr>
+<tr><td>The data</td><td>No search may be in two sets</td></tr>
+<tr><td>This README</td><td>Tables must match the report, and links to files must work</td></tr>
+<tr><td>The contribution record</td><td>A date without a proof is refused</td></tr>
+</table>
 
-<br>
+GitHub runs [all tests](.github/workflows/ci.yml) on Linux and Windows for every change. A second workflow
+[repeats the whole experiment](.github/workflows/repeat-the-shift.yml) when code or data changes.
 
-## 🧾 Customs declaration
+## 🚧 Current limits
 
-> **Would you accept a parcel with "various things" on the customs form?** Me neither. So here is what is in this
-> box and who packed it. Claude wrote the code, the tests and these texts, in my voice. I am responsible for them,
-> because this is my repository. To make the work my own, I will take the core parts out again, one by one, and
-> write them myself. The tests decide whether my version holds.
+- **Sorting, not finding.** The products for each search were already selected. A full shop search has to find them first.
+- **English only,** with title, brand and colour. Descriptions and pictures are not used.
+- **No own model yet.** The AI model is ready-made.
+- **No API, no website, no monitoring.** The project runs on one computer.
+- **Labels are opinions.** People can disagree about what is exact.
+- **The locked test is not perfectly fresh.** About a quarter of its products also appear in Amazon's training part, with
+  other searches.
+- **No sales numbers.** A better order does not prove that anybody buys more.
+
+## 🤝 Development approach and personal contributions
+
+I develop this project with AI assistance, and I want to be open about it. Claude, an AI assistant, wrote the code, the tests
+and these texts, following my goals and feedback. The next step is to rebuild the core parts myself, one by one. The tests
+decide if my version holds.
 
 <!-- declaration -->
-| In the box | Packed by | Rebuilt by my own hands | Proof |
-|---|---|---|---|
-| The goal, the job it is for, and the rule that nothing is claimed that did not happen | Rubaiya |  |  |
-| The topic of product search and the dataset | ChatGPT suggested them, Rubaiya chose them |  |  |
-| [Combining two rankings](src/aislerank/fusion.py) | nobody yet, reserved for Rubaiya | not yet |  |
-| [The score for one ranking](src/aislerank/metrics.py) | Claude | not yet |  |
-| [The interval that tells luck from progress](src/aislerank/metrics.py) | Claude | not yet |  |
-| [The keyword index](src/aislerank/keyword.py) | Claude | not yet |  |
-| [Splitting the queries](src/aislerank/data.py) | Claude | not yet |  |
-| [Search by meaning](src/aislerank/meaning.py) | Claude | not yet |  |
-| Tests, documents, drawings and the hand sort page | Claude |  |  |
-| [Rubaiya's hand sort](docs/index.html) | open |  |  |
+<table>
+<tr><th width="340" align="left">In the box</th><th width="260" align="left">Packed by</th><th width="140" align="left">Rebuilt by me</th><th width="100" align="left">Proof</th></tr>
+<tr><td>The goal, the job it is for, and the rule that nothing is claimed that did not happen</td><td>Rubaiya</td><td></td><td></td></tr>
+<tr><td>The topic of product search and the dataset</td><td>ChatGPT suggested them, Rubaiya chose them</td><td></td><td></td></tr>
+<tr><td><a href="src/aislerank/fusion.py">Combining two rankings</a></td><td>nobody yet, reserved for Rubaiya</td><td>not yet</td><td></td></tr>
+<tr><td><a href="src/aislerank/metrics.py">The score for one ranking</a></td><td>Claude</td><td>not yet</td><td></td></tr>
+<tr><td><a href="src/aislerank/metrics.py">The interval that tells luck from progress</a></td><td>Claude</td><td>not yet</td><td></td></tr>
+<tr><td><a href="src/aislerank/keyword.py">The keyword index</a></td><td>Claude</td><td>not yet</td><td></td></tr>
+<tr><td><a href="src/aislerank/data.py">Splitting the queries</a></td><td>Claude</td><td>not yet</td><td></td></tr>
+<tr><td><a href="src/aislerank/meaning.py">Search by meaning</a></td><td>Claude</td><td>not yet</td><td></td></tr>
+<tr><td>Tests, documents, drawings and the hand sort page</td><td>Claude</td><td></td><td></td></tr>
+<tr><td><a href="docs/index.html">Rubaiya's hand sort</a></td><td>open</td><td></td><td></td></tr>
+</table>
 
 **Rebuilt by hand so far: 0 of 6.**
 <!-- /declaration -->
 
-A row only gets a date together with a proof. A [test](tests/test_declaration.py) refuses a date without one. My
-open parts are described in [my contribution](docs/my-contribution.md).
+A part only gets a date together with a proof, and a [test](tests/test_declaration.py) checks this. My open tasks:
+[my contribution](docs/my-contribution.md)
 
-<br>
+## 🚦 Development roadmap
 
-## 📚 Return address
+<img src="docs/assets/route.svg" alt="Four milestones: measure is built with personal parts still open, learn is next, serve and release are planned." width="840">
 
-- [Shopping Queries Dataset](https://github.com/amazon-science/esci-data) by Amazon, Apache License 2.0. The files
-  `data/validation.parquet` and `docs/game-data.js` are changed extracts: English only, a selection of searches,
-  brand and colour added to the title. Paper: Reddy et al., [arXiv 2206.06588](https://arxiv.org/abs/2206.06588).
-- all-MiniLM-L6-v2 by the Sentence Transformers project, in the ONNX version that Chroma hosts.
-- Coding rules in [CLAUDE.md](CLAUDE.md) from
-  [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT).
+<table>
+<tr><th width="200" align="left">Milestone</th><th width="440" align="left">Goal</th><th width="200" align="left">Status</th></tr>
+<tr><td>1. Measure</td><td>Fair experiment with two methods, then both combined</td><td>🟡 Built, my parts are open</td></tr>
+<tr><td>2. Learn</td><td>Teach a model with the training searches</td><td>🔜 <a href="https://github.com/rubak714/aislerank/issues/14">Issue 14</a></td></tr>
+<tr><td>3. Serve</td><td>Search page, API and speed test</td><td>🔜 <a href="https://github.com/rubak714/aislerank/issues/16">Issue 16</a></td></tr>
+<tr><td>4. Release</td><td>Refuse worse models, then open the final exam once</td><td>🔜 <a href="https://github.com/rubak714/aislerank/issues/18">Issue 18</a></td></tr>
+</table>
+
+Each change starts as an [issue](https://github.com/rubak714/aislerank/issues), gets its own branch and pull request, and must
+pass all checks.
+
+## 📚 References and thanks
+
+- **Data:** [Shopping Queries Dataset](https://github.com/amazon-science/esci-data) by Amazon, Apache License 2.0.
+  `data/validation.parquet` and `docs/game-data.js` are changed extracts: English only, a selection of searches, brand and
+  colour added to the title. Paper: Reddy et al., [arXiv 2206.06588](https://arxiv.org/abs/2206.06588)
+- **Model:** [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) by the Sentence Transformers
+  project, in the ONNX version hosted by Chroma
+- **BM25:** Robertson and Zaragoza, [The Probabilistic Relevance Framework](https://doi.org/10.1561/1500000019)
+- **Coding rules** in [CLAUDE.md](CLAUDE.md) from
+  [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT)
+- **AI assistance:** Claude by Anthropic. ChatGPT suggested the topic of product search.
+- **License:** [MIT](LICENSE) for the code
