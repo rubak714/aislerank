@@ -1,4 +1,12 @@
-"""Rank the judged products of every query with every ranker and compare the results."""
+"""Rank the judged products of every query with every ranker and compare the results.
+
+A fair competition has simple rules: everybody gets the same parcels, nobody sees the answers, and
+the same inspector gives the points. This file is that competition.
+
+1. rank_all: every machine sorts the products of every search.
+2. summarise: calculate the averages, and compare the machines search by search.
+3. table and fill: write the result into the README, so no number is ever typed by hand.
+"""
 
 import json
 import random
@@ -33,17 +41,22 @@ def rank_all(pairs: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, float]]:
     """One row per query and ranker, and the slowest-5% time of a query in milliseconds."""
     products = dict(zip(pairs.product_id, pairs.text, strict=True))
     indexes = {"keyword": KeywordIndex(products), "meaning": MeaningIndex(products)}
+    # Random order takes part too. A machine that cannot beat dice is not worth its electricity.
     dice = random.Random(0)
     rows, seconds = [], {name: [] for name in indexes}
     for query_id, group in pairs.groupby("query_id"):
         query, ids = group["query"].iloc[0], group.product_id.tolist()
         rankings = {"random": dice.sample(ids, len(ids))}
         for name, index in indexes.items():
+            # Take the time with a stopwatch. Even a good answer is useless if it comes too late.
             start = time.perf_counter()
             rankings[name] = by_score(ids, index.score(query, ids))
             seconds[name].append(time.perf_counter() - start)
+        # The combined ranking is not written yet. Until then, its row simply stays open.
         with suppress(NotImplementedError):
             rankings["fused"] = fuse_rankings([rankings["keyword"], rankings["meaning"]])
+        # Only now does the inspector open the envelope with the judgements.
+        # No machine has seen them.
         label = dict(zip(ids, group.label, strict=True))
         for name, ranking in rankings.items():
             labels = [label[pid] for pid in ranking]
@@ -58,6 +71,7 @@ def rank_all(pairs: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, float]]:
                     "first_text": products[ranking[0]],
                 }
             )
+    # The average time hides the unlucky shoppers. So this asks: how long do the slowest 5% wait?
     slow = {name: float(np.percentile(times, 95) * 1000) for name, times in seconds.items()}
     return pd.DataFrame(rows), slow
 
@@ -65,6 +79,7 @@ def rank_all(pairs: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, float]]:
 def summarise(results: pd.DataFrame, slow: dict[str, float]) -> dict:
     scores = results.pivot(index="query_id", columns="ranker", values="ndcg")
     queries = results.drop_duplicates("query_id").set_index("query_id")["query"]
+    # One average can hide a weakness. So difficult kinds of searches are also looked at alone.
     kinds = {
         "says without, not or no": queries.map(
             lambda q: bool(re.search(r"\b(without|not|no)\b", q.lower()))
@@ -113,6 +128,7 @@ def table(report: dict) -> str:
             lines.append(f"| {label} | open | open | open | open |")
     lines += ["", "| Compared | Difference in NDCG@10 | 95% interval | |", "|---|---:|---|---|"]
     for name, d in report["comparisons"].items():
+        # The whole range has to be above zero before the word "better" is allowed.
         verdict = "better" if d["low"] > 0 else "worse" if d["high"] < 0 else "not proven"
         lines.append(
             f"| {name.replace(' - ', ' against ')} | {d['mean']:+.3f} "
