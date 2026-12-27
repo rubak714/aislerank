@@ -115,3 +115,15 @@ products each, which I will sort before I see any judgement. Same products, same
 
 You can work the same shift: download the project and open [docs/index.html](docs/index.html) in a browser. It
 needs no installation. If the machines beat you, take comfort: they never once asked for a coffee.
+
+## 📮 Undeliverable, or just human?
+
+Real searches from the 1,000. People do not type like a test file, and this is why search is hard.
+
+| Somebody typed | What makes it hard |
+|---|---|
+| "test only, do not order" | nobody wants to buy anything |
+| ",how to view my orders that are not listed" | a customer service question in the wrong box |
+| "definitely not paid enough for this" | a mood, or perhaps the text on a mug |
+| "jump rope without the rope" | sounds like a joke, but cordless jump ropes exist |
+| "1 airpod not charging case" | is the case not charging, or is the case not wanted? |
