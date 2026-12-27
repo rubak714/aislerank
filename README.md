@@ -145,11 +145,36 @@ python -m aislerank evaluate       # about 3 minutes on 4 processor cores
 | Command | What it does |
 |---|---|
 | `python -m aislerank evaluate` | lets every sorter work and writes the shift report |
+| `python -m aislerank check` | repeats the measurement and compares it with the report |
 | `python -m aislerank failures` | collects 30 searches with a mis-sort at the front |
 | `python -m aislerank pictures` | draws the shelves and packs the ten hand sort rounds |
 | `python -m aislerank handsort` | adds my own hand sort to the table |
 | `python -m aislerank declare` | writes the customs declaration |
 | `python -m aislerank data` | rebuilds all sets from Amazon's files, 1.2 GB to download |
+
+## 🚦 How a change gets in
+
+```mermaid
+flowchart LR
+    I[📝 Issue<br/>what is wrong or missing?] --> B[🌿 Branch<br/>a safe place to try]
+    B --> P[📬 Pull request<br/>what, how checked, who packed it]
+    P --> T{🔬 Automatic tests<br/>Linux and Windows}
+    P --> S{🔁 Repeat the shift<br/>same scores again?}
+    T -- red --> B
+    S -- red --> B
+    T -- green --> M[✅ Merge]
+    S -- green --> M
+    classDef step fill:#FBF6EC,stroke:#A67C45,color:#3F2E16
+    classDef gate fill:#6D28D9,stroke:#6D28D9,color:#fff
+    classDef done fill:#0F766E,stroke:#0F766E,color:#fff
+    class I,B,P step
+    class T,S gate
+    class M done
+```
+
+The first 49 commits built the base directly on the main branch. Since then, every change takes this way. GitHub
+[repeats the measurement](.github/workflows/repeat-the-shift.yml) when the code or the data changes. The open work is
+in the [issues](https://github.com/rubak714/aislerank/issues), and the ones marked *by-hand* are for me alone.
 
 ## 🗺️ Next stops
 
