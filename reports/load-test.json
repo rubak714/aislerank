@@ -1,0 +1,20 @@
+[
+  {
+    "shoppers": 1,
+    "searches_per_second": 35.5,
+    "usual_ms": 28.1,
+    "slowest_5_percent_ms": 32.6
+  },
+  {
+    "shoppers": 4,
+    "searches_per_second": 51.5,
+    "usual_ms": 76.3,
+    "slowest_5_percent_ms": 107.8
+  },
+  {
+    "shoppers": 16,
+    "searches_per_second": 51.6,
+    "usual_ms": 300.0,
+    "slowest_5_percent_ms": 427.5
+  }
+]
