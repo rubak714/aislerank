@@ -168,12 +168,12 @@ def table(report: dict) -> str:
         verdict = "✅ better" if d["low"] > 0 else "❌ worse" if d["high"] < 0 else "🤷 not proven"
         interval = f"{d['low']:+.3f} to {d['high']:+.3f}"
         luck.append([in_words(name), f"{d['mean']:+.3f}", interval, verdict])
-    machines = [name for name in ("keyword", "meaning", "trained") if name in report["rankers"]]
+    methods = [name for name in ("keyword", "meaning", "trained") if name in report["rankers"]]
     kinds = [
-        [kind, str(k["queries"]), *(f"{k[name]:.3f}" for name in machines)]
+        [kind, str(k["queries"]), *(f"{k[name]:.3f}" for name in methods)]
         for kind, k in report["kinds"].items()
     ]
-    share = 480 // len(machines)
+    share = 480 // len(methods)
     return "\n".join(
         [
             "### 🏅 The scores",
@@ -182,7 +182,7 @@ def table(report: dict) -> str:
             "",
             html(
                 {
-                    "Machine": 320,
+                    "Method": 320,
                     "NDCG@10": 110,
                     "MRR@10": 110,
                     "First product is right": 150,
@@ -204,7 +204,7 @@ def table(report: dict) -> str:
             "The same NDCG@10, but only for one kind of search at a time.",
             "",
             html(
-                {"Kind of search": 240, "Searches": 120} | {COLUMN[m]: share for m in machines},
+                {"Kind of search": 240, "Searches": 120} | {COLUMN[m]: share for m in methods},
                 kinds,
             ),
         ]
