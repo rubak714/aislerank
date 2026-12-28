@@ -10,7 +10,7 @@
 ![Python 3.12 or newer](docs/assets/badges/python.svg)
 ![ONNX Runtime](docs/assets/badges/onnx.svg)
 ![Data: Amazon ESCI](docs/assets/badges/data.svg)
-![Milestone 1 of 4](docs/assets/badges/milestone.svg)
+![Milestone 2 of 4](docs/assets/badges/milestone.svg)
 [![License: MIT](docs/assets/badges/license.svg)](LICENSE)
 
 </div>
@@ -22,8 +22,8 @@ measures which one puts the right products first.
 the right product to the front of the aisle.
 
 > [!NOTE]
-> **Project status: milestone 1 of 4.** The experiment works and can be repeated. Training an own model, a search page and
-> a release check are planned. This is an independent learning project with public research data. It is not an Amazon
+> **Project status: milestone 2 of 4.** The experiment can be repeated, and a trained model is proven better. A search page
+> and a release check are next. This is an independent learning project with public research data. It is not an Amazon
 > project. How AI helped, and what is mine: [my contributions](#-development-approach-and-personal-contributions).
 
 ## 🧭 Find your way
@@ -43,14 +43,14 @@ the right product to the front of the aisle.
 <table>
 <tr><th width="200" align="left">Question</th><th width="640" align="left">Answer</th></tr>
 <tr><td>❓ The problem</td><td>Shoppers look at the first few results. If the right product is in place 15, it is almost invisible.</td></tr>
-<tr><td>🛠️ What I compare</td><td>Random order, keyword search (BM25) and semantic search (a ready-made AI model called MiniLM).</td></tr>
+<tr><td>🛠️ What I compare</td><td>Random order, keyword search (BM25), a ready-made AI model (MiniLM), and the same model after training.</td></tr>
 <tr><td>📦 The data</td><td>1,000 real shopping searches with 19,858 answers from people about how well a product fits.</td></tr>
-<tr><td>📊 The result</td><td>Both methods are clearly better than random. The AI is slightly ahead, but <b>not proven better</b> than keyword search.</td></tr>
+<tr><td>📊 The result</td><td>The ready-made AI is <b>not proven better</b> than keyword search. After training with 12,000 shopping searches, it <b>is</b>.</td></tr>
 <tr><td>💡 Why it matters</td><td>AI costs more time and money. Before giving it a trophy, I check if it earned one.</td></tr>
-<tr><td>🔜 What is next</td><td>Combine both methods, then teach the model with shopping examples.</td></tr>
+<tr><td>🔜 What is next</td><td>A search page, a release check, and my own part: combining both methods.</td></tr>
 </table>
 
-<img src="docs/assets/scoreboard.svg" alt="Bar chart of the scores. Keyword and semantic search are clearly better than random order. Semantic search is slightly ahead of keyword search, but the interval includes zero." width="840">
+<img src="docs/assets/scoreboard.svg" alt="Bar chart of the scores. Keyword search has 0.705, the ready-made model 0.713 and the trained model 0.734. Random order has 0.573." width="840">
 
 ## 🔤 Short words you will meet
 
@@ -113,17 +113,18 @@ Then we look: who has the best toy in front? We play this 1,000 times and count.
 **Why does the third one play?** Because it is sometimes lucky. If a clever helper is not better than closed eyes, it is not
 that clever.
 
-**Who won?** The second one had a tiny bit more points than the first one. That is like winning a card game by one point. So
-nobody gets the trophy yet.
+**Who won?** At first, nobody. The second one had a tiny bit more points, like winning a card game by one point. So it went to
+school: it practised with 12,000 searches where people had already marked the right answers. After school, it won clearly.
+Now it gets a small trophy.
 
 <details>
 <summary>💼 The same for a recruiter</summary>
 
 <br>
 
-The project compares a cheap, proven method with an AI model on the same 1,000 searches. The AI has a slightly better
-average, but the difference is too small to trust. A team would save money by keeping the simple method until a new model is
-clearly better.
+The project compares a cheap, proven method with an AI model on the same 1,000 searches. A ready-made AI model was not
+clearly better, so buying one would not have been worth it. Training it with shopping data made the difference, and the gain
+is measured and not guessed.
 
 </details>
 
@@ -133,7 +134,7 @@ clearly better.
 <br>
 
 The task is re-ranking judged candidates. An own BM25 index is compared with a MiniLM bi-encoder by NDCG@10 and MRR@10, with
-a paired bootstrap interval over queries. All ideas on three levels: [explained three ways](docs/explained-three-ways.md).
+a paired bootstrap interval over queries. The bi-encoder was fine-tuned in PyTorch with a listwise loss. All ideas on three levels: [explained three ways](docs/explained-three-ways.md).
 
 </details>
 
@@ -182,7 +183,7 @@ The searches are split like at school, so that nobody sees the exam too early:
 
 <table>
 <tr><th width="200" align="left">Part</th><th width="140" align="left">Searches</th><th width="240" align="left">Like</th><th width="260" align="left">Used today?</th></tr>
-<tr><td>Training</td><td>12,000</td><td>Exercises</td><td>🔜 No, prepared for milestone 2</td></tr>
+<tr><td>Training</td><td>12,000</td><td>Exercises</td><td>✅ Yes, to teach the model</td></tr>
 <tr><td>Validation</td><td>1,000</td><td>A practice test</td><td>✅ Yes, for all results here</td></tr>
 <tr><td>Practice</td><td>1,000</td><td>Scribbling paper</td><td>✅ Yes, for trying out settings</td></tr>
 <tr><td>Test</td><td>2,000</td><td>The final exam</td><td>🔒 No, locked until the end</td></tr>
@@ -196,18 +197,22 @@ The data goes from left to right. Dashed boxes are not built yet:
 flowchart LR
     A[(Amazon ESCI<br/>public data)] --> B[Pick and split<br/>the searches]
     B --> V[(1,000 validation<br/>searches)]
+    B --> T[(12,000 training<br/>searches)]
+    T --> L[🎓 Train the model<br/>PyTorch]
+    L --> N[🎓 Trained model]
+    V --> N
     V --> R[🎲 Random order]
     V --> K[🔤 Keyword search<br/>BM25]
     V --> M[🧠 Semantic search<br/>MiniLM]
     V -.-> F[🤝 Both combined<br/>my part, still open]
-    R & K & M --> E[📏 Score and<br/>check for luck]
+    R & K & M & N --> E[📏 Score and<br/>check for luck]
     F -.-> E
     E --> P[(Report, tables<br/>and pictures)]
     classDef step fill:#DBEAFE,stroke:#1D4ED8,color:#172554
     classDef data fill:#FBF6EC,stroke:#A67C45,color:#3F2E16
     classDef open fill:#F3F4F6,stroke:#6B7280,color:#374151,stroke-dasharray:5 5
-    class B,R,K,M,E step
-    class A,V,P data
+    class B,R,K,M,N,L,E step
+    class A,V,T,P data
     class F open
 ```
 
@@ -220,12 +225,13 @@ No method sees the labels. Only the scoring step does. More details, design deci
 <tr><th width="160" align="left">Method</th><th width="300" align="left">How it decides</th><th width="190" align="left">Good at</th><th width="190" align="left">Weak at</th></tr>
 <tr><td>🎲 Random order</td><td>It does not decide. It is the line to beat.</td><td>Showing how much is luck</td><td>Everything else</td></tr>
 <tr><td>🔤 <a href="src/aislerank/keyword.py">Keyword search</a></td><td>Counts equal words. Rare words give more points. The index is written by hand, without a search library.</td><td>Exact words, speed, clear reasons</td><td>"Sofa" and "couch"</td></tr>
-<tr><td>🧠 <a href="src/aislerank/meaning.py">Semantic search</a></td><td>Turns each text into 384 numbers. Similar meaning gives similar numbers.</td><td>Different words with the same meaning</td><td>Small words such as "without"</td></tr>
+<tr><td>🧠 <a href="src/aislerank/meaning.py">Semantic search</a></td><td>Turns each text into 384 numbers. Similar meaning gives similar numbers.</td><td>Different words with the same meaning</td><td>Speed, and saying why</td></tr>
+<tr><td>🎓 <a href="src/aislerank/training.py">Trained model</a></td><td>The same model after practising with 12,000 judged searches</td><td>Knowing what shoppers want</td><td>Needs an hour of training</td></tr>
 <tr><td>🤝 <a href="src/aislerank/fusion.py">Both combined</a></td><td>Not written yet</td><td>To be measured</td><td>To be measured</td></tr>
 </table>
 
-I did not train the model. MiniLM was trained by other people and is used as it is. That makes it a fair first question: how
-far does a ready-made model get?
+**What was trained, and what not?** MiniLM was made and trained by other people. This project trained it further, which is
+called *fine-tuning*. It did not start from zero.
 
 Two real searches show that both methods have good and bad days. The best place is on the left:
 
@@ -268,10 +274,11 @@ The program writes these tables from [validation.json](reports/validation.json).
 Averages over all searches. Higher is better, except in the last column.
 
 <table>
-<tr><th width="320" align="left">Machine</th><th width="110" align="left">NDCG@10</th><th width="110" align="left">MRR@10</th><th width="150" align="left">First product is right</th><th width="150" align="left">First product is wrong</th></tr>
+<tr><th width="320" align="left">Method</th><th width="110" align="left">NDCG@10</th><th width="110" align="left">MRR@10</th><th width="150" align="left">First product is right</th><th width="150" align="left">First product is wrong</th></tr>
 <tr><td>Random order</td><td>0.573</td><td>0.611</td><td>43.4%</td><td>17.0%</td></tr>
 <tr><td>Keyword search (BM25)</td><td>0.705</td><td>0.754</td><td>62.4%</td><td>10.6%</td></tr>
 <tr><td>Semantic search (ready-made MiniLM)</td><td>0.713</td><td>0.765</td><td>64.3%</td><td>8.6%</td></tr>
+<tr><td>Semantic search, trained in this project</td><td>0.734</td><td>0.788</td><td>67.4%</td><td>8.2%</td></tr>
 <tr><td>Both combined (reserved for me)</td><td>open</td><td>open</td><td>open</td><td>open</td></tr>
 </table>
 
@@ -283,6 +290,8 @@ If the range includes zero, it may have been luck.
 <tr><th width="280" align="left">Compared</th><th width="160" align="left">Gain in NDCG@10</th><th width="200" align="left">95% interval</th><th width="200" align="left">Verdict</th></tr>
 <tr><td>Keyword against random</td><td>+0.133</td><td>+0.117 to +0.149</td><td>✅ better</td></tr>
 <tr><td>Semantic against keyword</td><td>+0.008</td><td>-0.004 to +0.019</td><td>🤷 not proven</td></tr>
+<tr><td>Trained against semantic</td><td>+0.021</td><td>+0.013 to +0.030</td><td>✅ better</td></tr>
+<tr><td>Trained against keyword</td><td>+0.029</td><td>+0.018 to +0.040</td><td>✅ better</td></tr>
 </table>
 
 ### 🧗 Difficult kinds of searches
@@ -290,11 +299,11 @@ If the range includes zero, it may have been luck.
 The same NDCG@10, but only for one kind of search at a time.
 
 <table>
-<tr><th width="240" align="left">Kind of search</th><th width="120" align="left">Searches</th><th width="240" align="left">Keyword</th><th width="240" align="left">Semantic</th></tr>
-<tr><td>says without, not or no</td><td>65</td><td>0.578</td><td>0.527</td></tr>
-<tr><td>contains a number</td><td>217</td><td>0.697</td><td>0.692</td></tr>
-<tr><td>one or two words</td><td>198</td><td>0.716</td><td>0.734</td></tr>
-<tr><td>six or more words</td><td>135</td><td>0.655</td><td>0.658</td></tr>
+<tr><th width="240" align="left">Kind of search</th><th width="120" align="left">Searches</th><th width="160" align="left">Keyword</th><th width="160" align="left">Semantic</th><th width="160" align="left">Trained</th></tr>
+<tr><td>says without, not or no</td><td>65</td><td>0.578</td><td>0.527</td><td>0.587</td></tr>
+<tr><td>contains a number</td><td>217</td><td>0.697</td><td>0.692</td><td>0.739</td></tr>
+<tr><td>one or two words</td><td>198</td><td>0.716</td><td>0.734</td><td>0.754</td></tr>
+<tr><td>six or more words</td><td>135</td><td>0.655</td><td>0.658</td><td>0.696</td></tr>
 </table>
 <!-- /results -->
 
@@ -305,16 +314,61 @@ something next to this line.
 
 🔤 **Keyword search is hard to beat.** Shoppers often type words that are also in the title, such as a brand or a size.
 
-🤷 **The AI is not proven better.** Its average is a little higher. But the interval goes from a small loss to a small gain,
-so this may be luck. "Not proven" does not mean "equal". It means that these searches cannot decide it.
+🤷 **The ready-made AI is not proven better.** Its average is a little higher. But the interval goes from a small loss to a
+small gain, so this may be luck. "Not proven" does not mean "equal". It means that these searches cannot decide it.
 
-🚫 **AI is intelligent, but apparently the word "without" sometimes gives it a bad day.** On 65 searches with "without",
-"not" or "no", semantic search scores lower. The group is small, so this is a hint and not a proof.
+🎓 **The trained AI is proven better.** It gains 0.029 on keyword search, and the whole interval is above zero. In
+these tests, the first product is right in 67 of 100 searches. With keyword search, it is 62 of 100.
 
-💶 **Simple can be the better choice.** With equal quality, keyword search is faster, cheaper and easier to explain.
+🚫 **The word "without" gives everybody a bad day.** On 65 searches with "without", "not" or "no", the AI looked weaker. But
+65 is a small group, so I looked again with 954 other searches:
+
+<table>
+<tr><th width="360" align="left">Kind of search</th><th width="160" align="left">Searches</th><th width="160" align="left">Keyword</th><th width="160" align="left">Semantic</th></tr>
+<tr><td>says without, not or no</td><td>954</td><td>0.540</td><td>0.552</td></tr>
+<tr><td>other searches</td><td>954</td><td>0.713</td><td>0.711</td></tr>
+</table>
+
+So my first idea was wrong. These searches are hard for **both** methods, and the AI is not worse at them. A small group had
+told a nice story that was not true. Source: [without.json](reports/without.json)
+
+💶 **Better is not free.** The trained model needs a training, more computing power, and somebody who takes care of it. A
+shop has to decide if the gain is worth it.
 
 **And the speed?** For 95 of 100 searches, sorting takes less than 0.2 ms with keywords and 10 ms with the model. This is
 only the sorting of about 20 products on one computer. It is **not** the speed of a website or an API.
+
+## 🎓 How the model went to school
+
+The model practises like a pupil with a teacher:
+
+```mermaid
+flowchart LR
+    A[📖 Read a search<br/>and its products] --> B[✍️ Give every<br/>product points]
+    B --> C[👩‍🏫 Compare with<br/>the people's labels]
+    C --> D[🔧 Change the model<br/>a tiny bit]
+    D -->|2,000 times| A
+    classDef step fill:#DBEAFE,stroke:#1D4ED8,color:#172554
+    class A,B,C,D step
+```
+
+This took about an hour on a normal computer without a graphics card. The program is
+[training.py](src/aislerank/training.py), written with PyTorch.
+
+**Did it only learn by heart?** That would be cheating, so I checked. 18% of the validation products also appear in the
+training. But on the 234 searches with only new products, the trained model is still proven better: 0.758 against 0.735 for
+keyword search. Source: [seen-products.json](reports/seen-products.json)
+
+**Smaller, but not for free.** The trained model stores each number with 4 bytes. With 1 byte, it fits into this repository:
+
+<table>
+<tr><th width="240" align="left">Version</th><th width="200" align="left">File</th><th width="200" align="left">NDCG@10</th><th width="200" align="left">Slowest 5% take longer than</th></tr>
+<tr><td>Large, 4 bytes</td><td>90 MB</td><td>0.741</td><td>2.1 ms</td></tr>
+<tr><td>Small, 1 byte</td><td>23 MB</td><td>0.734</td><td>1.7 ms</td></tr>
+</table>
+
+The small version loses a little quality, and this loss is proven. All results on this page use the small one, because that
+is the one you can download. Source: [compressed.json](reports/compressed.json)
 
 ## 🤖 An AI agent that tries to improve the search
 
@@ -379,8 +433,9 @@ Searches by real people are not tidy. These are from the 1,000:
 What the experiment teaches so far:
 
 - **An average hides things.** The groups of difficult searches show weak spots that one number does not show.
-- **"Without sugar" and "with sugar" look alike for the model.** Both are about sugar.
-- **Start simple.** Without the keyword baseline, the AI would look like a big success.
+- **"Without sugar" and "with sugar" look alike for the model.** Both are about sugar. Keyword search has the same problem.
+- **Distrust small groups.** The story about "without" was gone after looking at more searches.
+- **Start simple.** Without the keyword baseline, the ready-made AI would look like a big success.
 
 30 wrong first places are collected in [failures.csv](reports/failures.csv). The reasons are empty, because reading them is
 [my task](docs/my-contribution.md).
@@ -451,6 +506,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 <tr><th width="320" align="left">Command</th><th width="520" align="left">What it does</th></tr>
 <tr><td><code>python -m aislerank check</code></td><td>Repeats the experiment and compares it with the saved report</td></tr>
 <tr><td><code>python -m aislerank evaluate</code></td><td>Runs the experiment and writes a new report</td></tr>
+<tr><td><code>python -m aislerank.training</code></td><td>Trains the model, about an hour. Needs <code>data</code> first and <code>pip install -e ".[train]"</code></td></tr>
 <tr><td><code>python -m aislerank failures</code></td><td>Collects 30 searches with a wrong first product</td></tr>
 <tr><td><code>python -m aislerank pictures</code></td><td>Draws the example searches and prepares the game</td></tr>
 <tr><td><code>python -m aislerank handsort</code></td><td>Adds my own game result to the table</td></tr>
@@ -470,12 +526,15 @@ aislerank/
 │   ├── meaning.py         semantic search (MiniLM)
 │   ├── fusion.py          both combined, still open
 │   ├── metrics.py         NDCG, MRR and the check for luck
+│   ├── training.py        teaches the model (PyTorch)
 │   ├── evaluate.py        the experiment
 │   ├── workbench.py       settings to try out
 │   ├── mcp_server.py      tools for AI assistants
 │   └── agent.py           the AI agent
 ├── tests/             what must never break
 ├── data/              1,000 validation and 1,000 practice searches
+├── models/            the trained model
+├── experiments/       three smaller questions, each with its own report
 ├── reports/           measured results
 └── docs/              explanations, pictures and the game
 ```
@@ -491,6 +550,7 @@ A wrong ruler gives wrong results. So the ruler is tested first:
 <tr><td>The score</td><td>Compared with a calculation by hand</td></tr>
 <tr><td>Keyword search</td><td>Compared with the library <code>bm25s</code></td></tr>
 <tr><td>The check for luck</td><td>A steady gain must be proven, and pure noise must not</td></tr>
+<tr><td>The training</td><td>The right order must cost less than the wrong one, and no search may get lost</td></tr>
 <tr><td>The agent</td><td>A fake model tries to break the rules: more tries, forbidden tools, nonsense</td></tr>
 <tr><td>The data</td><td>No search may be in two sets</td></tr>
 <tr><td>This README</td><td>Tables must match the report, and links to files must work</td></tr>
@@ -504,7 +564,8 @@ GitHub runs [all tests](.github/workflows/ci.yml) on Linux and Windows for every
 
 - **Sorting, not finding.** The products for each search were already selected. A full shop search has to find them first.
 - **English only,** with title, brand and colour. Descriptions and pictures are not used.
-- **No own model yet.** The AI model is ready-made.
+- **One training run.** The settings were tried briefly on fewer searches, and then the model was trained once. Other settings
+  may be better.
 - **No API, no website, no monitoring.** The project runs on one computer.
 - **Labels are opinions.** People can disagree about what is exact.
 - **The locked test is not perfectly fresh.** About a quarter of its products also appear in Amazon's training part, with
@@ -528,12 +589,13 @@ decide if my version holds.
 <tr><td><a href="src/aislerank/keyword.py">The keyword index</a></td><td>Claude</td><td>not yet</td><td></td></tr>
 <tr><td><a href="src/aislerank/data.py">Splitting the queries</a></td><td>Claude</td><td>not yet</td><td></td></tr>
 <tr><td><a href="src/aislerank/meaning.py">Search by meaning</a></td><td>Claude</td><td>not yet</td><td></td></tr>
+<tr><td><a href="src/aislerank/training.py">Training the model</a></td><td>Claude</td><td>not yet</td><td></td></tr>
 <tr><td><a href="docs/agent.md">Workbench, MCP server and agent</a></td><td>Rubaiya asked for it, Claude wrote it</td><td></td><td></td></tr>
 <tr><td>Tests, documents, drawings and the hand sort page</td><td>Claude</td><td></td><td></td></tr>
 <tr><td><a href="docs/index.html">Rubaiya's hand sort</a></td><td>open</td><td></td><td></td></tr>
 </table>
 
-**Rebuilt by hand so far: 0 of 6.**
+**Rebuilt by hand so far: 0 of 7.**
 <!-- /declaration -->
 
 A part only gets a date together with a proof, and a [test](tests/test_declaration.py) checks this. My open tasks:
@@ -541,12 +603,12 @@ A part only gets a date together with a proof, and a [test](tests/test_declarati
 
 ## 🚦 Development roadmap
 
-<img src="docs/assets/route.svg" alt="Four milestones: measure is built with personal parts still open, learn is next, serve and release are planned." width="840">
+<img src="docs/assets/route.svg" alt="Four milestones: measure is built with personal parts still open, learn is built, serve is next, release is planned." width="840">
 
 <table>
 <tr><th width="200" align="left">Milestone</th><th width="440" align="left">Goal</th><th width="200" align="left">Status</th></tr>
 <tr><td>1. Measure</td><td>Fair experiment with two methods, then both combined</td><td>🟡 Built, my parts are open</td></tr>
-<tr><td>2. Learn</td><td>Teach a model with the training searches</td><td>🔜 <a href="https://github.com/rubak714/aislerank/issues/14">Issue 14</a></td></tr>
+<tr><td>2. Learn</td><td>Teach a model with the training searches</td><td>✅ <a href="#-how-the-model-went-to-school">Built, proven better</a></td></tr>
 <tr><td>3. Serve</td><td>Search page, API and speed test</td><td>🔜 <a href="https://github.com/rubak714/aislerank/issues/16">Issue 16</a></td></tr>
 <tr><td>4. Release</td><td>Refuse worse models, then open the final exam once</td><td>🔜 <a href="https://github.com/rubak714/aislerank/issues/18">Issue 18</a></td></tr>
 </table>
@@ -560,7 +622,7 @@ pass all checks.
   `data/validation.parquet` and `docs/game-data.js` are changed extracts: English only, a selection of searches, brand and
   colour added to the title. Paper: Reddy et al., [arXiv 2206.06588](https://arxiv.org/abs/2206.06588)
 - **Model:** [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) by the Sentence Transformers
-  project, in the ONNX version hosted by Chroma
+  project, Apache License 2.0, in the ONNX version hosted by Chroma. `models/trained` is a changed version of it.
 - **BM25:** Robertson and Zaragoza, [The Probabilistic Relevance Framework](https://doi.org/10.1561/1500000019)
 - **Coding rules** in [CLAUDE.md](CLAUDE.md) from
   [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT)

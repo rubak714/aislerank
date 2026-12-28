@@ -153,12 +153,11 @@ solutions compares places, another one rescales scores. The questions to decide 
 💼 A ready-made model gives a first answer in a day. Training costs time, data and computing power. It should start only
 when there is a number to beat.
 
-🔧 The project uses MiniLM exactly as it was published. It was trained on general text pairs and never saw ESCI labels.
-Fine-tuning would show it judged query-product pairs, so that exact products move closer to the query. The training set is
-prepared for this, but **no training result exists yet**. It is planned as
-[milestone 2](https://github.com/rubak714/aislerank/issues/14).
+🔧 The project tries both. Ready-made MiniLM was trained on general text pairs and never saw ESCI labels. Its gain on BM25 is
+not proven. Fine-tuning turns the similarities of one query into probabilities and moves them towards the labels (a listwise
+softmax loss). After 2,000 steps, the gain on BM25 is +0.029, with an interval from +0.018 to +0.040.
 
-📂 [meaning.py](../src/aislerank/meaning.py)
+📂 [training.py](../src/aislerank/training.py), [meaning.py](../src/aislerank/meaning.py)
 
 ---
 

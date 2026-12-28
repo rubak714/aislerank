@@ -1,0 +1,19 @@
+{
+  "large": {
+    "megabytes": 90.4,
+    "ndcg": 0.7406045967789535,
+    "seconds_to_read_all_products": 90,
+    "p95_ms": 2.1
+  },
+  "small": {
+    "megabytes": 22.9,
+    "ndcg": 0.7341008082292517,
+    "seconds_to_read_all_products": 47,
+    "p95_ms": 1.7
+  },
+  "small - large": {
+    "mean": -0.006503788549701797,
+    "low": -0.010914415280445414,
+    "high": -0.0022436019080964518
+  }
+}
