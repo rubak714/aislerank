@@ -622,7 +622,7 @@ pass all checks.
   `data/validation.parquet` and `docs/game-data.js` are changed extracts: English only, a selection of searches, brand and
   colour added to the title. Paper: Reddy et al., [arXiv 2206.06588](https://arxiv.org/abs/2206.06588)
 - **Model:** [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) by the Sentence Transformers
-  project, in the ONNX version hosted by Chroma
+  project, Apache License 2.0, in the ONNX version hosted by Chroma. `models/trained` is a changed version of it.
 - **BM25:** Robertson and Zaragoza, [The Probabilistic Relevance Framework](https://doi.org/10.1561/1500000019)
 - **Coding rules** in [CLAUDE.md](CLAUDE.md) from
   [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT)
