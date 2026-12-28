@@ -194,14 +194,14 @@ measures the complete answer of the search page. See [P95](#p95-).
 **Example:** Show it many emails marked "spam", and it learns to notice new spam. \
 **Why it matters here:** Semantic search uses an ML model. Keyword search follows a fixed formula and does not learn.
 
-### MLOps 🔜
+### MLOps ✅
 
 **Full name:** Machine Learning Operations \
 **In simple words:** Everything that keeps an ML model useful after it was built: versions, checks, releases and
 watching it work. \
 **Example:** A car needs more than an engine. It also needs inspections. \
-**Why it matters here:** Fixed data, repeatable scores and automatic checks exist. Model versions, releases and
-monitoring do not.
+**Why it matters here:** Fixed data, repeatable scores, automatic checks and a release check exist. Watching a running
+model is still missing, because nothing runs on the internet.
 
 ### MRR@10 ✅
 
