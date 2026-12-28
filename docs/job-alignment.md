@@ -23,7 +23,7 @@ Every row names a file or an issue, so it can be checked:
 <tr><td>Combining methods (hybrid ranking)</td><td>A reserved function</td><td><a href="../src/aislerank/fusion.py">fusion.py</a></td><td>🔜</td><td>Rubaiya writes it</td></tr>
 <tr><td>Inference and product integration</td><td>Search page and API</td><td><a href="https://github.com/rubak714/aislerank/issues/16">Issue 16</a></td><td>🔜</td><td>API, search page, Docker</td></tr>
 <tr><td>Latency and resource use</td><td>P95 of local ranking</td><td><a href="../reports/validation.json">report</a></td><td>🟡</td><td>Load test, memory, a smaller model (<a href="https://github.com/rubak714/aislerank/issues/17">issue 17</a>)</td></tr>
-<tr><td>ML deployment, MLOps</td><td>Repeatable measurement on GitHub</td><td><a href="../.github/workflows/repeat-the-shift.yml">workflow</a></td><td>🟡</td><td>Release check and going back (<a href="https://github.com/rubak714/aislerank/issues/18">issue 18</a>)</td></tr>
+<tr><td>ML deployment, MLOps</td><td>Repeatable measurement on GitHub, a release check, going back</td><td><a href="../src/aislerank/release.py">release.py</a>, <a href="../.github/workflows/repeat-the-shift.yml">workflow</a></td><td>🟡</td><td>A real deployment with real traffic</td></tr>
 <tr><td>Experiment tracking</td><td>Saved reports and a log of confirmed settings</td><td><a href="../reports">reports</a></td><td>🟡</td><td>A history of experiments</td></tr>
 <tr><td>Monitoring</td><td>None</td><td>None</td><td>⬜</td><td>Makes sense only after an API is running</td></tr>
 <tr><td>Cloud and distributed systems</td><td>None</td><td>None</td><td>⬜</td><td>The data fits on one computer</td></tr>

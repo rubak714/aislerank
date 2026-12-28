@@ -53,6 +53,11 @@ packed_by = "Claude"
 rebuilt = ""
 
 [[item]]
+what = "Release check and locked final test"
+where = "src/aislerank/release.py"
+packed_by = "Claude"
+
+[[item]]
 what = "Workbench, MCP server and agent"
 where = "docs/agent.md"
 packed_by = "Rubaiya asked for it, Claude wrote it"

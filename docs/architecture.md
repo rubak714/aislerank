@@ -24,11 +24,12 @@ flowchart TD
     L --> N[(models/trained<br/>23 MB)]
     N --> O[meaning.py<br/>trained model]
     V --> O
-    X -.-> Z[final exam<br/>milestone 4]
+    E --> G[release.py<br/>three rules]
+    X -.-> Z[final_test.py<br/>built, still locked]
     classDef done fill:#DBEAFE,stroke:#1D4ED8,color:#172554
     classDef data fill:#FBF6EC,stroke:#A67C45,color:#3F2E16
     classDef open fill:#F3F4F6,stroke:#6B7280,color:#374151,stroke-dasharray:5 5
-    class B,R,K,M,L,O,E,P done
+    class B,R,K,M,L,O,E,P,G done
     class A,T,V,J,N data
     class F,Z,X open
 ```
@@ -55,6 +56,8 @@ Every file has one job, so it can be read and tested alone:
 <tr><td><a href="../src/aislerank/metrics.py">metrics.py</a></td><td>Scores one ranking, compares two methods</td><td>labels in order → a number</td></tr>
 <tr><td><a href="../src/aislerank/training.py">training.py</a></td><td>Teaches the model with judged searches</td><td>training searches → a better model</td></tr>
 <tr><td><a href="../src/aislerank/evaluate.py">evaluate.py</a></td><td>Runs the experiment and writes the report</td><td>judged pairs → report and tables</td></tr>
+<tr><td><a href="../src/aislerank/release.py">release.py</a></td><td>Decides if a new method may replace the old one</td><td>scores and speed → yes or no</td></tr>
+<tr><td><a href="../src/aislerank/final_test.py">final_test.py</a></td><td>Runs the last measurement, once</td><td>locked searches → the final report</td></tr>
 <tr><td><a href="../src/aislerank/workbench.py">workbench.py</a></td><td>Tries other settings of keyword search</td><td>settings → gain and interval</td></tr>
 <tr><td><a href="../src/aislerank/mcp_server.py">mcp_server.py</a></td><td>Offers tools to AI assistants, with fixed rules</td><td>a tool call → a result</td></tr>
 <tr><td><a href="../src/aislerank/agent.py">agent.py</a></td><td>Lets a language model look for better settings</td><td>the tools → a report</td></tr>
@@ -89,7 +92,6 @@ This is a plan, not a feature. The [roadmap](../README.md#-development-roadmap) 
 - **An API** would load the index and the product vectors once, and answer many searches.
 - **Millions of products** would need an approximate vector index, because comparing with every product gets slow.
 - **New products** would need an index that can be updated. Today it is built from zero.
-- **A release check** would compare a new model with the current one before it is used.
 
 ---
 

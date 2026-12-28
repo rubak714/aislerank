@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<title>The route: stop 1 measure, built with open parts for Rubaiya; stop 2 learn, built; stop 3 serve, next; stop 4 release, planned.</title>
+<title>The route: stop 1 measure, built with open parts for Rubaiya; stop 2 learn, built; stop 3 serve, next; stop 4 release, check built and final test locked.</title>
 <rect width="960" height="250" rx="14" fill="#FBF6EC" stroke="#D6C3A0"/>
 <path d="M130 92H830" stroke="#A67C45" stroke-width="10" stroke-dasharray="26 12"/>
 <circle cx="130" cy="92" r="36" fill="#0F766E" stroke="#FBF6EC" stroke-width="6"/>
@@ -22,7 +22,7 @@
 <text x="597" y="212" font-size="16" fill="#3F2E16" text-anchor="middle">speed under load</text>
 <circle cx="830" cy="92" r="36" fill="#7A6748" stroke="#FBF6EC" stroke-width="6"/>
 <text x="830" y="103" font-size="30" fill="#fff" text-anchor="middle" font-weight='700'>4</text>
-<text x="830" y="42" font-size="15" fill="#7A6748" text-anchor="middle" font-weight='700'>planned</text>
+<text x="830" y="42" font-size="15" fill="#7A6748" text-anchor="middle" font-weight='700'>check built, test locked</text>
 <text x="830" y="162" font-size="21" fill="#3F2E16" text-anchor="middle" font-weight='700'>Release</text>
 <text x="830" y="190" font-size="16" fill="#3F2E16" text-anchor="middle">refuse worse models,</text>
 <text x="830" y="212" font-size="16" fill="#3F2E16" text-anchor="middle">open the final test</text>
