@@ -1,0 +1,93 @@
+{
+  "searches": 12000,
+  "settings": {
+    "searches_per_step": 6,
+    "products_per_search": 16,
+    "learning_rate": 5e-05,
+    "sharpness": 20,
+    "word_pieces": 48,
+    "seed": 0
+  },
+  "lessons": [
+    {
+      "step": 100,
+      "loss": 3.327
+    },
+    {
+      "step": 200,
+      "loss": 2.7523
+    },
+    {
+      "step": 300,
+      "loss": 2.7296
+    },
+    {
+      "step": 400,
+      "loss": 2.7128
+    },
+    {
+      "step": 500,
+      "loss": 2.7187
+    },
+    {
+      "step": 600,
+      "loss": 2.703
+    },
+    {
+      "step": 700,
+      "loss": 2.7054
+    },
+    {
+      "step": 800,
+      "loss": 2.7102
+    },
+    {
+      "step": 900,
+      "loss": 2.7048
+    },
+    {
+      "step": 1000,
+      "loss": 2.7136
+    },
+    {
+      "step": 1100,
+      "loss": 2.7119
+    },
+    {
+      "step": 1200,
+      "loss": 2.6996
+    },
+    {
+      "step": 1300,
+      "loss": 2.7067
+    },
+    {
+      "step": 1400,
+      "loss": 2.6947
+    },
+    {
+      "step": 1500,
+      "loss": 2.701
+    },
+    {
+      "step": 1600,
+      "loss": 2.7054
+    },
+    {
+      "step": 1700,
+      "loss": 2.691
+    },
+    {
+      "step": 1800,
+      "loss": 2.6994
+    },
+    {
+      "step": 1900,
+      "loss": 2.6964
+    },
+    {
+      "step": 2000,
+      "loss": 2.6911
+    }
+  ]
+}
