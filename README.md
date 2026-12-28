@@ -10,7 +10,7 @@
 ![Python 3.12 or newer](docs/assets/badges/python.svg)
 ![ONNX Runtime](docs/assets/badges/onnx.svg)
 ![Data: Amazon ESCI](docs/assets/badges/data.svg)
-![Milestone 2 of 4](docs/assets/badges/milestone.svg)
+![Milestone 3 of 4](docs/assets/badges/milestone.svg)
 [![License: MIT](docs/assets/badges/license.svg)](LICENSE)
 
 </div>
@@ -22,8 +22,8 @@ measures which one puts the right products first.
 the right product to the front of the aisle.
 
 > [!NOTE]
-> **Project status: milestone 2 of 4.** The experiment can be repeated, and a trained model is proven better. A release
-> check decides which method is used. A search page is next. This is an independent learning project with public research data. It is not an Amazon
+> **Project status: milestones 2 and 3 are built.** A trained model is proven better, and you can try it on a search page.
+> My own parts and the final test are still open. This is an independent learning project with public research data. It is not an Amazon
 > project. How AI helped, and what is mine: [my contributions](#-development-approach-and-personal-contributions).
 
 ## 🧭 Find your way
@@ -31,7 +31,7 @@ the right product to the front of the aisle.
 <table>
 <tr><th width="280" align="left">You have</th><th width="560" align="left">Go to</th></tr>
 <tr><td>⏰ One minute</td><td><a href="#-the-project-in-60-seconds">The project in 60 seconds</a></td></tr>
-<tr><td>🎮 Five minutes</td><td><a href="#-try-the-game">The game</a>, <a href="#-how-it-works-in-simple-words">how it works</a> and the <a href="#-results-and-what-they-mean">results</a></td></tr>
+<tr><td>🎮 Five minutes</td><td><a href="#-the-search-page">The search page</a>, <a href="#-try-the-game">The game</a>, <a href="#-how-it-works-in-simple-words">how it works</a> and the <a href="#-results-and-what-they-mean">results</a></td></tr>
 <tr><td>🔧 An engineer's questions</td><td><a href="#-architecture-and-data-flow">Architecture</a>, <a href="#-how-the-experiment-works">method</a>, <a href="#-tests-and-automatic-checks">tests</a> and <a href="#-current-limits">limits</a></td></tr>
 <tr><td>📚 Time to learn</td><td><a href="docs/glossary.md">Glossary</a>, <a href="docs/explained-three-ways.md">ten ideas explained three ways</a>, <a href="docs/learning-guide.md">learning guide</a></td></tr>
 <tr><td>🤖 Interest in AI agents</td><td><a href="#-an-ai-agent-that-tries-to-improve-the-search">The agent and its MCP server</a></td></tr>
@@ -47,7 +47,7 @@ the right product to the front of the aisle.
 <tr><td>📦 The data</td><td>1,000 real shopping searches with 19,858 answers from people about how well a product fits.</td></tr>
 <tr><td>📊 The result</td><td>The ready-made AI is <b>not proven better</b> than keyword search. After training with 12,000 shopping searches, it <b>is</b>.</td></tr>
 <tr><td>💡 Why it matters</td><td>AI costs more time and money. Before giving it a trophy, I check if it earned one.</td></tr>
-<tr><td>🔜 What is next</td><td>A search page, and my own part: combining both methods.</td></tr>
+<tr><td>🔜 What is next</td><td>My own part: combining both methods. Then the final test.</td></tr>
 </table>
 
 <img src="docs/assets/scoreboard.svg" alt="Bar chart of the scores. Keyword search has 0.705, the ready-made model 0.713 and the trained model 0.734. Random order has 0.573." width="840">
@@ -66,6 +66,7 @@ the right product to the front of the aisle.
 <tr><td><b>MRR@10</b></td><td>Mean Reciprocal Rank</td><td>How early does the first exact product appear?</td></tr>
 <tr><td><b>MCP</b></td><td>Model Context Protocol</td><td>A wall socket for AI assistants</td></tr>
 <tr><td><b>P95</b></td><td>95th percentile</td><td>95 of 100 searches are faster than this</td></tr>
+<tr><td><b>API</b></td><td>Application Programming Interface</td><td>An agreed way for programs to ask each other</td></tr>
 <tr><td><b>CI</b></td><td>Continuous Integration</td><td>A robot that tests every change</td></tr>
 </table>
 
@@ -405,6 +406,48 @@ python -m aislerank.release back
 **The final test is locked, too.** The program refuses to open the 2,000 test searches until my own part, `fuse_rankings()`,
 is written. After that, it runs exactly once.
 
+## 🔎 The search page
+
+Type a search and see both methods next to each other, with the time each one needed:
+
+<img src="docs/assets/search-page.png" alt="The search page: one search box, and the best products of keyword search and semantic search side by side" width="840">
+
+**Start it** in the project folder, then open <http://localhost:8000>:
+
+```bash
+pip install -e ".[web]"
+python -m aislerank.web
+```
+
+The first start takes a few minutes, because the model has to read about 19,500 products once. Or use Docker, a box in which
+everything is already installed:
+
+```bash
+docker build -t aislerank .
+docker run -p 8000:8000 aislerank
+```
+
+Other programs can ask the same server through its **API**, an agreed address that answers with data:
+
+```bash
+curl "localhost:8000/api/search?q=red+shoes&limit=3"
+```
+
+**What if many people search at once?** A small test sends 400 searches from 1, 4 and 16 shoppers:
+
+<table>
+<tr><th width="210" align="left">Shoppers at once</th><th width="210" align="left">Searches per second</th><th width="210" align="left">Usual waiting time</th><th width="210" align="left">Slowest 5% wait longer than</th></tr>
+<tr><td>1</td><td>36</td><td>28 ms</td><td>33 ms</td></tr>
+<tr><td>4</td><td>52</td><td>76 ms</td><td>108 ms</td></tr>
+<tr><td>16</td><td>52</td><td>300 ms</td><td>428 ms</td></tr>
+</table>
+
+More shoppers do not get more answers per second here. They only wait longer, because the 4 processor cores are busy. A real
+shop would add more computers.
+
+One computer ran the shoppers and the server together. So this is a first check and not a promise for
+a real shop. Source: [load-test.json](reports/load-test.json)
+
 ## 🤖 An AI agent that tries to improve the search
 
 Keyword search has settings, for example: should "shoe" and "shoes" count as the same word? I call them *dials*, like on a
@@ -543,6 +586,8 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 <tr><td><code>python -m aislerank evaluate</code></td><td>Runs the experiment and writes a new report</td></tr>
 <tr><td><code>python -m aislerank.training</code></td><td>Trains the model, about an hour. Needs <code>data</code> first and <code>pip install -e ".[train]"</code></td></tr>
 <tr><td><code>python -m aislerank.release try trained</code></td><td>Asks if the trained model may replace the current method</td></tr>
+<tr><td><code>python -m aislerank.web</code></td><td>Starts the search page</td></tr>
+<tr><td><code>python -m aislerank.load_test</code></td><td>Sends many searches to the running page</td></tr>
 <tr><td><code>python -m aislerank failures</code></td><td>Collects 30 searches with a wrong first product</td></tr>
 <tr><td><code>python -m aislerank pictures</code></td><td>Draws the example searches and prepares the game</td></tr>
 <tr><td><code>python -m aislerank handsort</code></td><td>Adds my own game result to the table</td></tr>
@@ -566,6 +611,8 @@ aislerank/
 │   ├── evaluate.py        the experiment
 │   ├── release.py         the release check
 │   ├── final_test.py      runs once, still locked
+│   ├── web.py             search page and API
+│   ├── load_test.py       many searches at once
 │   ├── workbench.py       settings to try out
 │   ├── mcp_server.py      tools for AI assistants
 │   └── agent.py           the AI agent
@@ -592,6 +639,7 @@ A wrong ruler gives wrong results. So the ruler is tested first:
 <tr><td>The release check</td><td>Worse, lucky, damaging and slow methods must all be refused</td></tr>
 <tr><td>The final test</td><td>It must not start early, and not twice</td></tr>
 <tr><td>The agent</td><td>A fake model tries to break the rules: more tries, forbidden tools, nonsense</td></tr>
+<tr><td>The search page</td><td>Senseless searches are refused, and GitHub starts the Docker box for every change</td></tr>
 <tr><td>The data</td><td>No search may be in two sets</td></tr>
 <tr><td>This README</td><td>Tables must match the report, and links to files must work</td></tr>
 <tr><td>The contribution record</td><td>A date without a proof is refused</td></tr>
@@ -602,11 +650,12 @@ GitHub runs [all tests](.github/workflows/ci.yml) on Linux and Windows for every
 
 ## 🚧 Current limits
 
-- **Sorting, not finding.** The products for each search were already selected. A full shop search has to find them first.
+- **Sorting is measured, finding is not.** The scores are about products that were already selected. The search page also has
+  to find them among all products, and nobody has judged how well it does that.
 - **English only,** with title, brand and colour. Descriptions and pictures are not used.
 - **One training run.** The settings were tried briefly on fewer searches, and then the model was trained once. Other settings
   may be better.
-- **No API, no website, no monitoring.** The project runs on one computer.
+- **No public website and no monitoring.** The search page runs on your own computer.
 - **Labels are opinions.** People can disagree about what is exact.
 - **The locked test is not perfectly fresh.** About a quarter of its products also appear in Amazon's training part, with
   other searches.
@@ -631,6 +680,7 @@ decide if my version holds.
 <tr><td><a href="src/aislerank/meaning.py">Search by meaning</a></td><td>Claude</td><td>not yet</td><td></td></tr>
 <tr><td><a href="src/aislerank/training.py">Training the model</a></td><td>Claude</td><td>not yet</td><td></td></tr>
 <tr><td><a href="src/aislerank/release.py">Release check and locked final test</a></td><td>Claude</td><td></td><td></td></tr>
+<tr><td><a href="src/aislerank/web.py">Search page, API and load test</a></td><td>Claude</td><td></td><td></td></tr>
 <tr><td><a href="docs/agent.md">Workbench, MCP server and agent</a></td><td>Rubaiya asked for it, Claude wrote it</td><td></td><td></td></tr>
 <tr><td>Tests, documents, drawings and the hand sort page</td><td>Claude</td><td></td><td></td></tr>
 <tr><td><a href="docs/index.html">Rubaiya's hand sort</a></td><td>open</td><td></td><td></td></tr>
@@ -644,13 +694,13 @@ A part only gets a date together with a proof, and a [test](tests/test_declarati
 
 ## 🚦 Development roadmap
 
-<img src="docs/assets/route.svg" alt="Four milestones: measure is built with personal parts still open, learn is built, serve is next, release is planned." width="840">
+<img src="docs/assets/route.svg" alt="Four milestones: measure is built with personal parts still open, learn and serve are built, release has a check and a locked final test." width="840">
 
 <table>
 <tr><th width="200" align="left">Milestone</th><th width="440" align="left">Goal</th><th width="200" align="left">Status</th></tr>
 <tr><td>1. Measure</td><td>Fair experiment with two methods, then both combined</td><td>🟡 Built, my parts are open</td></tr>
 <tr><td>2. Learn</td><td>Teach a model with the training searches</td><td>✅ <a href="#-how-the-model-went-to-school">Built, proven better</a></td></tr>
-<tr><td>3. Serve</td><td>Search page, API and speed test</td><td>🔜 <a href="https://github.com/rubak714/aislerank/issues/16">Issue 16</a></td></tr>
+<tr><td>3. Serve</td><td>Search page, API and speed test</td><td>✅ <a href="#-the-search-page">Built</a></td></tr>
 <tr><td>4. Release</td><td>Refuse worse models, then open the final exam once</td><td>🟡 <a href="#-the-release-check">Check built</a>, exam locked</td></tr>
 </table>
 

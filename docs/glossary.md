@@ -25,13 +25,13 @@ it lost. See [agent.py](../src/aislerank/agent.py) and [the page about it](agent
 **Why it matters here:** One of the two search methods uses an AI language model. The other one does not. The project
 checks whether the AI is really better. See [meaning.py](../src/aislerank/meaning.py).
 
-### API 🔜
+### API ✅
 
 **Full name:** Application Programming Interface \
 **In simple words:** An agreed way for one program to ask another program for something. \
 **Example:** A shop page sends a search and gets a sorted list back. \
-**Why it matters here:** Today, AisleRank runs from the command line. An API is planned for
-[milestone 3](https://github.com/rubak714/aislerank/issues/16).
+**Why it matters here:** The search page gets its products from an API, and other programs can use the same
+address. See [web.py](../src/aislerank/web.py).
 
 ## B
 
@@ -166,8 +166,8 @@ search. See [training.py](../src/aislerank/training.py).
 
 **In simple words:** The time one answer takes. \
 **Example:** The seconds between ordering a coffee and getting it. \
-**Why it matters here:** The report measures how long it takes to sort the products of one search on one computer. It
-does not measure a website or an API. See [P95](#p95-).
+**Why it matters here:** The report measures how long sorting takes, and the [load test](../src/aislerank/load_test.py)
+measures the complete answer of the search page. See [P95](#p95-).
 
 ## M
 
@@ -299,12 +299,12 @@ time of a real shop. See [evaluate.py](../src/aislerank/evaluate.py).
 **Example:** Nobody practises with the real exam questions. \
 **Why it matters here:** 2,000 searches are prepared and locked. No result has been measured on them yet.
 
-### Throughput 🔜
+### Throughput ✅
 
 **In simple words:** How many answers a system gives in one second. \
 **Example:** A bakery that serves 100 people in an hour has a higher throughput than one that serves 20. \
-**Why it matters here:** It will be measured when there is an
-[API to measure](https://github.com/rubak714/aislerank/issues/17).
+**Why it matters here:** The search page answers about 50 searches per second on one computer. See
+[load-test.json](../reports/load-test.json).
 
 ### Tokenization ✅
 
@@ -313,7 +313,7 @@ time of a real shop. See [evaluate.py](../src/aislerank/evaluate.py).
 **Why it matters here:** Both search methods start with it. See `words()` in
 [keyword.py](../src/aislerank/keyword.py) and the tokenizer in [meaning.py](../src/aislerank/meaning.py).
 
-### Training dataset 🔜
+### Training dataset ✅
 
 **In simple words:** The exercises a model learns from. \
 **Example:** Homework with the answers at the end. \
