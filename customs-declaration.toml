@@ -47,6 +47,12 @@ packed_by = "Claude"
 rebuilt = ""
 
 [[item]]
+what = "Training the model"
+where = "src/aislerank/training.py"
+packed_by = "Claude"
+rebuilt = ""
+
+[[item]]
 what = "Workbench, MCP server and agent"
 where = "docs/agent.md"
 packed_by = "Rubaiya asked for it, Claude wrote it"

@@ -10,7 +10,7 @@ The order below goes from easy to difficult:
 <tr><td><a href="#-task-1-sort-by-hand">1. Sort by hand</a></td><td><a href="index.html">docs/index.html</a></td><td>open</td></tr>
 <tr><td><a href="#-task-2-read-the-mistakes">2. Read the mistakes</a></td><td><a href="../reports/failures.csv">reports/failures.csv</a></td><td>open</td></tr>
 <tr><td><a href="#-task-3-combine-two-rankings">3. Combine two rankings</a></td><td><a href="../src/aislerank/fusion.py">src/aislerank/fusion.py</a></td><td>open</td></tr>
-<tr><td><a href="#-task-4-rebuild-the-core">4. Rebuild the core</a></td><td><a href="../customs-declaration.toml">customs-declaration.toml</a></td><td>0 of 6</td></tr>
+<tr><td><a href="#-task-4-rebuild-the-core">4. Rebuild the core</a></td><td><a href="../customs-declaration.toml">customs-declaration.toml</a></td><td>0 of 7</td></tr>
 </table>
 
 ## 📦 Task 1: sort by hand
@@ -30,7 +30,7 @@ The first try counts, also when it is embarrassing.
 `reports/failures.csv` has 30 searches in which the model put a wrong product in first place. For each one, I write a short
 reason into the column `my_reason`. Examples: *wrong size*, *only the topic fits*, *spelling*, *the label looks wrong to me*.
 
-Then I count the reasons. The largest group helps to decide what the training in milestone 2 should improve.
+Then I count the reasons. The largest group helps to decide what the next training should improve.
 
 ⚠️ Do not run `python -m aislerank failures` again. It writes a new file, and the notes would be gone.
 
@@ -69,7 +69,7 @@ date and a proof in `customs-declaration.toml` and run `python -m aislerank decl
 - Why are whole searches split, and not single rows?
 - What does it mean when the interval includes zero?
 - What is stored in the inverted index, and what does a lookup cost?
-- Why does a language model have problems with "without"?
+- Why is "without" hard for a language model, and also for keyword search?
 
 More questions with sample answers: [interview preparation](interview-preparation.md). A path to get there, step by step:
 [learning guide](learning-guide.md)

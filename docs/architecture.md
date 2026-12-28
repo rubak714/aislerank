@@ -16,18 +16,21 @@ flowchart TD
     V --> K[keyword.py<br/>BM25]
     V --> M[meaning.py<br/>MiniLM]
     V -.-> F[fusion.py<br/>reserved for Rubaiya]
-    R & K & M --> E[metrics.py<br/>NDCG, MRR, interval]
+    R & K & M & O --> E[metrics.py<br/>NDCG, MRR, interval]
     F -.-> E
     E --> J[(reports/validation.json)]
     J --> P[README tables and picture]
-    T -.-> L[train a model<br/>milestone 2]
+    T --> L[training.py<br/>PyTorch]
+    L --> N[(models/trained<br/>23 MB)]
+    N --> O[meaning.py<br/>trained model]
+    V --> O
     X -.-> Z[final exam<br/>milestone 4]
     classDef done fill:#DBEAFE,stroke:#1D4ED8,color:#172554
     classDef data fill:#FBF6EC,stroke:#A67C45,color:#3F2E16
     classDef open fill:#F3F4F6,stroke:#6B7280,color:#374151,stroke-dasharray:5 5
-    class B,R,K,M,E,P done
-    class A,T,V,J data
-    class F,L,Z,X open
+    class B,R,K,M,L,O,E,P done
+    class A,T,V,J,N data
+    class F,Z,X open
 ```
 
 ## What happens in one search
@@ -50,6 +53,7 @@ Every file has one job, so it can be read and tested alone:
 <tr><td><a href="../src/aislerank/meaning.py">meaning.py</a></td><td>Semantic search with MiniLM</td><td>query and product IDs → scores</td></tr>
 <tr><td><a href="../src/aislerank/fusion.py">fusion.py</a></td><td>Combines two rankings (still open)</td><td>several rankings → one ranking</td></tr>
 <tr><td><a href="../src/aislerank/metrics.py">metrics.py</a></td><td>Scores one ranking, compares two methods</td><td>labels in order → a number</td></tr>
+<tr><td><a href="../src/aislerank/training.py">training.py</a></td><td>Teaches the model with judged searches</td><td>training searches → a better model</td></tr>
 <tr><td><a href="../src/aislerank/evaluate.py">evaluate.py</a></td><td>Runs the experiment and writes the report</td><td>judged pairs → report and tables</td></tr>
 <tr><td><a href="../src/aislerank/workbench.py">workbench.py</a></td><td>Tries other settings of keyword search</td><td>settings → gain and interval</td></tr>
 <tr><td><a href="../src/aislerank/mcp_server.py">mcp_server.py</a></td><td>Offers tools to AI assistants, with fixed rules</td><td>a tool call → a result</td></tr>
@@ -69,8 +73,10 @@ Each choice has a price. These are the important ones:
 <tr><th width="240" align="left">Decision</th><th width="300" align="left">Why</th><th width="300" align="left">The price</th></tr>
 <tr><td>Keyword index written by hand</td><td>It is the core data structure and worth understanding. A test compares it with a library.</td><td>Fewer features than a real search engine</td></tr>
 <tr><td>Both methods have the same <code>score()</code></td><td>The experiment does not need to know which method it is testing.</td><td>Only two inputs: query and product IDs</td></tr>
-<tr><td>A small ready-made model</td><td>It runs on a normal laptop without a graphics card.</td><td>It does not know what a good shop result is</td></tr>
-<tr><td>ONNX Runtime and no PyTorch</td><td>A small installation, enough for using a model.</td><td>Training needs another tool</td></tr>
+<tr><td>A small ready-made model</td><td>It runs on a normal laptop without a graphics card.</td><td>It had to be trained to know what a good shop result is</td></tr>
+<tr><td>PyTorch only for training</td><td>Using the model needs only the small ONNX Runtime.</td><td>The trained model has to be converted</td></tr>
+<tr><td>Numbers with 1 byte instead of 4</td><td>The model fits into the repository: 23 MB instead of 90 MB.</td><td>A small, proven loss: 0.741 becomes 0.734</td></tr>
+<tr><td>A bi-encoder and no cross-encoder</td><td>Product vectors can be prepared before the search.</td><td>Reading both texts together would often be more exact</td></tr>
 <tr><td>Validation data inside the repository</td><td>Anybody can repeat the result without a 1.2 GB download.</td><td>2 MB of data in Git</td></tr>
 <tr><td>Sorting judged products only</td><td>Every product has a label, so the score is fair.</td><td>It does not measure finding products in a full shop</td></tr>
 <tr><td>Results written by the program</td><td>Nobody can type a wrong number into the README.</td><td>Special markers in the README have to stay</td></tr>
