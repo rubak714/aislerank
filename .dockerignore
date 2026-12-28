@@ -1,0 +1,10 @@
+# Only these files go into the Docker box.
+*
+!pyproject.toml
+!README.md
+!LICENSE
+!src
+!data/validation.parquet
+!models
+**/__pycache__
+**/*.egg-info
