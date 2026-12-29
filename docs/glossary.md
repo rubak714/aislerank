@@ -121,12 +121,12 @@ I. \
 
 ## F
 
-### Fine-tuning 🔜
+### Fine-tuning ✅
 
 **In simple words:** Teaching a trained model a special job with more examples. \
 **Example:** A cook who can cook already learns the recipes of one restaurant. \
-**Why it matters here:** The current model has never been taught what a good shop result is. Training it is
-[milestone 2](https://github.com/rubak714/aislerank/issues/14).
+**Why it matters here:** MiniLM learned from 12,000 judged shopping searches. After that, it was proven better than keyword
+search. See [training.py](../src/aislerank/training.py).
 
 ## H
 
@@ -317,7 +317,7 @@ time of a real shop. See [evaluate.py](../src/aislerank/evaluate.py).
 
 **In simple words:** The exercises a model learns from. \
 **Example:** Homework with the answers at the end. \
-**Why it matters here:** 12,000 searches are set aside for [milestone 2](https://github.com/rubak714/aislerank/issues/14).
+**Why it matters here:** The model practises with 12,000 searches that are used for nothing else.
 No current result uses them.
 
 ## V

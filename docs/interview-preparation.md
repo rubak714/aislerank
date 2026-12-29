@@ -49,24 +49,26 @@ about 0.71. Without these two, 0.71 for the model would look like a success. \
 
 ### 5. What is the difference between training and inference?
 
-**Short answer:** Training changes the numbers inside a model. Inference only uses them. This project has only inference
-so far. \
-**File:** [meaning.py](../src/aislerank/meaning.py)
+**Short answer:** Training changes the numbers inside a model. Inference only uses them. This project trains once
+with PyTorch, and then only uses the result with ONNX Runtime. \
+**File:** [training.py](../src/aislerank/training.py), [meaning.py](../src/aislerank/meaning.py)
 
 ### ⭐ 6. Which model did you use, and did you train it?
 
-**Short answer:** all-MiniLM-L6-v2, a small ready-made language model. It was not trained in this project. \
-**In easy words:** I first want to know how good a bought bicycle is, before I build one. \
+**Short answer:** all-MiniLM-L6-v2, a small ready-made language model. It was measured as it is, and then trained further
+with 12,000 judged searches. \
+**In easy words:** First test the bought bicycle. Then adjust it to your legs. \
 **Deeper:** It is a transformer with 6 layers and 384 output numbers. It was trained by others to put similar texts close
-together, and not to judge shop results. Fine-tuning with ESCI labels is the next milestone. \
-**They may ask next:** How would you fine-tune it? *(For one query, turn the similarities of its products into
+together, and not to judge shop results. Fine-tuning raised NDCG@10 from 0.713 to 0.734. \
+**They may ask next:** How did the fine-tuning work? *(For one query, turn the similarities of its products into
 probabilities, and move them towards the labels. Compare on validation only.)* \
-**File:** [meaning.py](../src/aislerank/meaning.py), [issue 14](https://github.com/rubak714/aislerank/issues/14)
+**File:** [training.py](../src/aislerank/training.py)
 
 ### 7. What is overfitting, and where could it happen here?
 
 **Short answer:** A model learns its exercises by heart and fails with new ones. It can also happen to people: if I try 50
-settings on the validation set, the best one may only fit that set. The locked test set shows it. \
+settings on the validation set, the best one may only fit that set. The locked test set shows it. For the trained model, I
+also looked at 234 searches with only new products: the gain is still proven. \
 **File:** [data.py](../src/aislerank/data.py)
 
 ## 📂 Data
@@ -151,12 +153,14 @@ product is the cosine similarity. \
 products.)* \
 **File:** [meaning.py](../src/aislerank/meaning.py)
 
-### 18. Why does the model have problems with "without"?
+### 18. Is the model worse than keyword search at "without"?
 
-**Short answer:** "With sugar" and "without sugar" talk about the same topic, so their vectors are close. On 65 searches
-with "without", "not" or "no", semantic search scored lower than keyword search. The group is small, so this is a hint to
-follow and not a proof. \
-**File:** [validation.json](../reports/validation.json)
+**Short answer:** No. It looked like that on 65 searches, but not on 954 others. Both methods have trouble: about 0.55 there,
+and 0.71 on other searches. \
+**In easy words:** "With sugar" and "without sugar" are both about sugar. The model puts them close together, and keyword
+search finds the word "sugar" in both. \
+**They may ask next:** What did you learn from it? *(A small group can tell a story that more data does not confirm.)* \
+**File:** [without.json](../reports/without.json), [without.py](../experiments/without.py)
 
 ### 19. What is the difference between a bi-encoder and a cross-encoder?
 
@@ -192,7 +196,7 @@ compares with the best order of what is there.)* \
 places. \
 **File:** [metrics.py](../src/aislerank/metrics.py)
 
-### ⭐ 24. The model has a higher average. Why do you not say it is better?
+### ⭐ 24. The ready-made model has a higher average. Why do you not say it is better?
 
 **Short answer:** The gain is 0.008, and its 95% interval goes from −0.004 to +0.019. Zero is inside, so it may be luck. \
 **In easy words:** Winning a card game by one point does not make you the better player. \
@@ -286,10 +290,11 @@ warning. Only new labels can prove that the quality fell. \
 
 ### ⭐ 36. What is the most important result?
 
-**Short answer:** The more complicated method was not proven better than the simple one. \
-**In easy words:** Do not give the trophy before you checked the race. \
-**Deeper:** This decides the next step. It makes sense to combine both or to train the model, and to measure against 0.71
-and not against zero. \
+**Short answer:** The ready-made AI model was not proven better than keyword search. After training with shopping data, it
+was: +0.029, with an interval from +0.018 to +0.040. \
+**In easy words:** Do not give the trophy before you checked the race. And training for the race helps. \
+**Deeper:** The gain also holds on 234 searches in which every product is new for the model. So it did not only remember
+products. The final test is still locked. \
 **They may ask next:** What did *you* learn? *(Answer this one yourself. Nobody can prepare it for you.)* \
 **File:** [README, results](../README.md#-results-and-what-they-mean)
 

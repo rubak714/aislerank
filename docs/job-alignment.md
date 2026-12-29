@@ -19,7 +19,7 @@ Every row names a file or an issue, so it can be checked:
 <tr><td>ML evaluation frameworks</td><td>NDCG, MRR, paired intervals, groups of difficult searches</td><td><a href="../src/aislerank/metrics.py">metrics.py</a>, <a href="../reports/validation.json">report</a></td><td>✅</td><td>The final test</td></tr>
 <tr><td>Statistics, A/B testing</td><td>Paired bootstrap interval</td><td><a href="../tests/test_metrics.py">test_metrics.py</a></td><td>🟡</td><td>An offline comparison is not an A/B test with customers</td></tr>
 <tr><td>NLP</td><td>Embeddings from MiniLM</td><td><a href="../src/aislerank/meaning.py">meaning.py</a></td><td>✅</td><td>Reading product attributes from text</td></tr>
-<tr><td>Developing ML models, PyTorch</td><td>Training data is prepared</td><td><a href="https://github.com/rubak714/aislerank/issues/14">Issue 14</a></td><td>🔜</td><td>Training or fine-tuning</td></tr>
+<tr><td>Developing ML models, PyTorch</td><td>Fine-tuning MiniLM in PyTorch, with a proven gain</td><td><a href="../src/aislerank/training.py">training.py</a>, <a href="../reports/training.json">training report</a></td><td>✅</td><td>Rubaiya's own version of the training loop</td></tr>
 <tr><td>Combining methods (hybrid ranking)</td><td>A reserved function</td><td><a href="../src/aislerank/fusion.py">fusion.py</a></td><td>🔜</td><td>Rubaiya writes it</td></tr>
 <tr><td>Inference and product integration</td><td>Search page and API</td><td><a href="https://github.com/rubak714/aislerank/issues/16">Issue 16</a></td><td>🔜</td><td>API, search page, Docker</td></tr>
 <tr><td>Latency and resource use</td><td>P95 of local ranking</td><td><a href="../reports/validation.json">report</a></td><td>🟡</td><td>Load test, memory, a smaller model (<a href="https://github.com/rubak714/aislerank/issues/17">issue 17</a>)</td></tr>
@@ -38,7 +38,7 @@ The order matters. Each step gives the next one something to work with:
 <table>
 <tr><th width="60" align="left">Step</th><th width="260" align="left">Gap</th><th width="260" align="left">First small version</th><th width="260" align="left">Done when</th></tr>
 <tr><td>1</td><td>Hybrid ranking</td><td><code>fuse_rankings()</code> with two tests</td><td>The result table fills the open row</td></tr>
-<tr><td>2</td><td>Supervised training</td><td>Fine-tune MiniLM on the training searches</td><td>The gain has an interval, proven or not</td></tr>
+<tr><td>2</td><td>Supervised training</td><td>Done by Claude: MiniLM learned from 12,000 searches</td><td>Rubaiya has written an own training loop</td></tr>
 <tr><td>3</td><td>Experiment tracking</td><td>Save the settings and the result of every run</td><td>An old result can be repeated from its record</td></tr>
 <tr><td>4</td><td>Inference API</td><td>One search address and one health address</td><td>A stranger can start it with one command</td></tr>
 <tr><td>5</td><td>Performance and resource use</td><td>Load test, memory, a compressed model</td><td>Speed and lost quality are in one table</td></tr>

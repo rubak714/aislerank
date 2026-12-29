@@ -10,7 +10,7 @@ from aislerank.evaluate import by_score, rank_all, summarise
 class FixedIndex:
     """Stands in for the language model, so the tests need no download."""
 
-    def __init__(self, products):
+    def __init__(self, products, folder=None):
         self.products = products
 
     def score(self, query, product_ids):

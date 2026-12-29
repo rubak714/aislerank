@@ -35,12 +35,22 @@ NAMES = {
     "random": "Random order",
     "keyword": "Keyword search (BM25)",
     "meaning": "Semantic search (ready-made MiniLM)",
+    "trained": "Semantic search, trained in this project",
     "fused": "Both combined (reserved for me)",
 }
-COLUMN = {"random": "Random", "keyword": "Keyword", "meaning": "Semantic", "fused": "Combined"}
+COLUMN = {
+    "random": "Random",
+    "keyword": "Keyword",
+    "meaning": "Semantic",
+    "trained": "Trained",
+    "fused": "Combined",
+}
 REPORT = Path("reports/validation.json")
 README = Path("README.md")
 PICTURE = Path("docs/assets/scoreboard.svg")
+TRAINED = Path("models/trained")
+# The score of every single search. The release check decides with them.
+SCORES = Path("reports/scores.csv")
 
 
 def by_score(product_ids: list[str], scores: list[float]) -> list[str]:
@@ -51,6 +61,8 @@ def rank_all(pairs: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, float]]:
     """One row per query and ranker, and the slowest-5% time of a query in milliseconds."""
     products = dict(zip(pairs.product_id, pairs.text, strict=True))
     indexes = {"keyword": KeywordIndex(products), "meaning": MeaningIndex(products)}
+    if (TRAINED / "model.onnx").exists():
+        indexes["trained"] = MeaningIndex(products, TRAINED)
     # Random order takes part too. A model that cannot beat dice is not worth its electricity.
     dice = random.Random(0)
     rows, seconds = [], {name: [] for name in indexes}
@@ -87,18 +99,22 @@ def rank_all(pairs: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, float]]:
     return pd.DataFrame(rows), slow
 
 
-def summarise(results: pd.DataFrame, slow: dict[str, float]) -> dict:
-    scores = results.pivot(index="query_id", columns="ranker", values="ndcg")
-    queries = results.drop_duplicates("query_id").set_index("query_id")["query"]
-    # One average can hide a weakness. So difficult kinds of searches are also looked at alone.
-    kinds = {
+def kinds_of(queries: pd.Series) -> dict[str, pd.Series]:
+    """One average can hide a weakness. So difficult kinds of searches are also looked at alone."""
+    words = queries.str.split().str.len()
+    return {
         "says without, not or no": queries.map(
             lambda q: bool(re.search(r"\b(without|not|no)\b", q.lower()))
         ),
         "contains a number": queries.str.contains(r"\d"),
-        "one or two words": queries.str.split().str.len() <= 2,
-        "six or more words": queries.str.split().str.len() >= 6,
+        "one or two words": words <= 2,
+        "six or more words": words >= 6,
     }
+
+
+def summarise(results: pd.DataFrame, slow: dict[str, float]) -> dict:
+    scores = results.pivot(index="query_id", columns="ranker", values="ndcg")
+    queries = results.drop_duplicates("query_id").set_index("query_id")["query"]
     report = {"queries": len(scores), "rankers": {}, "comparisons": {}, "kinds": {}}
     for name, group in results.groupby("ranker"):
         report["rankers"][name] = {
@@ -110,13 +126,15 @@ def summarise(results: pd.DataFrame, slow: dict[str, float]) -> dict:
     pairs = [
         ("keyword", "random"),
         ("meaning", "keyword"),
+        ("trained", "meaning"),
+        ("trained", "keyword"),
         ("fused", "keyword"),
         ("fused", "meaning"),
     ]
     for new, old in pairs:
         if new in scores:
             report["comparisons"][f"{new} - {old}"] = paired_difference(scores[new], scores[old])
-    for kind, chosen in kinds.items():
+    for kind, chosen in kinds_of(queries).items():
         part = scores[chosen.reindex(scores.index)]
         report["kinds"][kind] = {"queries": len(part), **part.mean().to_dict()}
     report["p95_ms"] = slow
@@ -150,12 +168,12 @@ def table(report: dict) -> str:
         verdict = "✅ better" if d["low"] > 0 else "❌ worse" if d["high"] < 0 else "🤷 not proven"
         interval = f"{d['low']:+.3f} to {d['high']:+.3f}"
         luck.append([in_words(name), f"{d['mean']:+.3f}", interval, verdict])
-    machines = [name for name in ("keyword", "meaning") if name in report["rankers"]]
+    methods = [name for name in ("keyword", "meaning", "trained") if name in report["rankers"]]
     kinds = [
-        [kind, str(k["queries"]), *(f"{k[name]:.3f}" for name in machines)]
+        [kind, str(k["queries"]), *(f"{k[name]:.3f}" for name in methods)]
         for kind, k in report["kinds"].items()
     ]
-    share = 480 // len(machines)
+    share = 480 // len(methods)
     return "\n".join(
         [
             "### 🏅 The scores",
@@ -164,7 +182,7 @@ def table(report: dict) -> str:
             "",
             html(
                 {
-                    "Machine": 320,
+                    "Method": 320,
                     "NDCG@10": 110,
                     "MRR@10": 110,
                     "First product is right": 150,
@@ -186,7 +204,7 @@ def table(report: dict) -> str:
             "The same NDCG@10, but only for one kind of search at a time.",
             "",
             html(
-                {"Kind of search": 240, "Searches": 120} | {COLUMN[m]: share for m in machines},
+                {"Kind of search": 240, "Searches": 120} | {COLUMN[m]: share for m in methods},
                 kinds,
             ),
         ]
@@ -201,7 +219,9 @@ def fill(section: str, content: str) -> None:
     README.write_text(before + start + content + end + rest.split(end)[1], encoding="utf-8")
 
 
-def save(report: dict) -> None:
+def save(results: pd.DataFrame, report: dict) -> None:
+    scores = results.pivot(index="query_id", columns="ranker", values="ndcg")
+    scores.round(6).to_csv(SCORES, lineterminator="\n")
     REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     PICTURE.write_text(draw(report), encoding="utf-8")
     fill("results", table(report))

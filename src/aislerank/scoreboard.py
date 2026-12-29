@@ -9,6 +9,7 @@ NAMES = {
     "random": "🎲 Random order",
     "keyword": "🔤 Keyword search",
     "meaning": "🧠 Semantic search",
+    "trained": "🎓 Trained model",
     "fused": "🤝 Both combined",
 }
 

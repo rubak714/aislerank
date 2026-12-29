@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="139" height="26" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
-<title>milestone: 1 of 4</title>
+<title>milestone: 2 of 4</title>
 <rect width="139" height="26" rx="5" fill="#0F766E"/>
 <path d="M5 0H85V26H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5z" fill="#3F2E16"/>
 <text x="42.5" y="18" fill="#FFFDF8">milestone</text>
-<text x="112.0" y="18" fill="#fff">1 of 4</text>
+<text x="112.0" y="18" fill="#fff">2 of 4</text>
 </svg>
