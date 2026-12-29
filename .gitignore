@@ -6,3 +6,4 @@ __pycache__/
 downloads/
 data/train.parquet
 data/test.parquet
+MY_GUIDE.md
