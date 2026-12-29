@@ -277,8 +277,8 @@ numbers × 4 bytes is about 154 GB.)* \
 ### 34. How would you release a new model safely?
 
 **Short answer:** Compare it with the current one on fixed searches, refuse it without a proven gain, start with a small
-share of the traffic, and keep the old one ready. None of this is built yet. \
-**File:** [issue 18](https://github.com/rubak714/aislerank/issues/18)
+share of the traffic, and keep the old one ready. The refusal and the way back are built. Real traffic is missing. \
+**File:** [release.py](../src/aislerank/release.py)
 
 ### 35. What would you monitor?
 

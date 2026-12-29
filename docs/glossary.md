@@ -67,8 +67,8 @@ searches. It does not create new customers. See `paired_difference()` in [metric
 **Full name:** Continuous Delivery \
 **In simple words:** Every tested change can go to the users quickly and safely. \
 **Example:** A tested app update reaches the store without manual copying. \
-**Why it matters here:** Nothing is deployed yet, so there is no CD. A release check is planned for
-[milestone 4](https://github.com/rubak714/aislerank/issues/18).
+**Why it matters here:** Nothing is deployed on the internet, so there is no CD. The [release check](../src/aislerank/release.py)
+is the first step: it refuses a method that is not proven better.
 
 ### CI ✅
 

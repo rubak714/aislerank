@@ -22,8 +22,8 @@ measures which one puts the right products first.
 the right product to the front of the aisle.
 
 > [!NOTE]
-> **Project status: milestone 2 of 4.** The experiment can be repeated, and a trained model is proven better. A search page
-> and a release check are next. This is an independent learning project with public research data. It is not an Amazon
+> **Project status: milestone 2 of 4.** The experiment can be repeated, and a trained model is proven better. A release
+> check decides which method is used. A search page is next. This is an independent learning project with public research data. It is not an Amazon
 > project. How AI helped, and what is mine: [my contributions](#-development-approach-and-personal-contributions).
 
 ## 🧭 Find your way
@@ -47,7 +47,7 @@ the right product to the front of the aisle.
 <tr><td>📦 The data</td><td>1,000 real shopping searches with 19,858 answers from people about how well a product fits.</td></tr>
 <tr><td>📊 The result</td><td>The ready-made AI is <b>not proven better</b> than keyword search. After training with 12,000 shopping searches, it <b>is</b>.</td></tr>
 <tr><td>💡 Why it matters</td><td>AI costs more time and money. Before giving it a trophy, I check if it earned one.</td></tr>
-<tr><td>🔜 What is next</td><td>A search page, a release check, and my own part: combining both methods.</td></tr>
+<tr><td>🔜 What is next</td><td>A search page, and my own part: combining both methods.</td></tr>
 </table>
 
 <img src="docs/assets/scoreboard.svg" alt="Bar chart of the scores. Keyword search has 0.705, the ready-made model 0.713 and the trained model 0.734. Random order has 0.573." width="840">
@@ -370,6 +370,41 @@ keyword search. Source: [seen-products.json](reports/seen-products.json)
 The small version loses a little quality, and this loss is proven. All results on this page use the small one, because that
 is the one you can download. Source: [compressed.json](reports/compressed.json)
 
+## 🚪 The release check
+
+A new method may only replace the old one if it passes three rules. I fixed the rules **before** the trained model was ready,
+because rules that are written after a result always fit the result:
+
+<table>
+<tr><th width="280" align="left">Rule</th><th width="560" align="left">In simple words</th></tr>
+<tr><td>📈 Proven better</td><td>"Could be luck" is a no.</td></tr>
+<tr><td>🩹 No hidden damage</td><td>It may not be proven worse for any difficult kind of search.</td></tr>
+<tr><td>⏱️ Fast enough</td><td>Even a slow search is sorted within 100 milliseconds.</td></tr>
+</table>
+
+This is what happened when both AI models asked for the job of keyword search:
+
+<table>
+<tr><th width="280" align="left">Rule</th><th width="280" align="left">🧠 Ready-made model</th><th width="280" align="left">🎓 Trained model</th></tr>
+<tr><td>📈 Proven better</td><td>❌ No</td><td>✅ Yes</td></tr>
+<tr><td>🩹 No hidden damage</td><td>❌ No, "without" was worse</td><td>✅ Yes</td></tr>
+<tr><td>⏱️ Fast enough</td><td>✅ Yes</td><td>✅ Yes</td></tr>
+<tr><td><b>Decision</b></td><td><b>Refused</b></td><td><b>Released</b></td></tr>
+</table>
+
+So the trained model is now the current method in [released.json](models/released.json). The second rule is strict on purpose:
+the 65 searches with "without" were enough for a no, although a larger group later told another story. The ready-made model
+would also have failed because of the first rule.
+
+If something goes wrong later, one command brings the old method back:
+
+```bash
+python -m aislerank.release back
+```
+
+**The final test is locked, too.** The program refuses to open the 2,000 test searches until my own part, `fuse_rankings()`,
+is written. After that, it runs exactly once.
+
 ## 🤖 An AI agent that tries to improve the search
 
 Keyword search has settings, for example: should "shoe" and "shoes" count as the same word? I call them *dials*, like on a
@@ -507,6 +542,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 <tr><td><code>python -m aislerank check</code></td><td>Repeats the experiment and compares it with the saved report</td></tr>
 <tr><td><code>python -m aislerank evaluate</code></td><td>Runs the experiment and writes a new report</td></tr>
 <tr><td><code>python -m aislerank.training</code></td><td>Trains the model, about an hour. Needs <code>data</code> first and <code>pip install -e ".[train]"</code></td></tr>
+<tr><td><code>python -m aislerank.release try trained</code></td><td>Asks if the trained model may replace the current method</td></tr>
 <tr><td><code>python -m aislerank failures</code></td><td>Collects 30 searches with a wrong first product</td></tr>
 <tr><td><code>python -m aislerank pictures</code></td><td>Draws the example searches and prepares the game</td></tr>
 <tr><td><code>python -m aislerank handsort</code></td><td>Adds my own game result to the table</td></tr>
@@ -528,6 +564,8 @@ aislerank/
 │   ├── metrics.py         NDCG, MRR and the check for luck
 │   ├── training.py        teaches the model (PyTorch)
 │   ├── evaluate.py        the experiment
+│   ├── release.py         the release check
+│   ├── final_test.py      runs once, still locked
 │   ├── workbench.py       settings to try out
 │   ├── mcp_server.py      tools for AI assistants
 │   └── agent.py           the AI agent
@@ -551,6 +589,8 @@ A wrong ruler gives wrong results. So the ruler is tested first:
 <tr><td>Keyword search</td><td>Compared with the library <code>bm25s</code></td></tr>
 <tr><td>The check for luck</td><td>A steady gain must be proven, and pure noise must not</td></tr>
 <tr><td>The training</td><td>The right order must cost less than the wrong one, and no search may get lost</td></tr>
+<tr><td>The release check</td><td>Worse, lucky, damaging and slow methods must all be refused</td></tr>
+<tr><td>The final test</td><td>It must not start early, and not twice</td></tr>
 <tr><td>The agent</td><td>A fake model tries to break the rules: more tries, forbidden tools, nonsense</td></tr>
 <tr><td>The data</td><td>No search may be in two sets</td></tr>
 <tr><td>This README</td><td>Tables must match the report, and links to files must work</td></tr>
@@ -590,6 +630,7 @@ decide if my version holds.
 <tr><td><a href="src/aislerank/data.py">Splitting the queries</a></td><td>Claude</td><td>not yet</td><td></td></tr>
 <tr><td><a href="src/aislerank/meaning.py">Search by meaning</a></td><td>Claude</td><td>not yet</td><td></td></tr>
 <tr><td><a href="src/aislerank/training.py">Training the model</a></td><td>Claude</td><td>not yet</td><td></td></tr>
+<tr><td><a href="src/aislerank/release.py">Release check and locked final test</a></td><td>Claude</td><td></td><td></td></tr>
 <tr><td><a href="docs/agent.md">Workbench, MCP server and agent</a></td><td>Rubaiya asked for it, Claude wrote it</td><td></td><td></td></tr>
 <tr><td>Tests, documents, drawings and the hand sort page</td><td>Claude</td><td></td><td></td></tr>
 <tr><td><a href="docs/index.html">Rubaiya's hand sort</a></td><td>open</td><td></td><td></td></tr>
@@ -610,7 +651,7 @@ A part only gets a date together with a proof, and a [test](tests/test_declarati
 <tr><td>1. Measure</td><td>Fair experiment with two methods, then both combined</td><td>🟡 Built, my parts are open</td></tr>
 <tr><td>2. Learn</td><td>Teach a model with the training searches</td><td>✅ <a href="#-how-the-model-went-to-school">Built, proven better</a></td></tr>
 <tr><td>3. Serve</td><td>Search page, API and speed test</td><td>🔜 <a href="https://github.com/rubak714/aislerank/issues/16">Issue 16</a></td></tr>
-<tr><td>4. Release</td><td>Refuse worse models, then open the final exam once</td><td>🔜 <a href="https://github.com/rubak714/aislerank/issues/18">Issue 18</a></td></tr>
+<tr><td>4. Release</td><td>Refuse worse models, then open the final exam once</td><td>🟡 <a href="#-the-release-check">Check built</a>, exam locked</td></tr>
 </table>
 
 Each change starts as an [issue](https://github.com/rubak714/aislerank/issues), gets its own branch and pull request, and must
