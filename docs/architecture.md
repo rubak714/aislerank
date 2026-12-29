@@ -42,6 +42,16 @@ flowchart TD
 4. Each method sorts the same products. Neither one sees the labels.
 5. Only now, the labels are used to score each order.
 
+## What happens on the search page
+
+1. The server starts, reads all products once, and saves their vectors in a file.
+2. A shopper types a search. An empty search or a very long one is refused before any method runs.
+3. Every method scores all 19,500 products, and only the best few are picked out. The rest is never sorted.
+4. The page shows product texts as plain text only. So a text can never become a part of the page and do harm.
+
+This is **finding** and not only sorting: here, a method has to pick from all products. The scores in the README are only
+about sorting, because most of these products were never judged for a typed search.
+
 ## What each file does
 
 Every file has one job, so it can be read and tested alone:
@@ -58,6 +68,8 @@ Every file has one job, so it can be read and tested alone:
 <tr><td><a href="../src/aislerank/evaluate.py">evaluate.py</a></td><td>Runs the experiment and writes the report</td><td>judged pairs → report and tables</td></tr>
 <tr><td><a href="../src/aislerank/release.py">release.py</a></td><td>Decides if a new method may replace the old one</td><td>scores and speed → yes or no</td></tr>
 <tr><td><a href="../src/aislerank/final_test.py">final_test.py</a></td><td>Runs the last measurement, once</td><td>locked searches → the final report</td></tr>
+<tr><td><a href="../src/aislerank/web.py">web.py</a></td><td>Search page, API and health check</td><td>a search → the best products</td></tr>
+<tr><td><a href="../src/aislerank/load_test.py">load_test.py</a></td><td>Many shoppers at the same time</td><td>400 searches → waiting times</td></tr>
 <tr><td><a href="../src/aislerank/workbench.py">workbench.py</a></td><td>Tries other settings of keyword search</td><td>settings → gain and interval</td></tr>
 <tr><td><a href="../src/aislerank/mcp_server.py">mcp_server.py</a></td><td>Offers tools to AI assistants, with fixed rules</td><td>a tool call → a result</td></tr>
 <tr><td><a href="../src/aislerank/agent.py">agent.py</a></td><td>Lets a language model look for better settings</td><td>the tools → a report</td></tr>
@@ -89,7 +101,6 @@ Each choice has a price. These are the important ones:
 
 This is a plan, not a feature. The [roadmap](../README.md#-development-roadmap) has the order.
 
-- **An API** would load the index and the product vectors once, and answer many searches.
 - **Millions of products** would need an approximate vector index, because comparing with every product gets slow.
 - **New products** would need an index that can be updated. Today it is built from zero.
 

@@ -29,3 +29,15 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest
+  # Build the Docker box, start it, and ask it for a search, like a visitor would.
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t aislerank .
+      - run: docker run -d --name page -p 8000:8000 aislerank
+      - run: curl --fail --silent --show-error --retry 30 --retry-delay 1 --retry-all-errors localhost:8000/health
+      - run: curl --fail --silent --show-error "localhost:8000/api/search?q=red+shoes"
+      - if: failure()
+        run: docker logs page

@@ -58,6 +58,11 @@ where = "src/aislerank/release.py"
 packed_by = "Claude"
 
 [[item]]
+what = "Search page, API and load test"
+where = "src/aislerank/web.py"
+packed_by = "Claude"
+
+[[item]]
 what = "Workbench, MCP server and agent"
 where = "docs/agent.md"
 packed_by = "Rubaiya asked for it, Claude wrote it"

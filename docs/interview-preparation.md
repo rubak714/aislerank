@@ -260,8 +260,9 @@ rebuilt by hand, and a date there needs a proof. Prepare one part that you can w
 ### 32. How fast is it?
 
 **Short answer:** The slowest 5% of searches take more than about 0.1 ms with keywords and 7 ms with the model, on one
-computer and only for sorting about 20 products. It is not the speed of a website. \
-**File:** [validation.json](../reports/validation.json)
+computer and only for sorting about 20 products. The search page looks through all 19,500 products. With 16 shoppers at once, half of the answers came within
+300 ms, and the slowest 5% needed more than 428 ms. Shoppers and server shared one computer. \
+**File:** [validation.json](../reports/validation.json), [load-test.json](../reports/load-test.json)
 
 ### ⭐ 33. What changes with 100 million products?
 

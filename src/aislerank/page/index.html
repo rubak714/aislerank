@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AisleRank: compare search methods</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <p class="stamp">AISLERANK · SEARCH PAGE</p>
+  <h1>One search, two methods</h1>
+  <p>Type what you would type in a shop. Both methods look through the same products.
+    Who puts the better one in front?</p>
+</header>
+<main>
+  <form id="form" role="search">
+    <label for="q">I am looking for</label>
+    <div class="line"><input id="q" name="q" maxlength="200" required autocomplete="off"><button>Search</button></div>
+  </form>
+  <p class="ideas">Or try: <span id="ideas"></span></p>
+  <p id="message" role="status"></p>
+  <div id="shelves"></div>
+</main>
+<footer>
+  <p>About 19,000 products from Amazon's public
+    <a href="https://github.com/amazon-science/esci-data">Shopping Queries Dataset</a>, so many things are missing.
+    A learning project, not a shop, and not connected to one.
+    <a href="https://github.com/rubak714/aislerank">How it works</a></p>
+</footer>
+<script src="/static/page.js"></script>
+</body>
+</html>
