@@ -19,6 +19,26 @@ ul { list-style: none; margin: 0; padding: 0; }
 .label { padding: 3px 9px; border-radius: 4px; color: #fff; font-size: 14px; font-weight: 700; }
 .E { background: #0f766e; } .S { background: #b45309; } .C { background: #6d28d9; } .I { background: #be123c; }
 button { font: inherit; color: inherit; cursor: pointer; }
+/* The explanation: three short steps, four labels with an example, and the reason for a score. */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 16px 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; padding: 12px 14px; background: var(--board); border: 1px solid var(--edge); border-radius: 8px; font-size: 16px; }
+.steps li::before { content: counter(step) ". "; font-weight: 700; }
+.legend { margin: 0; }
+.legend div { display: grid; grid-template-columns: 118px 1fr; gap: 12px; padding: 6px 0; }
+.legend dd { margin: 0; }
+summary { cursor: pointer; font-weight: 700; }
+.label[title] { cursor: help; }
+.wants { margin: 12px 0 0; font-size: 15px; }
+#hint { margin: 0 0 12px; }
+progress { width: 100%; height: 10px; accent-color: #0f766e; }
+main section + section { margin-top: 18px; }
+.explain { margin-top: 18px; padding-top: 6px; border-top: 2px dashed var(--edge); }
+.letters .label { display: inline-block; margin: 2px; min-width: 28px; text-align: center; }
+fieldset { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--edge); border-radius: 8px; }
+legend { padding: 0 6px; font-weight: 700; }
+fieldset button { display: block; width: 100%; margin: 6px 0; padding: 10px 14px; text-align: left; background: #fff; border: 2px solid var(--edge); border-radius: 6px; }
+fieldset .yes { border-color: #0f766e; }
+fieldset .no { border-color: #b45309; }
 /* A clear frame for people who play with the keyboard. */
 button:focus-visible, a:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
 .buttons { display: flex; flex-wrap: wrap; gap: 10px; }

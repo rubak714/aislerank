@@ -9,6 +9,8 @@ Everybody can write "I did this". So the form has a rule: no proof, no date.
 import tomllib
 from pathlib import Path
 
+from aislerank.tables import html
+
 SOURCE = Path("customs-declaration.toml")
 
 
@@ -24,15 +26,15 @@ def check(item: dict) -> None:
 
 
 def table() -> str:
-    lines = ["| In the box | Packed by | Rebuilt by my own hands | Proof |", "|---|---|---|---|"]
+    rows = []
     for item in items():
         check(item)
-        what = f"[{item['what']}]({item['where']})" if "where" in item else item["what"]
+        what = f'<a href="{item["where"]}">{item["what"]}</a>' if "where" in item else item["what"]
         rebuilt = str(item["rebuilt"]) or "not yet" if "rebuilt" in item else ""
-        proof = f"[open]({item['proof']})" if item.get("proof") else ""
-        lines.append(f"| {what} | {item['packed_by']} | {rebuilt} | {proof} |")
+        proof = f'<a href="{item["proof"]}">open</a>' if item.get("proof") else ""
+        rows.append([what, item["packed_by"], rebuilt, proof])
     # Count only the parts that can be rebuilt by hand.
     parts = [item for item in items() if "rebuilt" in item]
     done = sum(bool(item["rebuilt"]) for item in parts)
-    lines += ["", f"**Rebuilt by hand so far: {done} of {len(parts)}.**"]
-    return "\n".join(lines)
+    columns = {"In the box": 340, "Packed by": 260, "Rebuilt by me": 140, "Proof": 100}
+    return f"{html(columns, rows)}\n\n**Rebuilt by hand so far: {done} of {len(parts)}.**"

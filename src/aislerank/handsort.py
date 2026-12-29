@@ -11,6 +11,7 @@ from pathlib import Path
 
 from aislerank.evaluate import by_score
 from aislerank.metrics import ndcg
+from aislerank.tables import html
 
 GAME = Path("docs/game-data.js")
 MY_SORT = Path("docs/my-hand-sort.json")
@@ -70,17 +71,17 @@ def score(rounds: list[dict], orders: list[list[str]]) -> dict:
 def table() -> str:
     rounds = load()
     sorters = {
-        "🔤 Keyword machine": [item["keyword"] for item in rounds],
-        "🧠 Meaning machine": [item["meaning"] for item in rounds],
+        "🔤 Keyword search": [item["keyword"] for item in rounds],
+        "🧠 Semantic search": [item["meaning"] for item in rounds],
     }
-    lines = ["| Sorter | Score (1 is perfect) | Mis-sorts at the front |", "|---|---:|---:|"]
+    rows = []
     # My row appears only when my saved game is really there.
     if MY_SORT.exists():
         mine = json.loads(MY_SORT.read_text(encoding="utf-8"))
         sorters["📦 Rubaiya, by hand"] = mine["orders"]
     for name, orders in sorters.items():
         result = score(rounds, orders)
-        lines.append(f"| {name} | {result['ndcg']:.3f} | {result['missorts']} of {len(rounds)} |")
+        rows.append([name, f"{result['ndcg']:.3f}", f"{result['missorts']} of {len(rounds)}"])
     if not MY_SORT.exists():
-        lines.append("| 📦 Rubaiya, by hand | shift not worked yet | |")
-    return "\n".join(lines)
+        rows.append(["📦 Rubaiya, by hand", "not sorted yet", ""])
+    return html({"Sorter": 360, "Score (1 is perfect)": 240, "Wrong product in front": 240}, rows)

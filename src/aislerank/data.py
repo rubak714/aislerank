@@ -1,12 +1,19 @@
-"""Turn Amazon's public shopping queries into three sets that share no query.
+"""Turn Amazon's public shopping searches into three sets that share no search.
 
-Think of school. There are exercises to learn from, a practice test to see how it is going, and
-the real exam. Whoever has seen the exam before can get a good grade without learning anything.
+Think of school. There are exercises to learn from, a practice test to see how it is going, and the
+real exam. Whoever has seen the exam before can get a good grade without learning anything. In
+machine learning, this mistake is called data leakage.
 
-So every search goes into exactly one of three boxes:
-- train: the exercises, for the model of milestone 2
-- validation: the practice test, used for all decisions
-- test: the real exam, which stays closed until the very end
+Input: Amazon's two public files, about 1.2 GB. Output: three tables. One row is one judged pair:
+query_id, query, product_id, text and label.
+- train: the exercises. Prepared for milestone 2. No current result uses them.
+- validation: the practice test, used for all decisions. It is included in the repository.
+- test: the real exam. Prepared and locked until the very end.
+
+Why whole searches are split: if half of the products of a search were in the exercises, the model
+would know the other half already.
+Related: download.py brings the files, evaluate.py uses the validation set.
+To test it: pytest tests/test_data.py
 """
 
 import numpy as np
