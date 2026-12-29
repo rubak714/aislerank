@@ -9,7 +9,7 @@ Read it from the top. Grey and dashed means: not built yet.
 ```mermaid
 flowchart TD
     A[(Amazon ESCI files<br/>public, 1.2 GB)] -->|"download.py<br/>checks every file"| B[data.py<br/>picks and splits the searches]
-    B --> T[(train<br/>5,000 searches)]
+    B --> T[(train<br/>12,000 searches)]
     B --> V[(validation<br/>1,000 searches)]
     B --> X[("test, locked<br/>2,000 searches")]
     V --> R[random order]
@@ -45,12 +45,15 @@ Every file has one job, so it can be read and tested alone:
 <table>
 <tr><th width="200" align="left">File</th><th width="340" align="left">Job</th><th width="300" align="left">Gets → gives</th></tr>
 <tr><td><a href="../src/aislerank/download.py">download.py</a></td><td>Fetches public files and refuses changed ones</td><td>a name → a checked file</td></tr>
-<tr><td><a href="../src/aislerank/data.py">data.py</a></td><td>Chooses searches and splits them</td><td>Amazon's files → three tables</td></tr>
+<tr><td><a href="../src/aislerank/data.py">data.py</a></td><td>Chooses searches and splits them</td><td>Amazon's files → four tables</td></tr>
 <tr><td><a href="../src/aislerank/keyword.py">keyword.py</a></td><td>Keyword search with BM25</td><td>query and product IDs → scores</td></tr>
 <tr><td><a href="../src/aislerank/meaning.py">meaning.py</a></td><td>Semantic search with MiniLM</td><td>query and product IDs → scores</td></tr>
 <tr><td><a href="../src/aislerank/fusion.py">fusion.py</a></td><td>Combines two rankings (still open)</td><td>several rankings → one ranking</td></tr>
 <tr><td><a href="../src/aislerank/metrics.py">metrics.py</a></td><td>Scores one ranking, compares two methods</td><td>labels in order → a number</td></tr>
 <tr><td><a href="../src/aislerank/evaluate.py">evaluate.py</a></td><td>Runs the experiment and writes the report</td><td>judged pairs → report and tables</td></tr>
+<tr><td><a href="../src/aislerank/workbench.py">workbench.py</a></td><td>Tries other settings of keyword search</td><td>settings → gain and interval</td></tr>
+<tr><td><a href="../src/aislerank/mcp_server.py">mcp_server.py</a></td><td>Offers tools to AI assistants, with fixed rules</td><td>a tool call → a result</td></tr>
+<tr><td><a href="../src/aislerank/agent.py">agent.py</a></td><td>Lets a language model look for better settings</td><td>the tools → a report</td></tr>
 <tr><td><a href="../src/aislerank/scoreboard.py">scoreboard.py</a></td><td>Draws the results</td><td>report → SVG picture</td></tr>
 <tr><td><a href="../src/aislerank/shelf.py">shelf.py</a></td><td>Draws two example searches</td><td>labels in order → SVG picture</td></tr>
 <tr><td><a href="../src/aislerank/handsort.py">handsort.py</a></td><td>Prepares the game and scores a saved game</td><td>ten searches → game data</td></tr>

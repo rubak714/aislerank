@@ -10,6 +10,13 @@ example, and explains why AisleRank needs it.
 
 ## A
 
+### Agent ✅
+
+**In simple words:** A language model that may use tools, look at the result, and decide what to do next. \
+**Example:** A helper who may turn the dials of a radio and listens after each turn. \
+**Why it matters here:** One agent looks for better settings of the keyword search. It is compared with random settings, and
+it lost. See [agent.py](../src/aislerank/agent.py) and [the page about it](agent.md).
+
 ### AI ✅
 
 **Full name:** Artificial Intelligence \
@@ -130,6 +137,13 @@ I. \
 **Why it matters here:** The two methods make different mistakes. Rubaiya will write this part. See
 [fusion.py](../src/aislerank/fusion.py), which is still empty on purpose.
 
+### Hugging Face 🔜
+
+**In simple words:** A website where people share AI models and data. It can also run models for you. \
+**Example:** A public library, but for models. \
+**Why it matters here:** MiniLM was published there. The agent can ask a larger model there, but this was not tried yet. See
+[agent and MCP](agent.md).
+
 ## I
 
 ### Inference ✅
@@ -156,6 +170,14 @@ I. \
 does not measure a website or an API. See [P95](#p95-).
 
 ## M
+
+### MCP ✅
+
+**Full name:** Model Context Protocol \
+**In simple words:** A shared way for AI assistants to use tools. \
+**Example:** A wall socket: one shape, and every lamp fits. \
+**Why it matters here:** Claude, VS Code or the agent can use the same five tools, with the same rules. See
+[mcp_server.py](../src/aislerank/mcp_server.py) and [the official page](https://modelcontextprotocol.io/).
 
 ### MiniLM ✅
 
@@ -215,6 +237,12 @@ monitoring do not.
 **Example:** A model is made in one tool and runs in another one. \
 **Why it matters here:** The model runs with ONNX Runtime, without installing a large training tool such as PyTorch. See
 [onnx.ai](https://onnx.ai/).
+
+### Ollama ✅
+
+**In simple words:** A program that runs language models on your own computer. \
+**Example:** Like a music player, but for models. No internet is needed after the download. \
+**Why it matters here:** The agent uses it, so no text leaves the computer. See [agent and MCP](agent.md).
 
 ## P
 
@@ -289,7 +317,7 @@ time of a real shop. See [evaluate.py](../src/aislerank/evaluate.py).
 
 **In simple words:** The exercises a model learns from. \
 **Example:** Homework with the answers at the end. \
-**Why it matters here:** 5,000 searches are set aside for [milestone 2](https://github.com/rubak714/aislerank/issues/14).
+**Why it matters here:** 12,000 searches are set aside for [milestone 2](https://github.com/rubak714/aislerank/issues/14).
 No current result uses them.
 
 ## V

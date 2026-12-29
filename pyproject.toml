@@ -19,8 +19,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# The MCP server and the agent.
+agent = ["mcp>=2.4,<3", "huggingface_hub>=1"]
 # Tools for working on the project. Nobody needs them to use it.
-dev = ["bm25s>=0.3", "pytest>=8", "ruff>=0.8"]
+dev = ["aislerank[agent]", "bm25s>=0.3", "pytest>=8", "ruff>=0.8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

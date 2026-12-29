@@ -34,6 +34,7 @@ the right product to the front of the aisle.
 <tr><td>🎮 Five minutes</td><td><a href="#-try-the-game">The game</a>, <a href="#-how-it-works-in-simple-words">how it works</a> and the <a href="#-results-and-what-they-mean">results</a></td></tr>
 <tr><td>🔧 An engineer's questions</td><td><a href="#-architecture-and-data-flow">Architecture</a>, <a href="#-how-the-experiment-works">method</a>, <a href="#-tests-and-automatic-checks">tests</a> and <a href="#-current-limits">limits</a></td></tr>
 <tr><td>📚 Time to learn</td><td><a href="docs/glossary.md">Glossary</a>, <a href="docs/explained-three-ways.md">ten ideas explained three ways</a>, <a href="docs/learning-guide.md">learning guide</a></td></tr>
+<tr><td>🤖 Interest in AI agents</td><td><a href="#-an-ai-agent-that-tries-to-improve-the-search">The agent and its MCP server</a></td></tr>
 <tr><td>🎯 A job to fill</td><td><a href="docs/job-alignment.md">How the project fits the job</a>, with the gaps</td></tr>
 </table>
 
@@ -63,6 +64,7 @@ the right product to the front of the aisle.
 <tr><td><b>ONNX</b></td><td>Open Neural Network Exchange</td><td>A file format for models</td></tr>
 <tr><td><b>NDCG@10</b></td><td>Normalized Discounted Cumulative Gain</td><td>Score for the first 10 products. 1 is perfect.</td></tr>
 <tr><td><b>MRR@10</b></td><td>Mean Reciprocal Rank</td><td>How early does the first exact product appear?</td></tr>
+<tr><td><b>MCP</b></td><td>Model Context Protocol</td><td>A wall socket for AI assistants</td></tr>
 <tr><td><b>P95</b></td><td>95th percentile</td><td>95 of 100 searches are faster than this</td></tr>
 <tr><td><b>CI</b></td><td>Continuous Integration</td><td>A robot that tests every change</td></tr>
 </table>
@@ -180,8 +182,9 @@ The searches are split like at school, so that nobody sees the exam too early:
 
 <table>
 <tr><th width="200" align="left">Part</th><th width="140" align="left">Searches</th><th width="240" align="left">Like</th><th width="260" align="left">Used today?</th></tr>
-<tr><td>Training</td><td>5,000</td><td>Exercises</td><td>🔜 No, prepared for milestone 2</td></tr>
+<tr><td>Training</td><td>12,000</td><td>Exercises</td><td>🔜 No, prepared for milestone 2</td></tr>
 <tr><td>Validation</td><td>1,000</td><td>A practice test</td><td>✅ Yes, for all results here</td></tr>
+<tr><td>Practice</td><td>1,000</td><td>Scribbling paper</td><td>✅ Yes, for trying out settings</td></tr>
 <tr><td>Test</td><td>2,000</td><td>The final exam</td><td>🔒 No, locked until the end</td></tr>
 </table>
 
@@ -266,8 +269,8 @@ Averages over all searches. Higher is better, except in the last column.
 
 <table>
 <tr><th width="320" align="left">Machine</th><th width="110" align="left">NDCG@10</th><th width="110" align="left">MRR@10</th><th width="150" align="left">First product is right</th><th width="150" align="left">First product is wrong</th></tr>
-<tr><td>Random order</td><td>0.573</td><td>0.598</td><td>41.9%</td><td>17.6%</td></tr>
-<tr><td>Keyword search (BM25)</td><td>0.706</td><td>0.756</td><td>62.7%</td><td>10.4%</td></tr>
+<tr><td>Random order</td><td>0.573</td><td>0.611</td><td>43.4%</td><td>17.0%</td></tr>
+<tr><td>Keyword search (BM25)</td><td>0.705</td><td>0.754</td><td>62.4%</td><td>10.6%</td></tr>
 <tr><td>Semantic search (ready-made MiniLM)</td><td>0.713</td><td>0.765</td><td>64.3%</td><td>8.6%</td></tr>
 <tr><td>Both combined (reserved for me)</td><td>open</td><td>open</td><td>open</td><td>open</td></tr>
 </table>
@@ -278,8 +281,8 @@ If the range includes zero, it may have been luck.
 
 <table>
 <tr><th width="280" align="left">Compared</th><th width="160" align="left">Gain in NDCG@10</th><th width="200" align="left">95% interval</th><th width="200" align="left">Verdict</th></tr>
-<tr><td>Keyword against random</td><td>+0.132</td><td>+0.117 to +0.148</td><td>✅ better</td></tr>
-<tr><td>Semantic against keyword</td><td>+0.007</td><td>-0.004 to +0.018</td><td>🤷 not proven</td></tr>
+<tr><td>Keyword against random</td><td>+0.133</td><td>+0.117 to +0.149</td><td>✅ better</td></tr>
+<tr><td>Semantic against keyword</td><td>+0.008</td><td>-0.004 to +0.019</td><td>🤷 not proven</td></tr>
 </table>
 
 ### 🧗 Difficult kinds of searches
@@ -288,10 +291,10 @@ The same NDCG@10, but only for one kind of search at a time.
 
 <table>
 <tr><th width="240" align="left">Kind of search</th><th width="120" align="left">Searches</th><th width="240" align="left">Keyword</th><th width="240" align="left">Semantic</th></tr>
-<tr><td>says without, not or no</td><td>65</td><td>0.580</td><td>0.527</td></tr>
-<tr><td>contains a number</td><td>217</td><td>0.694</td><td>0.692</td></tr>
-<tr><td>one or two words</td><td>198</td><td>0.720</td><td>0.733</td></tr>
-<tr><td>six or more words</td><td>135</td><td>0.653</td><td>0.658</td></tr>
+<tr><td>says without, not or no</td><td>65</td><td>0.578</td><td>0.527</td></tr>
+<tr><td>contains a number</td><td>217</td><td>0.697</td><td>0.692</td></tr>
+<tr><td>one or two words</td><td>198</td><td>0.716</td><td>0.734</td></tr>
+<tr><td>six or more words</td><td>135</td><td>0.655</td><td>0.658</td></tr>
 </table>
 <!-- /results -->
 
@@ -312,6 +315,56 @@ so this may be luck. "Not proven" does not mean "equal". It means that these sea
 
 **And the speed?** For 95 of 100 searches, sorting takes less than 0.2 ms with keywords and 10 ms with the model. This is
 only the sorting of about 20 products on one computer. It is **not** the speed of a website or an API.
+
+## 🤖 An AI agent that tries to improve the search
+
+Keyword search has settings, for example: should "shoe" and "shoes" count as the same word? I call them *dials*, like on a
+radio. A small AI agent turns these dials, measures the result, and decides what to try next.
+
+```mermaid
+flowchart LR
+    G[🤖 Agent<br/>small language model] -->|asks| S[🔌 MCP server<br/>5 tools, fixed rules]
+    S -->|"try, 8 times"| P[(1,000 practice<br/>searches)]
+    S -->|"confirm, once"| V[(1,000 validation<br/>searches)]
+    P & V --> R[📄 Report]
+    R --> H[🙋 I read it<br/>and decide]
+    classDef step fill:#DBEAFE,stroke:#1D4ED8,color:#172554
+    classDef data fill:#FBF6EC,stroke:#A67C45,color:#3F2E16
+    class G,S,H step
+    class P,V,R data
+```
+
+**MCP** is like a wall socket for AI assistants: one shape, and every assistant fits. So Claude or VS Code can use the same
+tools. The rules are in the code. The agent cannot see the locked test, and it cannot change the search.
+
+This is what the agent did, with a model that runs on a normal computer:
+
+<!-- agent -->
+<table>
+<tr><th width="360" align="left">What it tried</th><th width="110" align="left">Gain</th><th width="210" align="left">95% interval</th><th width="160" align="left">Verdict</th></tr>
+<tr><td><code>ignore_small_words</code> on</td><td>+0.0015</td><td>-0.0000 to +0.0031</td><td>🤷 not proven</td></tr>
+<tr><td><code>b</code> 0.0</td><td>-0.0084</td><td>-0.0139 to -0.0030</td><td>❌ worse</td></tr>
+<tr><td><code>same_word_forms</code> on</td><td>+0.0067</td><td>+0.0020 to +0.0115</td><td>✅ better</td></tr>
+<tr><td><code>word_pairs</code> 1.0</td><td>-0.0029</td><td>-0.0076 to +0.0015</td><td>🤷 not proven</td></tr>
+<tr><td><code>coverage</code> 5.0</td><td>+0.0000</td><td>-0.0026 to +0.0026</td><td>🤷 not proven</td></tr>
+<tr><td><code>numbers</code> 1.0</td><td>+0.0027</td><td>+0.0009 to +0.0045</td><td>✅ better</td></tr>
+<tr><td><code>same_word_forms</code> on, <code>numbers</code> 1.0</td><td>+0.0093</td><td>+0.0044 to +0.0145</td><td>✅ better</td></tr>
+</table>
+
+**Confirmed on 1,000 other searches:** from 0.705 to 0.715. That is a
+gain of +0.010 (+0.005 to +0.015), so it is
+proven.
+
+**Against random settings:** the agent was better in 0 of 20
+rounds. Its best gain on the practice searches was +0.0093. Random settings
+with the same number of tries reached +0.0096 to +0.0192.
+<!-- /agent -->
+
+**What do I learn from this?** The settings are really better. But the agent is not the hero: closed eyes and a bit of luck
+found even better settings. It found the useful dial for word forms, and then used most of its tries on others. So the
+workbench brings the value here, and a clever name like "AI agent" proves nothing.
+
+I have not changed the search yet. How to start the agent or connect an own assistant: [agent and MCP](docs/agent.md)
 
 ## 🔍 Mistakes, and what they teach
 
@@ -417,9 +470,12 @@ aislerank/
 │   ├── meaning.py         semantic search (MiniLM)
 │   ├── fusion.py          both combined, still open
 │   ├── metrics.py         NDCG, MRR and the check for luck
-│   └── evaluate.py        the experiment
+│   ├── evaluate.py        the experiment
+│   ├── workbench.py       settings to try out
+│   ├── mcp_server.py      tools for AI assistants
+│   └── agent.py           the AI agent
 ├── tests/             what must never break
-├── data/              1,000 judged searches
+├── data/              1,000 validation and 1,000 practice searches
 ├── reports/           measured results
 └── docs/              explanations, pictures and the game
 ```
@@ -435,6 +491,7 @@ A wrong ruler gives wrong results. So the ruler is tested first:
 <tr><td>The score</td><td>Compared with a calculation by hand</td></tr>
 <tr><td>Keyword search</td><td>Compared with the library <code>bm25s</code></td></tr>
 <tr><td>The check for luck</td><td>A steady gain must be proven, and pure noise must not</td></tr>
+<tr><td>The agent</td><td>A fake model tries to break the rules: more tries, forbidden tools, nonsense</td></tr>
 <tr><td>The data</td><td>No search may be in two sets</td></tr>
 <tr><td>This README</td><td>Tables must match the report, and links to files must work</td></tr>
 <tr><td>The contribution record</td><td>A date without a proof is refused</td></tr>
@@ -471,6 +528,7 @@ decide if my version holds.
 <tr><td><a href="src/aislerank/keyword.py">The keyword index</a></td><td>Claude</td><td>not yet</td><td></td></tr>
 <tr><td><a href="src/aislerank/data.py">Splitting the queries</a></td><td>Claude</td><td>not yet</td><td></td></tr>
 <tr><td><a href="src/aislerank/meaning.py">Search by meaning</a></td><td>Claude</td><td>not yet</td><td></td></tr>
+<tr><td><a href="docs/agent.md">Workbench, MCP server and agent</a></td><td>Rubaiya asked for it, Claude wrote it</td><td></td><td></td></tr>
 <tr><td>Tests, documents, drawings and the hand sort page</td><td>Claude</td><td></td><td></td></tr>
 <tr><td><a href="docs/index.html">Rubaiya's hand sort</a></td><td>open</td><td></td><td></td></tr>
 </table>

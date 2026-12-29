@@ -1,0 +1,154 @@
+{
+  "brain": "qwen3:4b-instruct",
+  "date": "2026-12-27",
+  "diary": [
+    {
+      "said": "I'll start by examining the current failures in the keyword machine's sorting to understand why products are in the wrong order. This will help me identify which dials need adjustment.",
+      "tool": "look_at_failures"
+    },
+    {
+      "said": "I notice several failures where the machine is incorrectly ranking products. In the first two cases, completely irrelevant products are being ranked higher than relevant ones. The third case shows a complement being ranked higher than a relevant product. The fourth case has a complement instead of the relevant product. The fifth case has an irrelevant product ranked higher than the relevant one.\n\nBased on these failures, I suspect that the machine is too sensitive to word matching and not properly handling irrelevant or complement products. I'll start by testing a single dial change at a time to isolate which parameter is causing the issue.\n\nI expect that adjusting the `ignore_small_words` dial will help because the machine is likely getting confused by common words like \"the\", \"a\", \"of\", which are common in product titles but don't contribute to relevance. I'll try turning this dial on first to see if it improves the sorting.",
+      "tool": "try_recipe",
+      "dials": {
+        "ignore_small_words": true
+      },
+      "searches": 1000,
+      "today": 0.6964,
+      "recipe": 0.6979,
+      "gain": 0.0015,
+      "low": -0.0,
+      "high": 0.0031,
+      "proven": false
+    },
+    {
+      "said": "The recipe with `ignore_small_words: true` showed a small gain of 0.0015, but it's not proven (low = -0.0), meaning the improvement isn't statistically significant. This suggests that ignoring small words alone isn't enough to fix the sorting issues.\n\nI now suspect that the machine might be overly sensitive to word repetition or long titles. I'll next test changing the `b` dial (long title punishment) to see if reducing the penalty for longer titles helps improve relevance sorting.",
+      "tool": "try_recipe",
+      "dials": {
+        "b": 0.0
+      },
+      "searches": 1000,
+      "today": 0.6964,
+      "recipe": 0.6879,
+      "gain": -0.0084,
+      "low": -0.0139,
+      "high": -0.003,
+      "proven": false
+    },
+    {
+      "said": "Reducing the long title punishment (`b: 0`) actually decreased performance (gain = -0.0084), which suggests that long titles are currently being handled well and penalizing them too much is counterproductive. This means the machine's current handling of long titles is likely appropriate.\n\nI now suspect that the issue might be with how the machine handles word repetition or word forms. I'll next test turning on `same_word_forms` to see if it helps the machine recognize variations like \"shoe\" and \"shoes\" as the same, which might improve matching accuracy in product titles.",
+      "tool": "try_recipe",
+      "dials": {
+        "same_word_forms": true
+      },
+      "searches": 1000,
+      "today": 0.6964,
+      "recipe": 0.703,
+      "gain": 0.0067,
+      "low": 0.002,
+      "high": 0.0115,
+      "proven": true
+    },
+    {
+      "said": "Great! The recipe with `same_word_forms: true` showed a significant improvement with a gain of 0.0067, and it's proven (low = 0.002 > 0), meaning this change effectively improves the sorting. This suggests that the machine was previously treating \"shoe\" and \"shoes\" as different words, causing mismatches in product relevance.\n\nNow that I've identified a working parameter, I'll systematically test the remaining dials one at a time to find more improvements. My next step is to test `word_pairs` (bonus for adjacent words) to see if it helps when products contain phrases like \"bathroom signs\" or \"wooden pulpit\" that should be matched as a unit. I expect this to help because adjacent word pairs are often more meaningful in product titles than isolated words. I'll try this with `word_pairs: 1` next.",
+      "tool": "try_recipe",
+      "dials": {
+        "word_pairs": 1.0
+      },
+      "searches": 1000,
+      "today": 0.6964,
+      "recipe": 0.6934,
+      "gain": -0.0029,
+      "low": -0.0076,
+      "high": 0.0015,
+      "proven": false
+    },
+    {
+      "said": "The recipe with `word_pairs: 1` actually decreased performance (gain = -0.0029) and wasn't proven, suggesting that rewarding adjacent word pairs is counterproductive in this context. This means the machine's current handling of adjacent words is likely appropriate, and adding a bonus for word pairs may be interfering with accurate sorting.\n\nI now suspect that the issue might be with how the machine handles product coverage or specific word forms. I'll next test `coverage` (bonus for matching search words in product titles) to see if it helps improve relevance by ensuring products contain the search terms they should match on.",
+      "tool": "try_recipe",
+      "dials": {
+        "coverage": 5.0
+      },
+      "searches": 1000,
+      "today": 0.6964,
+      "recipe": 0.6964,
+      "gain": 0.0,
+      "low": -0.0026,
+      "high": 0.0026,
+      "proven": false
+    },
+    {
+      "said": "The recipe with `coverage: 5` showed no gain (gain = 0.0) and wasn't proven, meaning this parameter doesn't significantly improve sorting. This suggests that the machine is already effectively handling product coverage, and adding a bonus for matching search words isn't helping.\n\nI now have a working solution with `same_word_forms: true`, which significantly improved sorting. I'll now test one more parameter that might help with specific product types\u2014`numbers` (bonus for matching digit-based terms like sizes or models). I expect this to help because products often include size or model numbers that should match search queries like \"small house boat furniture\" or \"fitvine wines\".",
+      "tool": "try_recipe",
+      "dials": {
+        "numbers": 1.0
+      },
+      "searches": 1000,
+      "today": 0.6964,
+      "recipe": 0.6991,
+      "gain": 0.0027,
+      "low": 0.0009,
+      "high": 0.0045,
+      "proven": true
+    },
+    {
+      "said": "Excellent! The recipe with `numbers: 1` showed a positive gain of 0.0027 and was proven (low = 0.0009 > 0), meaning this change effectively improves sorting. This suggests that matching digit-based terms (like sizes or models) in product titles significantly enhances relevance.\n\nNow I have identified two key parameters that improve the keyword machine's performance:\n1. `same_word_forms: true` \u2013 helps match variations like \"shoe\" and \"shoes\"\n2. `numbers: 1` \u2013 helps match digit-based terms like sizes or models\n\nWith only two tries left, I'll now combine these two proven parameters into a final recipe to see if the combined effect produces even better results. This follows the engineering approach: after isolating effective parameters, combine them to maximize performance while excluding ineffective ones.",
+      "tool": "try_recipe",
+      "dials": {
+        "same_word_forms": true,
+        "numbers": 1.0
+      },
+      "searches": 1000,
+      "today": 0.6964,
+      "recipe": 0.7057,
+      "gain": 0.0093,
+      "low": 0.0044,
+      "high": 0.0145,
+      "proven": true
+    }
+  ],
+  "best": {
+    "dials": {
+      "same_word_forms": true,
+      "numbers": 1.0
+    },
+    "gain": 0.0093,
+    "low": 0.0044,
+    "high": 0.0145
+  },
+  "confirmation": {
+    "dials": {
+      "same_word_forms": true,
+      "numbers": 1.0
+    },
+    "searches": 1000,
+    "today": 0.7054,
+    "recipe": 0.7154,
+    "gain": 0.0101,
+    "low": 0.0049,
+    "high": 0.0152,
+    "proven": true
+  },
+  "dice": [
+    0.0128,
+    0.0145,
+    0.0136,
+    0.0105,
+    0.0155,
+    0.0158,
+    0.0174,
+    0.0135,
+    0.0144,
+    0.0165,
+    0.0096,
+    0.0138,
+    0.018,
+    0.0168,
+    0.0192,
+    0.014,
+    0.0153,
+    0.0133,
+    0.0122,
+    0.0175
+  ],
+  "better_than_dice": 0
+}

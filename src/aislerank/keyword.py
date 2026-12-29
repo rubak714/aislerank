@@ -25,7 +25,7 @@ import re
 from collections import Counter, defaultdict
 
 # K1: how quickly repeating a word stops helping. B: how much the length of a title matters.
-# Both are common default values and were not tuned here.
+# Both are common default values. workbench.py can try others.
 K1, B = 1.5, 0.75
 
 
@@ -34,7 +34,7 @@ def words(text: str) -> list[str]:
 
 
 class KeywordIndex:
-    def __init__(self, products: dict[str, str]):
+    def __init__(self, products: dict[str, str], k1: float = K1, b: float = B):
         """products: text by product ID."""
         # Count the words of every product. Counter gives {"red": 2, "shoe": 1}.
         counts = {pid: Counter(words(text)) for pid, text in products.items()}
@@ -51,7 +51,7 @@ class KeywordIndex:
             # Few products have the word: high value. Almost all have it: nearly zero.
             rarity = math.log(1 + (len(products) - len(places) + 0.5) / (len(places) + 0.5))
             self.postings[word] = {
-                pid: rarity * times / (times + K1 * (1 - B + B * lengths[pid] / average))
+                pid: rarity * times / (times + k1 * (1 - b + b * lengths[pid] / average))
                 for pid, times in places.items()
             }
 

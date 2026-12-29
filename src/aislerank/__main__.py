@@ -86,7 +86,9 @@ def pictures() -> None:
             rows.append((name, [label[pid] for pid in by_score(ids, index.score(query, ids))]))
         shelves.append((query, rows))
     Path("docs/assets/shelves.svg").write_text(shelf.draw(shelves), encoding="utf-8")
-    handsort.save(handsort.build(few, keyword, meaning))
+    # The game is packed only once. With other products, a saved game would no longer fit.
+    if not handsort.GAME.exists():
+        handsort.save(handsort.build(few, keyword, meaning))
     fill("hand sort", handsort.table())
 
 
