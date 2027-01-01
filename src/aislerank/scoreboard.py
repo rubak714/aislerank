@@ -10,7 +10,8 @@ NAMES = {
     "keyword": "🔤 Keyword search",
     "meaning": "🧠 Semantic search",
     "trained": "🎓 Trained model",
-    "fused": "🤝 Both combined",
+    "fused": "🤝 Keyword + semantic",
+    "fused_trained": "🤝 Keyword + trained",
 }
 
 
@@ -42,7 +43,7 @@ def draw(report: dict) -> str:
                 f'<rect x="270" y="{y}" width="540" height="32" rx="4" fill="none" '
                 f'stroke="{SOFT}" stroke-dasharray="6 6"/>'
             )
-            parts.append(text(286, y + 22, "open, reserved for me", 16, SOFT))
+            parts.append(text(286, y + 22, "not measured yet", 16, SOFT))
     parts += [
         f'<path d="M40 {middle}H920" stroke="#D6C3A0"/>',
         text(40, middle + 42, "Better, or just lucky?", 22, bold=True),
@@ -66,7 +67,7 @@ def draw(report: dict) -> str:
             "✅ better" if d["low"] > 0 else "❌ worse" if d["high"] < 0 else "🤷 could be luck"
         )
         parts += [
-            text(40, y + 6, name.replace(" - ", " against ").replace("meaning", "semantic"), 18),
+            text(40, y + 6, in_words(name), 18),
             f'<path d="M{low:.0f} {y}H{high:.0f}" stroke="{BAR}" stroke-width="5" '
             'stroke-linecap="round"/>',
             f'<circle cx="{dot:.0f}" cy="{y}" r="9" fill="{BAR}" stroke="#FBF6EC" '
@@ -74,6 +75,15 @@ def draw(report: dict) -> str:
             text(max(high, 400) + 24, y + 6, verdict, 17, bold=True),
         ]
     return "\n".join([*parts, "</svg>"]) + "\n"
+
+
+def in_words(comparison: str) -> str:
+    """fused - keyword -> keyword + semantic against keyword"""
+    # The short names are for the code. A reader should not have to guess what "fused" means.
+    words = {"fused": "both", "fused_trained": "both", "meaning": "semantic"}
+    new, old = (words.get(name, name) for name in comparison.split(" - "))
+    extra = " (trained)" if comparison.startswith("fused_trained") else ""
+    return f"{new}{extra} against {old}"
 
 
 def text(x: float, y: float, words: str, size: int, colour: str = INK, bold: bool = False) -> str:

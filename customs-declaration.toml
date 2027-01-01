@@ -13,7 +13,7 @@ packed_by = "ChatGPT suggested them, Rubaiya chose them"
 [[item]]
 what = "Combining two rankings"
 where = "src/aislerank/fusion.py"
-packed_by = "nobody yet, reserved for Rubaiya"
+packed_by = "First reserved for Rubaiya, who then asked Claude to write it"
 rebuilt = ""
 
 [[item]]

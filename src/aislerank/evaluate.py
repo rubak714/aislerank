@@ -18,7 +18,6 @@ import json
 import random
 import re
 import time
-from contextlib import suppress
 from pathlib import Path
 
 import numpy as np
@@ -36,7 +35,8 @@ NAMES = {
     "keyword": "Keyword search (BM25)",
     "meaning": "Semantic search (ready-made MiniLM)",
     "trained": "Semantic search, trained in this project",
-    "fused": "Both combined (reserved for me)",
+    "fused": "Keyword and ready-made MiniLM combined",
+    "fused_trained": "Keyword and trained model combined",
 }
 COLUMN = {
     "random": "Random",
@@ -44,6 +44,7 @@ COLUMN = {
     "meaning": "Semantic",
     "trained": "Trained",
     "fused": "Combined",
+    "fused_trained": "Combined with trained",
 }
 REPORT = Path("reports/validation.json")
 README = Path("README.md")
@@ -75,9 +76,11 @@ def rank_all(pairs: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, float]]:
             start = time.perf_counter()
             rankings[name] = by_score(ids, index.score(query, ids))
             seconds[name].append(time.perf_counter() - start)
-        # The combined ranking is not written yet. Until then, its row simply stays open.
-        with suppress(NotImplementedError):
-            rankings["fused"] = fuse_rankings([rankings["keyword"], rankings["meaning"]])
+        # Combining costs almost nothing, because both lists exist already. I combine keyword search
+        # with each model, to see if training is still worth it.
+        rankings["fused"] = fuse_rankings([rankings["keyword"], rankings["meaning"]])
+        if "trained" in rankings:
+            rankings["fused_trained"] = fuse_rankings([rankings["keyword"], rankings["trained"]])
         # Only now are the labels used. No method has seen them.
         # A dictionary connects each product ID with its label: {"B01": "E", "B02": "I"}.
         label = dict(zip(ids, group.label, strict=True))
@@ -130,6 +133,7 @@ def summarise(results: pd.DataFrame, slow: dict[str, float]) -> dict:
         ("trained", "keyword"),
         ("fused", "keyword"),
         ("fused", "meaning"),
+        ("fused_trained", "trained"),
     ]
     for new, old in pairs:
         if new in scores:
