@@ -26,6 +26,8 @@ the right product to the front of the aisle.
 > My own parts and the final test are still open. This is an independent learning project with public research data. It is not an Amazon
 > project. How AI helped, and what is mine: [my contributions](#-development-approach-and-personal-contributions).
 
+**[▶️ Play the sorting game online](https://rubak714.github.io/demo/aislerank/)**, with nothing to install: can you sort better than the machines?
+
 ## 🧭 Find your way
 
 <table>
@@ -43,11 +45,11 @@ the right product to the front of the aisle.
 <table>
 <tr><th width="200" align="left">Question</th><th width="640" align="left">Answer</th></tr>
 <tr><td>❓ The problem</td><td>Shoppers look at the first few results. If the right product is in place 15, it is almost invisible.</td></tr>
-<tr><td>🛠️ What I compare</td><td>Random order, keyword search (BM25), a ready-made AI model (MiniLM), and the same model after training.</td></tr>
+<tr><td>🛠️ What I compare</td><td>Random order, keyword search (BM25), a ready-made AI model (MiniLM), the same model after training, and keyword search combined with each model.</td></tr>
 <tr><td>📦 The data</td><td>1,000 real shopping searches with 19,858 answers from people about how well a product fits.</td></tr>
-<tr><td>📊 The result</td><td>The ready-made AI is <b>not proven better</b> than keyword search. After training with 12,000 shopping searches, it <b>is</b>.</td></tr>
+<tr><td>📊 The result</td><td>The ready-made AI is <b>not proven better</b> than keyword search. After training with 12,000 shopping searches, it <b>is</b>. Combining it with keyword search also helps, without any training.</td></tr>
 <tr><td>💡 Why it matters</td><td>AI costs more time and money. Before giving it a trophy, I check if it earned one.</td></tr>
-<tr><td>🔜 What is next</td><td>My own part: combining both methods. Then the final test.</td></tr>
+<tr><td>🔜 What is next</td><td><a href="docs/my-prediction.md">My prediction</a>, and then the final test.</td></tr>
 </table>
 
 <img src="docs/assets/scoreboard.svg" alt="Bar chart of the scores. Keyword search has 0.705, the ready-made model 0.713 and the trained model 0.734. Random order has 0.573." width="840">
@@ -146,8 +148,8 @@ reason for it, and what both methods did. Three short questions wait at the end.
 
 <img src="docs/assets/game.png" alt="The game after one search: six products with labels, a score with a reason, and the orders of keyword search and semantic search" width="420">
 
-**How to start:** [download the project](https://github.com/rubak714/aislerank/archive/refs/heads/main.zip), unpack it, and
-open `docs/index.html` in a browser. Nothing has to be installed. There is no online version yet.
+**How to start:** [open the game](https://rubak714.github.io/demo/aislerank/) in a browser. Nothing has to be
+installed, and nothing you do there is sent anywhere.
 
 These are the results so far. My own row stays empty until I have sorted all ten searches, once and without looking:
 
@@ -192,7 +194,7 @@ The searches are split like at school, so that nobody sees the exam too early:
 
 ## 🧩 Architecture and data flow
 
-The data goes from left to right. Dashed boxes are not built yet:
+The data goes from left to right. Combining needs no new model, only the two lists that exist already:
 
 ```mermaid
 flowchart LR
@@ -205,16 +207,14 @@ flowchart LR
     V --> R[🎲 Random order]
     V --> K[🔤 Keyword search<br/>BM25]
     V --> M[🧠 Semantic search<br/>MiniLM]
-    V -.-> F[🤝 Both combined<br/>my part, still open]
+    K & M & N --> F[🤝 Combined<br/>only the places count]
     R & K & M & N --> E[📏 Score and<br/>check for luck]
-    F -.-> E
+    F --> E
     E --> P[(Report, tables<br/>and pictures)]
     classDef step fill:#DBEAFE,stroke:#1D4ED8,color:#172554
     classDef data fill:#FBF6EC,stroke:#A67C45,color:#3F2E16
-    classDef open fill:#F3F4F6,stroke:#6B7280,color:#374151,stroke-dasharray:5 5
-    class B,R,K,M,N,L,E step
+    class B,R,K,M,N,L,E,F step
     class A,V,T,P data
-    class F open
 ```
 
 No method sees the labels. Only the scoring step does. More details, design decisions and their price:
@@ -228,7 +228,7 @@ No method sees the labels. Only the scoring step does. More details, design deci
 <tr><td>🔤 <a href="src/aislerank/keyword.py">Keyword search</a></td><td>Counts equal words. Rare words give more points. The index is written by hand, without a search library.</td><td>Exact words, speed, clear reasons</td><td>"Sofa" and "couch"</td></tr>
 <tr><td>🧠 <a href="src/aislerank/meaning.py">Semantic search</a></td><td>Turns each text into 384 numbers. Similar meaning gives similar numbers.</td><td>Different words with the same meaning</td><td>Speed, and saying why</td></tr>
 <tr><td>🎓 <a href="src/aislerank/training.py">Trained model</a></td><td>The same model after practising with 12,000 judged searches</td><td>Knowing what shoppers want</td><td>Needs an hour of training</td></tr>
-<tr><td>🤝 <a href="src/aislerank/fusion.py">Both combined</a></td><td>Not written yet</td><td>To be measured</td><td>To be measured</td></tr>
+<tr><td>🤝 <a href="src/aislerank/fusion.py">Both combined</a></td><td>Looks only at the places in both lists. A product that is high in both wins.</td><td>Covering the mistakes of one method</td><td>Two methods have to run</td></tr>
 </table>
 
 **What was trained, and what not?** MiniLM was made and trained by other people. This project trained it further, which is
@@ -280,7 +280,8 @@ Averages over all searches. Higher is better, except in the last column.
 <tr><td>Keyword search (BM25)</td><td>0.705</td><td>0.754</td><td>62.4%</td><td>10.6%</td></tr>
 <tr><td>Semantic search (ready-made MiniLM)</td><td>0.713</td><td>0.765</td><td>64.3%</td><td>8.6%</td></tr>
 <tr><td>Semantic search, trained in this project</td><td>0.734</td><td>0.788</td><td>67.4%</td><td>8.2%</td></tr>
-<tr><td>Both combined (reserved for me)</td><td>open</td><td>open</td><td>open</td><td>open</td></tr>
+<tr><td>Keyword and ready-made MiniLM combined</td><td>0.722</td><td>0.778</td><td>64.9%</td><td>9.8%</td></tr>
+<tr><td>Keyword and trained model combined</td><td>0.736</td><td>0.794</td><td>67.8%</td><td>8.1%</td></tr>
 </table>
 
 ### 🍀 Better, or only lucky?
@@ -293,6 +294,9 @@ If the range includes zero, it may have been luck.
 <tr><td>Semantic against keyword</td><td>+0.008</td><td>-0.004 to +0.019</td><td>🤷 not proven</td></tr>
 <tr><td>Trained against semantic</td><td>+0.021</td><td>+0.013 to +0.030</td><td>✅ better</td></tr>
 <tr><td>Trained against keyword</td><td>+0.029</td><td>+0.018 to +0.040</td><td>✅ better</td></tr>
+<tr><td>Combined against keyword</td><td>+0.016</td><td>+0.009 to +0.024</td><td>✅ better</td></tr>
+<tr><td>Combined against semantic</td><td>+0.009</td><td>+0.003 to +0.015</td><td>✅ better</td></tr>
+<tr><td>Combined with trained against trained</td><td>+0.002</td><td>-0.004 to +0.008</td><td>🤷 not proven</td></tr>
 </table>
 
 ### 🧗 Difficult kinds of searches
@@ -320,6 +324,10 @@ small gain, so this may be luck. "Not proven" does not mean "equal". It means th
 
 🎓 **The trained AI is proven better.** It gains 0.029 on keyword search, and the whole interval is above zero. In
 these tests, the first product is right in 67 of 100 searches. With keyword search, it is 62 of 100.
+
+🤝 **Two weak friends are stronger together.** The ready-made AI alone was not proven better than keyword search. Both
+together are, and nothing had to be trained. But together with the trained model, the extra gain is not proven. So a shop
+without training data could start with combining, and a shop with a trained model may not need it.
 
 🚫 **The word "without" gives everybody a bad day.** On 65 searches with "without", "not" or "no", the AI looked weaker. But
 65 is a small group, so I looked again with 954 other searches:
@@ -403,8 +411,8 @@ If something goes wrong later, one command brings the old method back:
 python -m aislerank.release back
 ```
 
-**The final test is locked, too.** The program refuses to open the 2,000 test searches until my own part, `fuse_rankings()`,
-is written. After that, it runs exactly once.
+**The final test is locked, too.** The program refuses to open the 2,000 test searches until I have written down
+[my prediction](docs/my-prediction.md). After that, it runs exactly once.
 
 ## 🔎 The search page
 
@@ -605,7 +613,7 @@ aislerank/
 │   ├── data.py            picks and splits the searches
 │   ├── keyword.py         keyword search (BM25)
 │   ├── meaning.py         semantic search (MiniLM)
-│   ├── fusion.py          both combined, still open
+│   ├── fusion.py          combines two rankings
 │   ├── metrics.py         NDCG, MRR and the check for luck
 │   ├── training.py        teaches the model (PyTorch)
 │   ├── evaluate.py        the experiment
@@ -672,7 +680,7 @@ decide if my version holds.
 <tr><th width="340" align="left">In the box</th><th width="260" align="left">Packed by</th><th width="140" align="left">Rebuilt by me</th><th width="100" align="left">Proof</th></tr>
 <tr><td>The goal, the job it is for, and the rule that nothing is claimed that did not happen</td><td>Rubaiya</td><td></td><td></td></tr>
 <tr><td>The topic of product search and the dataset</td><td>ChatGPT suggested them, Rubaiya chose them</td><td></td><td></td></tr>
-<tr><td><a href="src/aislerank/fusion.py">Combining two rankings</a></td><td>nobody yet, reserved for Rubaiya</td><td>not yet</td><td></td></tr>
+<tr><td><a href="src/aislerank/fusion.py">Combining two rankings</a></td><td>First reserved for Rubaiya, who then asked Claude to write it</td><td>not yet</td><td></td></tr>
 <tr><td><a href="src/aislerank/metrics.py">The score for one ranking</a></td><td>Claude</td><td>not yet</td><td></td></tr>
 <tr><td><a href="src/aislerank/metrics.py">The interval that tells luck from progress</a></td><td>Claude</td><td>not yet</td><td></td></tr>
 <tr><td><a href="src/aislerank/keyword.py">The keyword index</a></td><td>Claude</td><td>not yet</td><td></td></tr>
@@ -698,7 +706,7 @@ A part only gets a date together with a proof, and a [test](tests/test_declarati
 
 <table>
 <tr><th width="200" align="left">Milestone</th><th width="440" align="left">Goal</th><th width="200" align="left">Status</th></tr>
-<tr><td>1. Measure</td><td>Fair experiment with two methods, then both combined</td><td>🟡 Built, my parts are open</td></tr>
+<tr><td>1. Measure</td><td>Fair experiment, also with both methods combined</td><td>🟡 Built, my parts are open</td></tr>
 <tr><td>2. Learn</td><td>Teach a model with the training searches</td><td>✅ <a href="#-how-the-model-went-to-school">Built, proven better</a></td></tr>
 <tr><td>3. Serve</td><td>Search page, API and speed test</td><td>✅ <a href="#-the-search-page">Built</a></td></tr>
 <tr><td>4. Release</td><td>Refuse worse models, then open the final exam once</td><td>🟡 <a href="#-the-release-check">Check built</a>, exam locked</td></tr>

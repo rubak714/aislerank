@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 716" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 932" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <title>Scores of all methods, and which differences could be luck</title>
-<rect width="960" height="716" rx="14" fill="#FBF6EC" stroke="#D6C3A0"/>
+<rect width="960" height="932" rx="14" fill="#FBF6EC" stroke="#D6C3A0"/>
 <text x="40" y="48" font-size="22" fill="#3F2E16" font-weight="700">How good is the order? (NDCG@10)</text>
 <text x="40" y="74" font-size="16" fill="#7A6748">1 would be the best possible order in all 1,000 searches</text>
 <text x="40" y="121" font-size="18" fill="#3F2E16">🎲 Random order</text>
@@ -15,27 +15,42 @@
 <text x="40" y="283" font-size="18" fill="#3F2E16">🎓 Trained model</text>
 <rect x="270" y="260" width="396" height="32" rx="4" fill="#1D4ED8"/>
 <text x="678" y="283" font-size="18" fill="#3F2E16" font-weight="700">0.734</text>
-<text x="40" y="337" font-size="18" fill="#3F2E16">🤝 Both combined</text>
-<rect x="270" y="314" width="540" height="32" rx="4" fill="none" stroke="#7A6748" stroke-dasharray="6 6"/>
-<text x="286" y="336" font-size="16" fill="#7A6748">open, reserved for me</text>
-<path d="M40 380H920" stroke="#D6C3A0"/>
-<text x="40" y="422" font-size="22" fill="#3F2E16" font-weight="700">Better, or just lucky?</text>
-<text x="40" y="448" font-size="16" fill="#7A6748">The dot is the average gain, the line is what is still believable</text>
-<path d="M400 472V690" stroke="#3F2E16" stroke-width="2" stroke-dasharray="4 5"/>
-<text x="40" y="502" font-size="18" fill="#3F2E16">keyword against random</text>
-<path d="M705 496H786" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
-<circle cx="745" cy="496" r="9" fill="#1D4ED8" stroke="#FBF6EC" stroke-width="2"/>
-<text x="810" y="502" font-size="17" fill="#3F2E16" font-weight="700">✅ better</text>
-<text x="40" y="556" font-size="18" fill="#3F2E16">semantic against keyword</text>
-<path d="M390 550H449" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
-<circle cx="420" cy="550" r="9" fill="#1D4ED8" stroke="#FBF6EC" stroke-width="2"/>
-<text x="473" y="556" font-size="17" fill="#3F2E16" font-weight="700">🤷 could be luck</text>
-<text x="40" y="610" font-size="18" fill="#3F2E16">trained against semantic</text>
-<path d="M433 604H477" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
-<circle cx="455" cy="604" r="9" fill="#1D4ED8" stroke="#FBF6EC" stroke-width="2"/>
-<text x="501" y="610" font-size="17" fill="#3F2E16" font-weight="700">✅ better</text>
-<text x="40" y="664" font-size="18" fill="#3F2E16">trained against keyword</text>
-<path d="M446 658H504" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
-<circle cx="475" cy="658" r="9" fill="#1D4ED8" stroke="#FBF6EC" stroke-width="2"/>
-<text x="528" y="664" font-size="17" fill="#3F2E16" font-weight="700">✅ better</text>
+<text x="40" y="337" font-size="18" fill="#3F2E16">🤝 Keyword + semantic</text>
+<rect x="270" y="314" width="390" height="32" rx="4" fill="#1D4ED8"/>
+<text x="672" y="337" font-size="18" fill="#3F2E16" font-weight="700">0.722</text>
+<text x="40" y="391" font-size="18" fill="#3F2E16">🤝 Keyword + trained</text>
+<rect x="270" y="368" width="397" height="32" rx="4" fill="#1D4ED8"/>
+<text x="679" y="391" font-size="18" fill="#3F2E16" font-weight="700">0.736</text>
+<path d="M40 434H920" stroke="#D6C3A0"/>
+<text x="40" y="476" font-size="22" fill="#3F2E16" font-weight="700">Better, or just lucky?</text>
+<text x="40" y="502" font-size="16" fill="#7A6748">The dot is the average gain, the line is what is still believable</text>
+<path d="M400 526V906" stroke="#3F2E16" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="40" y="556" font-size="18" fill="#3F2E16">keyword against random</text>
+<path d="M705 550H786" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
+<circle cx="745" cy="550" r="9" fill="#1D4ED8" stroke="#FBF6EC" stroke-width="2"/>
+<text x="810" y="556" font-size="17" fill="#3F2E16" font-weight="700">✅ better</text>
+<text x="40" y="610" font-size="18" fill="#3F2E16">semantic against keyword</text>
+<path d="M390 604H449" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
+<circle cx="420" cy="604" r="9" fill="#1D4ED8" stroke="#FBF6EC" stroke-width="2"/>
+<text x="473" y="610" font-size="17" fill="#3F2E16" font-weight="700">🤷 could be luck</text>
+<text x="40" y="664" font-size="18" fill="#3F2E16">trained against semantic</text>
+<path d="M433 658H477" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
+<circle cx="455" cy="658" r="9" fill="#1D4ED8" stroke="#FBF6EC" stroke-width="2"/>
+<text x="501" y="664" font-size="17" fill="#3F2E16" font-weight="700">✅ better</text>
+<text x="40" y="718" font-size="18" fill="#3F2E16">trained against keyword</text>
+<path d="M446 712H504" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
+<circle cx="475" cy="712" r="9" fill="#1D4ED8" stroke="#FBF6EC" stroke-width="2"/>
+<text x="528" y="718" font-size="17" fill="#3F2E16" font-weight="700">✅ better</text>
+<text x="40" y="772" font-size="18" fill="#3F2E16">both against keyword</text>
+<path d="M424 766H461" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
+<circle cx="443" cy="766" r="9" fill="#1D4ED8" stroke="#FBF6EC" stroke-width="2"/>
+<text x="485" y="772" font-size="17" fill="#3F2E16" font-weight="700">✅ better</text>
+<text x="40" y="826" font-size="18" fill="#3F2E16">both against semantic</text>
+<path d="M407 820H439" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
+<circle cx="423" cy="820" r="9" fill="#1D4ED8" stroke="#FBF6EC" stroke-width="2"/>
+<text x="463" y="826" font-size="17" fill="#3F2E16" font-weight="700">✅ better</text>
+<text x="40" y="880" font-size="18" fill="#3F2E16">both (trained) against trained</text>
+<path d="M389 874H422" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
+<circle cx="405" cy="874" r="9" fill="#1D4ED8" stroke="#FBF6EC" stroke-width="2"/>
+<text x="446" y="880" font-size="17" fill="#3F2E16" font-weight="700">🤷 could be luck</text>
 </svg>
