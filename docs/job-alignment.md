@@ -20,7 +20,7 @@ Every row names a file or an issue, so it can be checked:
 <tr><td>Statistics, A/B testing</td><td>Paired bootstrap interval</td><td><a href="../tests/test_metrics.py">test_metrics.py</a></td><td>🟡</td><td>An offline comparison is not an A/B test with customers</td></tr>
 <tr><td>NLP</td><td>Embeddings from MiniLM</td><td><a href="../src/aislerank/meaning.py">meaning.py</a></td><td>✅</td><td>Reading product attributes from text</td></tr>
 <tr><td>Developing ML models, PyTorch</td><td>Fine-tuning MiniLM in PyTorch, with a proven gain</td><td><a href="../src/aislerank/training.py">training.py</a>, <a href="../reports/training.json">training report</a></td><td>✅</td><td>Rubaiya's own version of the training loop</td></tr>
-<tr><td>Combining methods (hybrid ranking)</td><td>A reserved function</td><td><a href="../src/aislerank/fusion.py">fusion.py</a></td><td>🔜</td><td>Rubaiya writes it</td></tr>
+<tr><td>Combining methods (hybrid ranking)</td><td>Reciprocal rank fusion, proven better than both single methods without training</td><td><a href="../src/aislerank/fusion.py">fusion.py</a>, <a href="../reports/validation.json">report</a></td><td>✅</td><td>Rubaiya's own version</td></tr>
 <tr><td>Inference and product integration</td><td>Search page and API</td><td><a href="../src/aislerank/web.py">web.py</a>, <a href="../Dockerfile">Dockerfile</a></td><td>✅</td><td>A public address on the internet</td></tr>
 <tr><td>Latency and resource use</td><td>Load test with 1, 4 and 16 shoppers, a compressed model</td><td><a href="../reports/load-test.json">load test</a>, <a href="../reports/compressed.json">compressed model</a></td><td>🟡</td><td>Memory use, a second computer for the shoppers</td></tr>
 <tr><td>ML deployment, MLOps</td><td>Repeatable measurement on GitHub, a release check, going back</td><td><a href="../src/aislerank/release.py">release.py</a>, <a href="../.github/workflows/repeat-the-shift.yml">workflow</a></td><td>🟡</td><td>A real deployment with real traffic</td></tr>
@@ -37,7 +37,7 @@ The order matters. Each step gives the next one something to work with:
 
 <table>
 <tr><th width="60" align="left">Step</th><th width="260" align="left">Gap</th><th width="260" align="left">First small version</th><th width="260" align="left">Done when</th></tr>
-<tr><td>1</td><td>Hybrid ranking</td><td><code>fuse_rankings()</code> with two tests</td><td>The result table fills the open row</td></tr>
+<tr><td>1</td><td>Hybrid ranking</td><td>Done by Claude: <code>fuse_rankings()</code> with five tests</td><td>Rubaiya has written an own version from memory</td></tr>
 <tr><td>2</td><td>Supervised training</td><td>Done by Claude: MiniLM learned from 12,000 searches</td><td>Rubaiya has written an own training loop</td></tr>
 <tr><td>3</td><td>Experiment tracking</td><td>Save the settings and the result of every run</td><td>An old result can be repeated from its record</td></tr>
 <tr><td>4</td><td>Inference API</td><td>One search address and one health address</td><td>A stranger can start it with one command</td></tr>

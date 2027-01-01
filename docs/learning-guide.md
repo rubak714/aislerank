@@ -22,7 +22,7 @@ Tick a box only when you can explain the idea without looking.
 | ⬜ | [8. Scoring a list with NDCG](#session-8-scoring-a-list-with-ndcg) | `metrics.py` |
 | ⬜ | [9. Arrows and embeddings](#session-9-arrows-and-embeddings) | `meaning.py` |
 | ⬜ | [10. Better, or lucky?](#session-10-better-or-lucky) | `metrics.py` |
-| ⬜ | [11. Your own function](#session-11-your-own-function) | `fusion.py` |
+| ⬜ | [11. Two lists become one](#session-11-two-lists-become-one) | `fusion.py` |
 | ⬜ | [12. Reading mistakes](#session-12-reading-mistakes) | `reports/failures.csv` |
 
 **Before you start:** install the project as in [Quick start](../README.md#-quick-start). `pytest` should show no failed
@@ -320,27 +320,27 @@ With ten values, the range includes zero. With 1,000 values, it becomes about te
 
 ---
 
-## Session 11: your own function
+## Session 11: two lists become one
 
-**🎯 Goal:** Write `fuse_rankings()` yourself. \
+**🎯 Goal:** Understand `fuse_rankings()` so well that you can write it again without looking. \
 **📂 File:** [fusion.py](../src/aislerank/fusion.py) \
 **📚 Know before:** sessions 1, 2 and 3
 
-**💡 The idea:** Two lists go in, one list comes out. How it works is your decision, so there is no explanation of a
-solution here.
+**💡 The idea:** Two lists go in, one list comes out. The points of the two methods have different units, so only the places
+count. Each list gives `1 / (60 + place)` points.
 
-**✏️ Exercise:** On paper: list one is `a, b, c`. List two is `b, c, a`. Which order is fair, and why? Write down your
-rule in one sentence.
+**✏️ Exercise:** On paper: list one is `a, b, c`. List two is `b, c, a`. Which order comes out? Calculate the three
+sums, and check them with `python -c "print(1/61 + 1/63)"`.
 
-**🔧 Challenge:** Turn your example into a test in `tests/test_my_core_logic.py`. Run it and watch it fail. Only then
-write the function. The questions to think about are in [my contribution](my-contribution.md).
+**🔧 Challenge:** Turn your example into a sixth test in `tests/test_my_core_logic.py`. Then delete the inside of the function,
+watch the tests fail, and write it again. More questions are in [my contribution](my-contribution.md).
 
 **❓ Check yourself:** What happens with a product that is on only one list? What happens if two products are equal?
 
 <details><summary>✅ How to check</summary>
 
-Your own tests pass. `python -m aislerank evaluate` fills in the row "Both combined". Any result is fine, also "not
-proven".
+`b` wins with 1/62 + 1/61 = 0.0325, then `a` with 1/61 + 1/63 = 0.0323, then `c` with 1/63 + 1/62 = 0.0320. After your own
+version, all tests pass and `python -m aislerank check` still finds the same scores.
 
 </details>
 

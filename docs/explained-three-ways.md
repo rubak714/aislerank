@@ -133,16 +133,16 @@ two methods, and they do not predict the speed of a real service.
 
 ## 9. Hybrid ranking
 
-> 🔜 Not built yet. This part is reserved for Rubaiya.
-
 🧒 Two friends help you choose a present. One listens to every word. The other one knows what you like. It is clever to ask
 both.
 
-💼 Two different methods can cover each other's weak spots. If that is true here has to be measured.
+💼 Two different methods can cover each other's weak spots. Here it is true: keyword search and the ready-made model together are
+proven better than each one alone, and nothing had to be trained. With the trained model, an extra gain is not proven.
 
-🔧 BM25 scores and cosine similarities have different scales, so adding them directly makes no sense. One family of
-solutions compares places, another one rescales scores. The questions to decide are in
-[my contribution](my-contribution.md).
+🔧 BM25 scores and cosine similarities have different scales, so adding them directly makes no sense. *Reciprocal rank
+fusion* uses only the places: every list gives `1 / (60 + place)` points. A product in place 2 of both lists gets 0.0323
+points. A product that is first in one list and fourth in the other gets 0.0320. So "good for both" beats "best for one".
+The 60 comes from the [original paper](https://doi.org/10.1145/1571941.1572114) and was not tuned here.
 
 📂 [fusion.py](../src/aislerank/fusion.py)
 
