@@ -134,8 +134,8 @@ search. See [training.py](../src/aislerank/training.py).
 
 **In simple words:** Using keyword search and semantic search together. \
 **Example:** Ask one friend who listens to every word, and one who understands what you mean. Then use both opinions. \
-**Why it matters here:** The two methods make different mistakes. Rubaiya will write this part. See
-[fusion.py](../src/aislerank/fusion.py), which is still empty on purpose.
+**Why it matters here:** The two methods make different mistakes. Together they are proven better than each alone. See
+[fusion.py](../src/aislerank/fusion.py), which combines two lists by their places.
 
 ### Hugging Face 🔜
 

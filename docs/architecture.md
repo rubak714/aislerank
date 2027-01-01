@@ -15,9 +15,9 @@ flowchart TD
     V --> R[random order]
     V --> K[keyword.py<br/>BM25]
     V --> M[meaning.py<br/>MiniLM]
-    V -.-> F[fusion.py<br/>reserved for Rubaiya]
+    K & M & O --> F[fusion.py<br/>combines two lists]
     R & K & M & O --> E[metrics.py<br/>NDCG, MRR, interval]
-    F -.-> E
+    F --> E
     E --> J[(reports/validation.json)]
     J --> P[README tables and picture]
     T --> L[training.py<br/>PyTorch]
@@ -29,9 +29,9 @@ flowchart TD
     classDef done fill:#DBEAFE,stroke:#1D4ED8,color:#172554
     classDef data fill:#FBF6EC,stroke:#A67C45,color:#3F2E16
     classDef open fill:#F3F4F6,stroke:#6B7280,color:#374151,stroke-dasharray:5 5
-    class B,R,K,M,L,O,E,P,G done
+    class B,R,K,M,L,O,E,P,G,F done
     class A,T,V,J,N data
-    class F,Z,X open
+    class Z,X open
 ```
 
 ## What happens in one search
@@ -62,7 +62,7 @@ Every file has one job, so it can be read and tested alone:
 <tr><td><a href="../src/aislerank/data.py">data.py</a></td><td>Chooses searches and splits them</td><td>Amazon's files → four tables</td></tr>
 <tr><td><a href="../src/aislerank/keyword.py">keyword.py</a></td><td>Keyword search with BM25</td><td>query and product IDs → scores</td></tr>
 <tr><td><a href="../src/aislerank/meaning.py">meaning.py</a></td><td>Semantic search with MiniLM</td><td>query and product IDs → scores</td></tr>
-<tr><td><a href="../src/aislerank/fusion.py">fusion.py</a></td><td>Combines two rankings (still open)</td><td>several rankings → one ranking</td></tr>
+<tr><td><a href="../src/aislerank/fusion.py">fusion.py</a></td><td>Combines two rankings by their places</td><td>several rankings → one ranking</td></tr>
 <tr><td><a href="../src/aislerank/metrics.py">metrics.py</a></td><td>Scores one ranking, compares two methods</td><td>labels in order → a number</td></tr>
 <tr><td><a href="../src/aislerank/training.py">training.py</a></td><td>Teaches the model with judged searches</td><td>training searches → a better model</td></tr>
 <tr><td><a href="../src/aislerank/evaluate.py">evaluate.py</a></td><td>Runs the experiment and writes the report</td><td>judged pairs → report and tables</td></tr>

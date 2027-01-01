@@ -1,7 +1,8 @@
 # ✋ My contribution
 
-Four parts of this project are reserved for me, Rubaiya. Claude prepared the places and wrote no solution. A part gets a
-date only after I have done it, together with a proof.
+These are the parts that only I, Rubaiya, can do. I first wanted to write the combination of two rankings myself. On
+29 December 2026, I decided to learn from finished code first, so Claude wrote it on 1 January 2027. A part gets a date only
+after I have done it, together with a proof.
 
 The order below goes from easy to difficult:
 
@@ -9,8 +10,10 @@ The order below goes from easy to difficult:
 <tr><th width="280" align="left">Task</th><th width="360" align="left">Where</th><th width="200" align="left">Status</th></tr>
 <tr><td><a href="#-task-1-sort-by-hand">1. Sort by hand</a></td><td><a href="index.html">docs/index.html</a></td><td>open</td></tr>
 <tr><td><a href="#-task-2-read-the-mistakes">2. Read the mistakes</a></td><td><a href="../reports/failures.csv">reports/failures.csv</a></td><td>open</td></tr>
-<tr><td><a href="#-task-3-combine-two-rankings">3. Combine two rankings</a></td><td><a href="../src/aislerank/fusion.py">src/aislerank/fusion.py</a></td><td>open</td></tr>
+<tr><td><a href="#-task-3-explain-how-two-rankings-are-combined">3. Explain how two rankings are combined</a></td><td><a href="../src/aislerank/fusion.py">src/aislerank/fusion.py</a></td><td>open</td></tr>
 <tr><td><a href="#-task-4-rebuild-the-core">4. Rebuild the core</a></td><td><a href="../customs-declaration.toml">customs-declaration.toml</a></td><td>0 of 7</td></tr>
+<tr><td><a href="#-task-5-my-prediction-and-the-final-test">5. Predict, then open the final test</a></td><td><a href="my-prediction.md">my-prediction.md</a></td><td>open</td></tr>
+<tr><td><a href="#-task-6-one-decision">6. One decision</a></td><td>this page</td><td>open</td></tr>
 </table>
 
 ## 📦 Task 1: sort by hand
@@ -34,34 +37,51 @@ Then I count the reasons. The largest group helps to decide what the next traini
 
 ⚠️ Do not run `python -m aislerank failures` again. It writes a new file, and the notes would be gone.
 
-## 🤝 Task 3: combine two rankings
+## 🤝 Task 3: explain how two rankings are combined
 
-`fuse_rankings(rankings)` gets several lists of product IDs, best first, and returns one list. Keyword search and semantic
-search make different mistakes, so together they may beat both.
+`fuse_rankings(rankings)` in [fusion.py](../src/aislerank/fusion.py) gets several lists of product IDs, best first, and returns
+one list. I am done when I can answer these questions without looking:
 
-Questions to answer first, on paper:
-
-- Their scores have different scales. What can I use instead of the scores?
-- How much more should place 1 count than place 2, and place 50 than place 51?
+- Why can I not simply add the points of both methods?
+- How much more does place 1 count than place 2, and place 50 than place 51?
 - What happens to a product that is in only one of the lists?
-- Two products end up equal. How do I make sure that the result is always the same?
+- Two products end up equal. Why is the result still always the same?
 - How long does it take for `n` products in `m` lists?
 
-A name to look up *after* thinking about it: *reciprocal rank fusion*.
-
-The steps:
-
-1. Write at least two tests in `tests/test_my_core_logic.py`. Work out the expected order by hand.
-2. Run `pytest` and see them fail.
-3. Write the function until they pass.
-4. Run `python -m aislerank evaluate`. The row "Both combined" fills itself in.
-
-If the result is "not proven", that is a finding and stays in the table.
+Then I do [session 11](learning-guide.md#session-11-two-lists-become-one) of the learning guide: delete the inside, and write
+it again.
 
 ## 🔨 Task 4: rebuild the core
 
 For each part that Claude wrote: read the tests, delete the function, write an own version, and run `pytest`. Then add the
 date and a proof in `customs-declaration.toml` and run `python -m aislerank declare`. A date without a proof is refused.
+
+## 🔮 Task 5: my prediction and the final test
+
+I fill in [my prediction](my-prediction.md) and save it with a commit. Only then, the program lets me open the final test:
+
+```bash
+python -m aislerank data         # builds data/test.parquet, needs 1.2 GB once
+python -m aislerank.final_test   # runs exactly once
+```
+
+GitHub shows the time of both commits. So everybody can see that the prediction came first.
+
+## ⚖️ Task 6: one decision
+
+Which method should the shop use? Claude prepared the numbers, and I decide:
+
+<table>
+<tr><th width="280" align="left">Method</th><th width="140" align="left">NDCG@10</th><th width="420" align="left">Think about</th></tr>
+<tr><td>Keyword search</td><td>0.705</td><td>No model, almost no cost, easy to explain</td></tr>
+<tr><td>Keyword and ready-made model</td><td>0.722</td><td>No training, but two methods have to run</td></tr>
+<tr><td>Trained model</td><td>0.734</td><td>In use today. Somebody has to train it again when the shop changes</td></tr>
+<tr><td>Keyword and trained model</td><td>0.736</td><td>The best average, but the extra gain can be luck</td></tr>
+</table>
+
+- **My choice:** open
+- **My reason:** open
+- **Date:** open
 
 ## 🗣️ Questions I should be able to answer
 
