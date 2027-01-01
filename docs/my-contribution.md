@@ -67,7 +67,7 @@ python -m aislerank.final_test   # runs exactly once
 
 GitHub shows the time of both commits. So everybody can see that the prediction came first.
 
-## ⚖️ Task 6: one decision
+## 🧭 Task 6: one decision
 
 Which method should the shop use? Claude prepared the numbers, and I decide:
 

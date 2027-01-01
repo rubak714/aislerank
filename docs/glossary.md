@@ -130,7 +130,7 @@ search. See [training.py](../src/aislerank/training.py).
 
 ## H
 
-### Hybrid search 🔜
+### Hybrid search
 
 **In simple words:** Using keyword search and semantic search together. \
 **Example:** Ask one friend who listens to every word, and one who understands what you mean. Then use both opinions. \
@@ -274,7 +274,7 @@ time of a real shop. See [evaluate.py](../src/aislerank/evaluate.py).
 **Full name:** Reciprocal Rank Fusion \
 **In simple words:** A known way to join several ranked lists by using the places and not the scores. \
 **Example:** Two friends rank ten films. Films that are high on both lists end up on top. \
-**Why it matters here:** It is one possible idea for [hybrid search](#hybrid-search-). See
+**Why it matters here:** It is one possible idea for [hybrid search](#hybrid-search). See
 [the paper by Cormack, Clarke and Büttcher](https://doi.org/10.1145/1571941.1572114).
 
 ## S
